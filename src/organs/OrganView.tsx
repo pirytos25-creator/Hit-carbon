@@ -61,7 +61,7 @@ const QUIZ = [
 
 type Tab = 'zwiedzaj' | 'film' | 'quiz';
 
-export default function OrganView({ organ, state, level, onClose }: OrganViewProps) {
+export default function OrganView({ organ, state, level, onClose, onReady }: OrganViewProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OrganScene | null>(null);
@@ -107,9 +107,11 @@ export default function OrganView({ organ, state, level, onClose }: OrganViewPro
       if (!alive) return;
       sc.start();
       setStatus('ready');
+      // gotowość dla ramy: po narysowaniu pierwszych klatek (AtlasApp odsłania gablotę dopiero wtedy)
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (alive) onReady?.(); }));
       (window as unknown as { __organBench?: (n?: number) => unknown }).__organBench = (n = 240) => sc.bench(n);
       (window as unknown as { __organ?: OrganScene }).__organ = sc;
-    }).catch((e: unknown) => { if (alive) { setStatus('error'); setError(e instanceof Error ? e.message : String(e)); } });
+    }).catch((e: unknown) => { if (alive) { setStatus('error'); setError(e instanceof Error ? e.message : String(e)); onReady?.(); } });
     const ro = new ResizeObserver(() => sc.resize());
     ro.observe(hostRef.current);
     return () => { alive = false; ro.disconnect(); sc.dispose(); sceneRef.current = null; delete (window as unknown as { __organBench?: unknown }).__organBench; };

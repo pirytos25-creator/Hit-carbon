@@ -48,7 +48,9 @@ export class Controller {
   onKeyView?: (kv: string | null) => void;
   private lastKv: string | null = null;
   /** Wejście diegetyczne do gabloty (OrganDive): wjazd kamery, ciało gaśnie ditheringiem, na końcu onDone. */
-  private dive: { organ: string; t: number; alpha0: Map<LoadedFile, Float32Array>; onDone: (organ: string) => void } | null = null;
+  private dive: { organ: string; t: number; dir: 1 | -1; alpha0: Map<LoadedFile, Float32Array>; onDone: (organ: string) => void } | null = null;
+  /** tryb „Co się zmieniło” (rama AtlasApp) dla wtyczek wyróżników */
+  changeView = false;
   get diving() { return this.dive !== null; }
 
   constructor(
@@ -344,12 +346,22 @@ export class Controller {
     if (!c || this.dive) return false;
     const alpha0 = new Map<LoadedFile, Float32Array>();
     for (const f of this.files) alpha0.set(f, Float32Array.from({ length: f.ids.length + 1 }, (_, id) => f.state.getAlpha(id)));
-    this.dive = { organ, t: 0, alpha0, onDone };
+    this.dive = { organ, t: 0, dir: 1, alpha0, onDone };
     this.rail.go({ az: 0, el: 0, target: c, dist: 0.62 }, this.reduced ? 0 : 1.2);
     return true;
   }
 
-  /** Przywraca widok układu (pod nakładką gabloty, więc bez widocznego skoku). */
+  /** Wyjazd wstecz z gabloty (returnFromOrgan): kamera wraca do ujęcia głównego, ciało pojawia się ditheringiem. */
+  reverseDive(onDone: () => void) {
+    const d = this.dive;
+    if (!d) { onDone(); return; }
+    d.dir = -1; d.t = 1;
+    d.onDone = () => { this.endDive(); onDone(); };
+    const ms = this.mainShot();
+    this.rail.go({ ...ms, dist: this.fitWidth(ms.az, ms.dist) }, this.reduced ? 0 : 1.2);
+  }
+
+  /** Przywraca widok układu natychmiast. */
   endDive() {
     const d = this.dive;
     if (!d) return;
@@ -361,7 +373,7 @@ export class Controller {
   private stepDive(dt: number) {
     const d = this.dive;
     if (!d) return;
-    d.t = Math.min(1, d.t + (this.reduced ? 1 : dt / 1.2));
+    d.t = Math.min(1, Math.max(0, d.t + d.dir * (this.reduced ? 1 : dt / 1.2)));
     const e = d.t * d.t * (3 - 2 * d.t);
     for (const [f, a] of d.alpha0) {
       for (let id = 1; id < a.length; id++) {
@@ -370,9 +382,10 @@ export class Controller {
       }
       f.state.commit();
     }
-    if (d.t >= 1 && !this.rail.moving) {
+    const finished = d.dir === 1 ? d.t >= 1 : d.t <= 0;
+    if (finished && !this.rail.moving) {
       const done = d.onDone, organ = d.organ;
-      d.t = 2; // jednorazowo
+      d.t = d.dir === 1 ? 2 : -1; // jednorazowo; po wjeździe widok zostaje w kadrze serca pod gablotą
       done(organ);
     }
   }
@@ -381,7 +394,7 @@ export class Controller {
   frame(dt: number, gl: THREE.WebGLRenderer) {
     this.time += this.reduced ? 0 : dt;
     this.rail.update(dt);
-    if (this.dive && this.dive.t <= 1) this.stepDive(dt);
+    if (this.dive && this.dive.t >= 0 && this.dive.t <= 1) this.stepDive(dt);
     const target = this.state === 'sprint' ? 1 : 0;
     this.stateMix += Math.sign(target - this.stateMix) * Math.min(Math.abs(target - this.stateMix), dt / 0.9); // przenikanie 0,9 s
     setUniform(this.files, 'uState', this.stateMix);

@@ -514,6 +514,7 @@ export class OrganScene {
     });
     this.pickTarget.dispose();
     this.renderer.dispose();
+    this.renderer.forceContextLoss(); // kontekst WebGL zwolniony od razu (Intel UHD: współdzielona pamięć z widokiem 3D atlasu)
     this.renderer.domElement.remove();
   }
 }

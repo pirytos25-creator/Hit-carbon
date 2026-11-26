@@ -47,7 +47,7 @@ function Bridge({ ctrl }: { ctrl: Controller }) {
 
 type Phase = { kind: 'loading'; mb: number } | { kind: 'error'; missing: boolean; msg: string } | { kind: 'ready'; ctrl: Controller };
 
-export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan }: Atlas3DViewProps) {
+export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan, changeView, returnFromOrgan }: Atlas3DViewProps) {
   const content = useMemo(() => ATLAS_SYSTEMS.find((s) => s.id === system)?.content ?? null, [system]);
   const reduced = usePrefersReducedMotion();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -61,14 +61,14 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
   const [hiddenN, setHiddenN] = useState(0);
   const dragRef = useRef<{ x: number; id: number; moved?: boolean; x0?: number } | null>(null);
   const [diving, setDiving] = useState(false);
+  // widok zasłonięty gablotą: render wstrzymany (karta graficzna tylko dla gabloty)
+  const [covered, setCovered] = useState(false);
   /** Wejście diegetyczne (M5): wjazd do narządu, potem AtlasApp montuje gablotę (onOpenOrgan). */
   const openOrgan = (organ: string) => {
     if (!ctrl || !onOpenOrgan) return;
-    const started = ctrl.startDive(organ, (o) => {
-      onOpenOrgan(o);
-      // widok układu wraca pod nakładką gabloty (bez widocznego skoku); wyjazd wstecz po decyzji o returnFromOrgan
-      setTimeout(() => { ctrl.endDive(); setDiving(false); }, 450);
-    });
+    // po wjeździe widok zostaje w kadrze narządu pod gablotą (AtlasApp odsłania gablotę po jej onReady);
+    // powrót: returnFromOrgan → wyjazd wstecz
+    const started = ctrl.startDive(organ, (o) => { setCovered(true); onOpenOrgan(o); });
     if (started) setDiving(true);
   };
 
@@ -98,6 +98,12 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
 
   const ctrl = phase.kind === 'ready' ? phase.ctrl : null;
   const stateless = ctrl?.stateless ?? !!content?.card;
+  useEffect(() => { if (ctrl) ctrl.changeView = !!changeView; }, [ctrl, changeView]);
+  useEffect(() => {
+    if (!ctrl || !returnFromOrgan || !ctrl.diving) return;
+    setCovered(false);
+    ctrl.reverseDive(() => setDiving(false));
+  }, [ctrl, returnFromOrgan]);
   const st: AtlasState = stateless ? 'rest' : state;
   useEffect(() => { if (ctrl) { ctrl.reduced = reduced; ctrl.setState(st); } }, [ctrl, st, reduced]);
   useEffect(() => { if (ctrl) ctrl.setLevel(level); }, [ctrl, level]);
@@ -148,7 +154,7 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
         }}
         onPointerCancel={() => { if (dragRef.current && ctrl) { dragRef.current = null; ctrl.snap(); } }}>
         {ctrl && (
-          <Canvas flat dpr={[1, 1.5]} camera={{ fov: FOV, near: 0.01, far: 120, position: [0, 1, 7] }}
+          <Canvas flat dpr={[1, 1.5]} frameloop={covered ? 'never' : 'always'} camera={{ fov: FOV, near: 0.01, far: 120, position: [0, 1, 7] }}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }} style={{ touchAction: 'none' }}>
             <Bridge ctrl={ctrl} />
           </Canvas>
