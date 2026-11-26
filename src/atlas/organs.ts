@@ -4,7 +4,7 @@
  * 'student' (liczby, np. 100 ms, 80–100/min). Fakt z provenance 'textbook_consensus' ma dopisek „Wiedza podręcznikowa”.
  * Teksty interfejsu (np. legenda barw krwi) są w polu `interface` pliku, nie w faktach.
  */
-import { isShown, type AtlasLevel } from './palette';
+import { TEXTBOOK_LABEL, isShown, type AtlasLevel } from './palette';
 import type { AtlasFactRecord } from './facts';
 
 export interface OrganFact extends AtlasFactRecord {
@@ -21,7 +21,7 @@ interface OrganFile {
 const FILES = import.meta.glob<OrganFile>('./data/organs/*.json', { eager: true, import: 'default' });
 const BY_ORGAN: Record<string, OrganFile> = Object.fromEntries(Object.values(FILES).map((f) => [f.organ, f]));
 
-export const TEXTBOOK_LABEL = 'Wiedza podręcznikowa';
+export { TEXTBOOK_LABEL } from './palette';
 
 export interface OrganPanelItem {
   id: string;

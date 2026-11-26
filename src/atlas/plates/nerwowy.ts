@@ -125,5 +125,5 @@ export const NERWOWY: AtlasPlateLayout = {
       tier: "primary"
     }
   ],
-  creditsPl: "Modele: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP); w Z-Anatomy użyto też modeli „Brainder” (University of Washington) i „Cranial Nerves and Foramina” (University of Dundee, CAHID, CC BY 4.0). Sylwetka wyliczona z tych samych modeli. Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."
+  creditsPl: "Modele: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP); w Z-Anatomy użyto też modelu „Cranial Nerves and Foramina” (University of Dundee, CAHID, CC BY 4.0). Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0. Sylwetka wyliczona z tych samych modeli. Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."
 };

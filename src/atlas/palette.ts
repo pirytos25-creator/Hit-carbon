@@ -70,6 +70,9 @@ export function shownSummary(content: AtlasPlateContent, state: AtlasState): str
  * Zdanie o „sprincie” dla planszy bez własnego opisu momentu (protokół wzorcowy aplikacji, model §3.7).
  * To samo w sobie nie jest faktem z planszy, tylko definicją atlasu.
  */
+/** Dopisek przy fakcie z provenance 'textbook_consensus' (E1-K3; na planszach tylko w Rozszerzonym). */
+export const TEXTBOOK_LABEL = 'Wiedza podręcznikowa';
+
 export const DEFAULT_PROTOCOL_NOTE =
   '„Sprint” to koniec 45 s pracy przy ok. 88% VO₂max (6 × 45 s pracy / 45 s przerwy). Liczby z innego protokołu mają dopisek „W badaniu: …”.';
 

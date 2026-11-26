@@ -175,6 +175,18 @@ for (const f of readdirSync(join(root, 'src/atlas/plates'))) {
   const m = src.match(FACT_FIELDS);
   if (m) err(`plates/${f}: pole faktu „${m[1]}” w pliku układu (treść faktów ma być tylko w src/atlas/data/facts/)`);
 }
+// ---------------------------------------------------------------- 3c. atrybucja kory mózgu Brainder (decyzja k′)
+// Kora z podziałem Destrieux w Z-Anatomy to siatki Brain for Blender (A. M. Winkler, CC BY-SA 3.0). Plansza, której
+// podpisy wiążą się z taką siatką (mesh_bindings.json), musi mieć w stopce (creditsPl) pełną atrybucję.
+const CORTEX_MESH = /^za:.*(gyrus|sulcus|Lat_Fis|Pole\b)/i;
+const brainderPlates = [...new Set(bindings.bindings.filter((b) => CORTEX_MESH.test(b.meshId)).map((b) => b.plate))].sort();
+for (const id of brainderPlates) {
+  const c = ATLAS_SYSTEMS.find((s) => s.id === id)?.content?.creditsPl ?? '';
+  if (!/Brain for Blender/.test(c) || !/Winkler/.test(c) || !/brainder\.org/.test(c) || !/CC BY-SA 3\.0/.test(c))
+    err(`plansza ${id}: kora mózgu Brainder bez atrybucji w stopce (creditsPl: „Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0”)`);
+}
+console.log(`Plansze z korą Brainder (atrybucja w stopce): ${brainderPlates.join(', ') || 'brak'}`);
+
 // każdy rekord roli ma swój podpis w układzie, a każda liczba swoją planszę
 const layoutAnchors = new Set();
 for (const sys of ATLAS_SYSTEMS) for (const l of sys.content?.labels ?? []) layoutAnchors.add(`${sys.id}.${l.anchor}`);

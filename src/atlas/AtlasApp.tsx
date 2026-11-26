@@ -96,6 +96,8 @@ class View3DBoundary extends Component<{ children: ReactNode; fallback: ReactNod
 
 const BASE = import.meta.env.BASE_URL;
 const LEVEL_KEY = 'atlas.level';
+/** Plansza z korą mózgu Brainder (siatki Destrieux w Z-Anatomy) ma w creditsPl ten znacznik; stopka dodaje link (decyzja k′). */
+const BRAINDER_MARK = 'Brain for Blender';
 const BASIC_MAX_METRICS = 4; // model §3.5: najwyżej 4 liczby w poziomie podstawowym
 const STUDIO_BG = 'radial-gradient(120% 95% at 50% 36%, #13203A 0%, #070B14 74%)'; // S11 (Reżyser)
 
@@ -1030,7 +1032,21 @@ export function AtlasApp() {
               <a className="underline underline-offset-2 hover:text-slate-200" href="https://creativecommons.org/licenses/by/4.0/deed.pl" target="_blank" rel="noreferrer">
                 HuBMAP Human Reference Atlas – CC BY 4.0
               </a>{' '}
-              (NIH Visible Human / Indiana University). Zmiany w modelach: dopasowanie, wybór i uproszczenie struktur, kolory,
+              (NIH Visible Human / Indiana University)
+              {content.creditsPl.includes(BRAINDER_MARK) && (
+                <>
+                  ;{' '}
+                  <a className="underline underline-offset-2 hover:text-slate-200" href="https://brainder.org/brain-for-blender" target="_blank" rel="noreferrer">
+                    kora mózgu: Brain for Blender
+                  </a>{' '}
+                  (A. M. Winkler,{' '}
+                  <a className="underline underline-offset-2 hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/3.0/deed.pl" target="_blank" rel="noreferrer">
+                    CC BY-SA 3.0
+                  </a>
+                  ; w utworze zależnym CC BY-SA 4.0)
+                </>
+              )}
+              . Zmiany w modelach: dopasowanie, wybór i uproszczenie struktur, kolory,
               render. Modele z licencją niekomercyjną (NC) są zablokowane. Plansze atlasu: CC BY-SA 4.0.
               <br />
               Klawisz S (gdy plansza ma fokus) przełącza moment. Podpis wyróżnia najechanie, klawisz Tab albo dotknięcie.
