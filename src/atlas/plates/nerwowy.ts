@@ -17,6 +17,35 @@ export const NERWOWY: AtlasPlateLayout = {
     { metric: "nerwowy.metric.czestotliwosc_wyladowan_motoneuronu", anchors: ["motor_units","sciatic","deep_fibular","common_fibular"] },
   ],
   heroMetricId: "nerwowy.metric.rekrutacja_jednostek_ruchowych",
+  // M6, wyróżnik IMPULS (docs/atlas_rezyser/M6_SPECYFIKACJE_WYROZNIKOW.md W3, kontrakt KONTRAKT_WYROZNIKA.md §1).
+  // Odstępstwo od specyfikacji po kontroli M6 Dyrygenta: częstotliwość wyładowań zmierzono w m. piszczelowym przednim,
+  // więc salwa biegnie torami do tego mięśnia (n. kulszowy → n. strzałkowy wspólny → głęboki), a nie do łydki
+  // (back_motor) ani do czworogłowego (front_femoral). Role nerwu udowego i splotu lędźwiowego nie są nośnikiem tej liczby.
+  signature: {
+    id: "IMPULS",
+    namePl: "Impuls nerwowy",
+    variable: {
+      kind: "metric", // odstęp pakietów z częstotliwości (fakty .metric); kolejność etapów z ról (anatomia)
+      factIds: [
+        "nerwowy.metric.czestotliwosc_wyladowan_motoneuronu",
+        "nerwowy.metric.czestotliwosc_wyladowan_motoneuronu.rest",
+        "nerwowy.role.motor_cortex.sprint",
+        "nerwowy.role.spinal_cord.sprint",
+        "nerwowy.role.sciatic.sprint",
+        "nerwowy.role.common_fibular.sprint",
+        "nerwowy.role.deep_fibular.sprint",
+      ],
+      labelPl: "którędy biegnie rozkaz ruchu i jak często",
+    },
+    flows: ["back_fibular", "front_fibular"],
+    anchors: ["motor_cortex", "spinal_cord", "sciatic", "common_fibular", "deep_fibular"],
+    legend: [
+      { symbol: "pulse", labelPl: "jasny punkt: rozkaz w drodze (kora, rdzeń, nerw, mięsień)" },
+      { symbol: "counter", labelPl: "impulsy na sekundę w nerwie mięśnia piszczelowego przedniego" },
+    ],
+    chips: ["ruch poglądowy"], // prędkość pakietu nie koduje prędkości przewodzenia (brak faktu), więc bez „zwolnione ×N”
+    acts: [2],
+  },
   views: [
     "front",
     "back"
