@@ -65,6 +65,8 @@ try {
     // E1-K3: fakt podręcznikowy gabloty bez dosłownego cytatu (pierwszy rekord serce.json traci pole quote)
     ['atlas_check_data.mjs', 'src/atlas/data/organs/serce.json', '"quote": "', '"quote_usuniety": "', /textbook_consensus bez dosłownego cytatu/],
     // decyzja (l): cytat ze źródła zastrzeżonego (Clinical Methods, „all rights reserved”) wraca do danych produktu
+    // decyzja (k′): plansza z korą Brainder traci atrybucję autora w stopce
+    ['atlas_check_data.mjs', 'src/atlas/plates/mozg.ts', 'A. M. Winkler', 'A. M. Autor', /kora mózgu Brainder bez atrybucji/],
     ['atlas_check_data.mjs', 'src/atlas/data/organs/serce.json', '"quote": null', '"quote": "Anyone who has observed a specimen of venous blood"', /cytat przy źródle clinical_methods_cyanosis/],
   ];
   for (const [script, rel, from, to, expect] of cases) {

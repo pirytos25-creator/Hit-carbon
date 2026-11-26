@@ -149,5 +149,5 @@ export const MOZG: AtlasPlateLayout = {
       ]
     }
   ],
-  creditsPl: "Model: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP); w Z-Anatomy użyto też modeli „Brainder” i „White matter” (University of Washington). Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."
+  creditsPl: "Model: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP); w Z-Anatomy użyto też modelu „White matter” (University of Washington). Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0. Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."
 };
