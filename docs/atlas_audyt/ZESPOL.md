@@ -151,3 +151,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
   - dowód licencji: `docs/atlas_audyt/piper_darkman_MODEL_CARD.txt`; próbka: `docs/atlas_audyt/piper_probka_darkman.wav`.
   - **Uwaga techniczna:** espeak w Piperze nie działa w ścieżce z „ź” („Luźny”). Dane espeak skopiowane do `C:\Users\piryt\piper-data\espeak-ng-data`; wywołanie przez API Pythona `PiperVoice.load(..., espeak_data_dir=...)` (przykład: `atlas_raw/piper/probka.py`).
   - Generowanie 68 klipów: integrator w ML (normalizacja głośności, informacja „głos syntetyczny”).
+- **(o) Repo Hit-carbon publiczne** (decyzja użytkownika „Zostaw publiczne”). W historii publicznej: brain_macro v1.2, 68 MP3 z Edge, cytaty NC-ND z `1832819` (sprawdzone lokalnie: gałąź Wizualizatora zawiera 9868e79, 6453b2c, 1832819, 3c4afe7). Mózg z Brainder i Piper mają pierwszeństwo w ML po M5. Push i PR tylko na prośbę użytkownika. Sumy Pipera: `piper_SHA256SUMS.txt`.
