@@ -41,7 +41,7 @@ export const POWLOKOWY: AtlasPlateLayout = {
       { symbol: "particle", labelPl: "kropla potu: więcej kropli to więcej potu" },
       { symbol: "glow", labelPl: "ciepła poświata skóry (stopnie umowne)" }
     ],
-    chips: ["ilustracja"],
+    chips: ["ilustracja", "powiększone"], // stopnie przepływu i poświaty umowne; krople potu powiększone
     acts: [6, 11]
   },
   views: [

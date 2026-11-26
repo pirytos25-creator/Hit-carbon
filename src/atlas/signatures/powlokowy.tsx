@@ -12,7 +12,7 @@
  *    → chip „ilustracja”;
  *  - spoczynek = stopień 2; przejście do „Koniec treningu” pokazuje przebieg w czasie: najpierw stopień 1
  *    (start pracy, zwężenie), potem wzrost do 3 i dopiero wtedy pojawiają się krople (pocenie rozkręca się później);
- *  - krople: gęstość na m² czoło : dłoń = 14 : 1 z faktu metric.pot_czolo_i_dlon (public/atlas/powlokowy/signature/
+ *  - krople (powiększone, chip „powiększone”): gęstość na m² czoło : dłoń = 14 : 1 z faktu metric.pot_czolo_i_dlon (public/atlas/powlokowy/signature/
  *    drops.json, plate_powlokowy.py); pozostałe obszary 3 stopnie umowne.
  *  - poświata: rendery planszy (spoczynek → koniec treningu) przenika rama; komponent jej nie dubluje.
  * prefers-reduced-motion: stopklatka (pasy w stałych miejscach, gęstość i długość jak dla stopnia; bez przebiegu „start”).

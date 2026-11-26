@@ -8,7 +8,7 @@
  * potem wzrost do 3 (fakty: powlokowy.summary.sprint, role.vessels_sup / great_saphenous / cephalic .sprint; krok umowny,
  * chip „ilustracja”).
  * Krople potu: instancje nieprzezroczyste (Low: matowe, 150; High: połysk, 400) z public/atlas/powlokowy/signature/
- * drops.json; gęstość na m² czoło : dłoń = 14 : 1 z faktu metric.pot_czolo_i_dlon. Pojawiają się tylko przy zmianie
+ * drops.json; gęstość na m² czoło : dłoń = 14 : 1 z faktu metric.pot_czolo_i_dlon. Kropla powiększona (chip „powiększone”). Pojawiają się tylko przy zmianie
  * momentu (po wzroście przepływu), bez ruchu w pętli.
  * Poświata skóry: materiał planszy (bindings.json → look, uState) — wtyczka jej nie dubluje.
  *
@@ -128,7 +128,8 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
 
   // krople potu (instancje nieprzezroczyste)
   const maxDrops = low ? 150 : 400;
-  const dropGeo = createDropletGeometry(0.0032, low ? 0 : 1);
+  // promień 8 mm: w kadrze całego ciała (ok. 2,6 mm na piksel przy 1440×900) kropla musi mieć kilka pikseli → chip „powiększone”
+  const dropGeo = createDropletGeometry(0.008, low ? 0 : 1);
   const dropMat = low
     ? new THREE.MeshLambertMaterial({ color: ctx.color(SKIN_CTX) })
     : new THREE.MeshStandardMaterial({ color: ctx.color(SKIN_CTX), roughness: 0.18, metalness: 0.0 });
