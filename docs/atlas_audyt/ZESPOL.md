@@ -145,3 +145,9 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - **(n) Lektor: Piper lokalnie** (decyzja użytkownika). Najpierw sprawdzenie licencji polskich głosów (podagent Dyrygenta, bez pobierania), potem zgoda użytkownika na pobranie konkretnych plików, potem generowanie (integrator, ML).
 - **E1-K3 partia 2 + licencje cytatów scalone** (`c52033d`): opisy ról na ekranie 164 → 224, „Wiedza podręcznikowa” 101, 21 cytatów NC-ND i zastrzeżonych usuniętych z danych (zostały w historii gita `1832819`, `6453b2c`; o czyszczeniu historii decyduje koordynator). 153 fakty mają cytaty ze źródeł bez potwierdzonej CC BY/CC0; prebuild w ML usunie je z bundla.
 - **Piper** (`dyrygent/piper_glosy_licencje.md`): rekomendacja `pl_PL-darkman-medium` (dane CC0, na liście komercyjnej Pipera), narzędzie `piper-tts` 1.8.0 (GPL, nie dotyczy audio). Czeka na zgodę użytkownika na pobranie.
+- **Piper pobrany za zgodą użytkownika („Tak, pobierz”, 2026-11-27):**
+  - `piper-tts` 1.8.0 (GPL-3.0, tylko narzędzie) w `atlas_raw/piper/venv`;
+  - głos `pl_PL-darkman-medium` (rewizja HF `5ec43b18…`, SHA-256 `cf757ee3…1530` zgodne, MODEL_CARD: dane CC0, baza rdh CC0) w `atlas_raw/piper/` (poza Gitem);
+  - dowód licencji: `docs/atlas_audyt/piper_darkman_MODEL_CARD.txt`; próbka: `docs/atlas_audyt/piper_probka_darkman.wav`.
+  - **Uwaga techniczna:** espeak w Piperze nie działa w ścieżce z „ź” („Luźny”). Dane espeak skopiowane do `C:\Users\piryt\piper-data\espeak-ng-data`; wywołanie przez API Pythona `PiperVoice.load(..., espeak_data_dir=...)` (przykład: `atlas_raw/piper/probka.py`).
+  - Generowanie 68 klipów: integrator w ML (normalizacja głośności, informacja „głos syntetyczny”).
