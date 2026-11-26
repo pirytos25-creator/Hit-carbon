@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { SignatureProps2D } from './signatures/contract';
-import { EVIDENCE_PHRASE, PALETTE, flowStyle, isShown, systemOfPlate, type AtlasLevel } from './palette';
+import { EVIDENCE_PHRASE, PALETTE, TEXTBOOK_LABEL, flowStyle, isShown, systemOfPlate, type AtlasLevel } from './palette';
 import { projectToPixels, viewResolution } from './projection';
 import type {
   AtlasAnchorsFile,
@@ -271,8 +271,9 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
     const roleLines = rt ? wrapCount(extended ? rt : fullWords(rt), charsFor(FONT.role)) : 0;
     const ev = roleEvidence(l);
     const evLines = rt && ev && ev !== 'established_human' ? wrapCount(EVIDENCE_PHRASE[ev], charsFor(FONT.role)) : 0;
+    const tbLines = rt && extended && l.roleTextbook?.[state] ? 1 : 0;
     return (
-      evLines * FONT.role * 1.3 +
+      (evLines + tbLines) * FONT.role * 1.3 +
       wrapCount(extended ? l.namePl : fullWords(l.namePl), charsFor(FONT.name)) * FONT.name * 1.22 +
       (extended && l.nameLat ? wrapCount(`(${l.nameLat})`, charsFor(FONT.lat)) * FONT.lat * 1.3 : 0) +
       roleLines * FONT.role * 1.35 +
@@ -450,6 +451,12 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
         {rt && roleEvidence(l) && roleEvidence(l) !== 'established_human' ? (
           <span className="block italic text-amber-200/90" style={{ fontSize: FONT.role, lineHeight: 1.3, textAlign: align }}>
             {EVIDENCE_PHRASE[roleEvidence(l)!]}
+          </span>
+        ) : null}
+        {/* E1-K3: źródło opisu to podręcznik; tylko w Rozszerzonym (Podstawowy zostaje czysty, Dyrygent 2026-11-26) */}
+        {rt && extended && l.roleTextbook?.[state] ? (
+          <span className="block text-slate-400" style={{ fontSize: FONT.role - 2, lineHeight: 1.3, textAlign: align }}>
+            {TEXTBOOK_LABEL}
           </span>
         ) : null}
       </>

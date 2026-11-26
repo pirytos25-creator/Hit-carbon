@@ -123,6 +123,8 @@ export function buildPlate(layout: AtlasPlateLayout, file: AtlasFactsFile): Atla
       role: { rest: r.textPl ?? '', sprint: s.textPl ?? '' },
       roleStatus: { rest: r.status, sprint: s.status },
     };
+    if (r.provenance === 'textbook_consensus' || s.provenance === 'textbook_consensus')
+      label.roleTextbook = { rest: r.provenance === 'textbook_consensus', sprint: s.provenance === 'textbook_consensus' };
     // źródła podpisu: oba stany (np. spoczynek to opis budowy bez źródła, a moment to opis z podręcznika – E1-K3)
     const refs = [...new Set([...r.referenceIds, ...s.referenceIds])];
     if (refs.length) label.referenceIds = refs;
