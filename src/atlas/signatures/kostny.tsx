@@ -98,18 +98,16 @@ function cumulative(pts: Pt[]): number[] {
 export default function KostnySignature({ view, state01, changeView, reducedMotion, paths, anchorPts, project, unit, colors }: SignatureProps2D) {
   const track = paths.find((p) => p.id === 'load_path_r');
   const [mask, setMask] = useState<{ href: string; x: number; y: number; w: number; h: number } | null>(null);
+  const [axes, setAxes] = useState<Pt[] | null>(null);
   const segRefs = useRef<(SVGPolylineElement | null)[]>([]);
   const groupRef = useRef<SVGGElement | null>(null);
   const uid = useMemo(() => `kost-${view}-${Math.random().toString(36).slice(2, 8)}`, [view]);
 
-  // węzły fali: podparcie stopy → osie stawów (kotwice) → koniec toru (kość krzyżowa).
+  // węzły fali: podparcie stopy → osie stawów (kotwice *_axis z anchors.json) → koniec toru (kość krzyżowa).
   // Rama tworzy `paths`, `anchorPts` i `project` od nowa przy każdym renderze, więc pamiętamy je po kluczu.
   let nodes: Pt[] = [];
   if (track && track.pts.length >= 2) {
-    nodes = [track.pts[0]];
-    for (const k of ['ankle_axis', 'knee_axis', 'hip_axis']) if (anchorPts[k]) nodes.push(anchorPts[k]);
-    nodes.push(track.pts[track.pts.length - 1]);
-    if (nodes.length < 4) nodes = track.pts;
+    nodes = axes && axes.length === 3 ? [track.pts[0], ...axes, track.pts[track.pts.length - 1]] : track.pts;
   }
   const geomKey = nodes.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -120,7 +118,8 @@ export default function KostnySignature({ view, state01, changeView, reducedMoti
   state01Ref.current = state01;
   const cum = useMemo(() => cumulative(pts), [pts]);
   const total = cum[cum.length - 1] ?? 0;
-  const width = total * 0.07; // szerokość pasma ≈ grubość trzonu kości udowej na obrazie
+  // pasmo szersze niż kość: kształt rozjaśnienia wyznacza maska kości (cała kość jaśnieje, a nie kreska na osi)
+  const width = total * 0.16;
 
   // maska: wycinek obrazu wokół toru (mniejsza maska = taniej), pozycja obrazu z rzutu środka kamery
   useEffect(() => {
@@ -137,6 +136,8 @@ export default function KostnySignature({ view, state01, changeView, reducedMoti
         if (!c) return null;
         const ox = c[0] - res[0] / 2;
         const oy = c[1] - res[1] / 2;
+        const ax = ['ankle_axis', 'knee_axis', 'hip_axis'].map((k) => v.anchors[k]).filter(Boolean);
+        if (ax.length === 3 && alive) setAxes(ax.map(([u, w]) => [ox + u * res[0], oy + w * res[1]] as Pt));
         const xs = pts.map((p) => p[0] - ox);
         const ys = pts.map((p) => p[1] - oy);
         const m = total * 0.16;
@@ -213,9 +214,9 @@ export default function KostnySignature({ view, state01, changeView, reducedMoti
         <g ref={groupRef} opacity={still ? state01 : 0}>
           {/* trzy pasma: miękka poświata w barwie bone.light i jasny rdzeń (objętość bez rozmycia) */}
           {[
-            { w: 1.0, c: 'light', o: 0.45 },
-            { w: 0.62, c: 'light', o: 0.7 },
-            { w: 0.3, c: '#F4EEDF', o: 0.9 },
+            { w: 1.0, c: 'light', o: 0.5 },
+            { w: 0.6, c: 'light', o: 0.6 },
+            { w: 0.32, c: '#EFE6CF', o: 0.55 },
           ].map((s, i) => (
             <polyline
               key={i}
@@ -236,7 +237,7 @@ export default function KostnySignature({ view, state01, changeView, reducedMoti
         </g>
       </g>
       {showHero && (
-        <g transform={`translate(${sole[0] - textW - pad * 3}, ${sole[1] - fs * 3.2})`}>
+        <g transform={`translate(${sole[0] - textW - pad * 4}, ${sole[1] - fs * 0.4})`}>
           <rect x={-pad} y={-fs - pad * 0.6} width={textW + pad * 2} height={fs + pad * 1.8} rx={4 * unit} fill={LABEL_BG} fillOpacity={0.9} />
           <text x={0} y={0} fill={LABEL_FG} style={{ font: `600 ${fs}px var(--font-mono, monospace)` }}>
             {hero}

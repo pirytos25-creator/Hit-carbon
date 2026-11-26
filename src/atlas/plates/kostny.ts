@@ -165,8 +165,9 @@ export const KOSTNY: AtlasPlateLayout = {
   ],
   // M6: wyróżnik KONSTRUKCJA (docs/atlas_rezyser/M6_SPECYFIKACJE_WYROZNIKOW.md W2, kontrakt KONTRAKT_WYROZNIKA.md §1).
   // Fala rozjaśnienia w kościach nogi podporowej: czas przejścia = kontakt stopy (ok. 0,24–0,27 s) × 4, szczyt
-  // jasności w 35–50% przejścia (szczyt nacisku). Kotwice: podpisy, których fala nie zasłania (wolne 14 px),
-  // oraz osie stawów (*_axis, węzły fali, bez podpisów).
+  // jasności w 35–50% przejścia (szczyt nacisku). Kotwice: podpisy, których fala nie zasłania (wolne 14 px).
+  // Osie stawów (ankle_axis, knee_axis, hip_axis: węzły fali, bez podpisów) są w public/atlas/kostny/anchors.json;
+  // walidator dopuszcza tu tylko kotwice z podpisami, więc komponent 2D czyta je wprost z anchors.json.
   signature: {
     id: 'KONSTRUKCJA',
     namePl: 'Konstrukcja szkieletu',
@@ -179,7 +180,6 @@ export const KOSTNY: AtlasPlateLayout = {
     anchors: [
       'tibia', 'femur', 'hip_bone', 'knee', 'patella', 'fibula',
       'calcaneus', 'talus', 'lumbar', 'disc', 'sacrum', 'femoral_head',
-      'ankle_axis', 'knee_axis', 'hip_axis',
     ],
     legend: [
       { symbol: 'glow', labelPl: 'rozjaśnienie w kości: nacisk podłoża biegnie przez szkielet' },
