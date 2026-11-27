@@ -91,7 +91,8 @@ for (const f of organDir) {
   if (!d.organ) err(`organs/${f}: brak pola organ`);
   for (const x of d.facts) {
     if (x.organ !== d.organ) err(`organs/${f}: fakt ${x.id} z innym organ (${x.organ})`);
-    if (!x.id.startsWith(`${d.organ}.`)) err(`organs/${f}: ID ${x.id} bez prefiksu ${d.organ}.`);
+    // prefiks = narząd; gablota mózgu ma `mozg_gablota.`, żeby jej ID nie myliły się z faktami planszy mozg (E1-K3 3b)
+    if (!x.id.startsWith(`${d.organ}.`) && !x.id.startsWith(`${d.organ}_gablota.`)) err(`organs/${f}: ID ${x.id} bez prefiksu ${d.organ}.`);
   }
   organFacts.push(...d.facts);
   if (d.lesson) organLessons.push({ file: f, lesson: d.lesson });
