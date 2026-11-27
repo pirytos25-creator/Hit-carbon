@@ -156,3 +156,17 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - **M5 ZALICZONY i scalony** (`70f9b04`, audyt `wizualizator_M5.md`), razem z hostem wyróżników 3D (`107d5fb`). Teksty lekcji gabloty w kontroli. Partia 3b (55 faktów narządów) zatwierdzona; partia 3a po rundzie 1 (37 OK, 12 do rundy 2, 15 bez pokrycia).
 - **(p) Priorytet pokazu „wow”**: bramka B odłożona, ML wstrzymany po ML1–ML4 (scalone `45c3ece`). Kolejność M6 → M8 (pomocnik 3D na nerkę i wątrobę) → M7 → M9 szlif (ścieżka pokazu).
 - **M6 ZALICZONY** (`c8f103f`): 4 wyróżniki scalone i sprawdzone w 2D i 3D. ML5 i ML6 integratora scalone (`7f7bbcd`, zrobione przed (p)). Pomocnik 3D M8b: `local_7df2f5b8…`.
+
+## STAN DO WZNOWIENIA (2026-11-27, po M6 i M8a; limit konta 84% tygodniowego)
+- `atlas-uklady` = `a63ddfc` (lokalnie, bez push). Zawiera:
+  - M3–M6 (rama, 4 wyróżniki), M5 (gablota serca), M8a (gablota ogólna, `KONTRAKT_GABLOTY.md`);
+  - ML1–ML6 (zrobione przed decyzją (p));
+  - partie faktów 1 i 2.
+- **W toku:**
+  - Wizualizator (`local_dc5e6e98…`): M8c, gablota mózgu na Brainder. WIP mózgu filmu na `wip/mozg-filmu-brainder` (`2770ef0`), NIE scalać;
+  - pomocnik 3D (`local_7df2f5b8…`, gałąź `claude/serene-jepsen-cb3db6`): M8b, nerka i wątroba według kontraktu;
+  - integrator (`local_172431d6…`): `server.fs.allow`, rejestr serca, lekcja serca (10 tekstów zatwierdzonych), **partia 3b** (55 faktów narządów), partia 3a (49);
+  - Reżyser (`local_0e06d3c8…`): scenariusze filmów nerki, wątroby i mózgu, specyfikacje 8 wyróżników M7, ścieżka pokazu;
+  - agenci kostny i nerwowy: wzmocnienie efektu 3D na pokaz.
+- **Następne:** M7 (8 wyróżników: oddechowy, pokarmowy, moczowy, limfatyczny, hormonalny, mięśniowy, mózg, rozrodczy) po specyfikacjach Reżysera; potem M9 szlif i ścieżka pokazu.
+- Zlecenia w pliku: `side-session-notes/…/dyrygent/ZLECENIA_otwarte.md`.
