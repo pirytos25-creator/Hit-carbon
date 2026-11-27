@@ -31,7 +31,7 @@ signature: {
     { symbol: 'particle', labelPl: 'krwinka (powiększona)' },
     { symbol: 'flow', labelPl: 'kierunek przepływu krwi' },
   ],
-  chips: ['powiększone'],                   // 'powiększone' | 'ilustracja' | 'ruch poglądowy' | 'schemat · bez skali' | 'zwolnione ×N'
+  chips: ['powiększone'],                   // 'powiększone' | 'ilustracja' | 'ruch poglądowy' | 'schemat · bez skali' | 'przerwa umowna' | 'zwolnione ×N'
   acts: [3, 6],                             // akty filmu (mapa w decyzji Dyrygenta §3)
 }
 ```
@@ -39,7 +39,7 @@ signature: {
 Zasady danych:
 - **Wielkość ruchu tylko z faktu** `checked_*` (`variable.kind = 'metric'`, walidator sprawdza każdy `factIds`: istnieje, ta plansza, status checked). Gdy fakty dają kierunek, a krok między stopniami jest umowny (np. ROZDZIAŁ: 3 stopnie przepływu), `kind: 'metric'` + chip „ilustracja”. Bez faktu: `kind: 'illustration'` z najwyżej 3 stopniami i chipem „ilustracja”; `kind: 'order'` dla samej kolejności zdarzeń (np. IMPULS: mózg → rdzeń → nerw → mięsień).
 - Teksty `namePl`, `variable.labelPl`, `legend[].labelPl` to teksty interfejsu, nie fakty. Nie mogą zawierać liczb ani twierdzeń o zmianie (walidator: brak cyfr). Liczba trafia na ekran tylko z metryki.
-- Chipy nie podlegają regule „bez cyfr”, ale muszą być z listy: „powiększone”, „ilustracja”, „ruch poglądowy”, „schemat · bez skali” albo „zwolnione ×N” z konkretną liczbą N (np. „zwolnione ×4”), którą wyznacza reguła wyróżnika. Walidator odrzuca inne chipy i „×N” bez liczby.
+- Chipy nie podlegają regule „bez cyfr”, ale muszą być z listy: „powiększone”, „ilustracja”, „ruch poglądowy”, „schemat · bez skali”, „przerwa umowna” (odstęp między falami ruchu przyjęty dla czytelności, np. kostny 0,8 s; I-1 Dyrygenta) albo „zwolnione ×N” z konkretną liczbą N (np. „zwolnione ×4”), którą wyznacza reguła wyróżnika. Walidator odrzuca inne chipy i „×N” bez liczby.
 - `flows` to **dane torów**, a nie rysowane strzałki. Cząstki jadą po torze; strzałka istnieje tylko w legendzie.
 
 ### 1a. Pola specyfikacji Reżysera → kontrakt

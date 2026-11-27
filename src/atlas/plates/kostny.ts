@@ -163,5 +163,31 @@ export const KOSTNY: AtlasPlateLayout = {
       tier: "student"
     }
   ],
+  // M6: wyróżnik KONSTRUKCJA (docs/atlas_rezyser/M6_SPECYFIKACJE_WYROZNIKOW.md W2, kontrakt KONTRAKT_WYROZNIKA.md §1).
+  // Fala rozjaśnienia w kościach nogi podporowej: czas przejścia = kontakt stopy (ok. 0,24–0,27 s) × 4, szczyt
+  // jasności w 35–50% przejścia (szczyt nacisku). Kotwice: podpisy, których fala nie zasłania (wolne 14 px).
+  // Osie stawów (ankle_axis, knee_axis, hip_axis: węzły fali, bez podpisów) są w public/atlas/kostny/anchors.json;
+  // walidator dopuszcza tu tylko kotwice z podpisami, więc komponent 2D czyta je wprost z anchors.json.
+  signature: {
+    id: 'KONSTRUKCJA',
+    namePl: 'Konstrukcja szkieletu',
+    variable: {
+      kind: 'metric',
+      factIds: ['kostny.metric.szczyt_nacisku_podloza_na_stope', 'kostny.metric.kontakt_stopy_z_podlozem'],
+      labelPl: 'ile i którędy kości przenoszą nacisk podłoża',
+    },
+    flows: ['load_path_r'],
+    anchors: [
+      'tibia', 'femur', 'hip_bone', 'knee', 'patella', 'fibula',
+      'calcaneus', 'talus', 'lumbar', 'disc', 'sacrum', 'femoral_head',
+    ],
+    legend: [
+      { symbol: 'glow', labelPl: 'rozjaśnienie w kości: nacisk podłoża biegnie przez szkielet' },
+      { symbol: 'counter', labelPl: 'ile razy więcej niż ciężar ciała' },
+      { symbol: 'flow', labelPl: 'kierunek przenoszenia nacisku' },
+    ],
+    chips: ['zwolnione ×4', 'przerwa umowna'], // przerwa 0,8 s między falami: brak sprawdzonej kadencji dla naszego tempa
+    acts: [1, 12],
+  },
   creditsPl: "Modele: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Wnętrze kości w przekroju: schemat. W widoku z boku pominięto prawą kończynę górną (zasłaniała miednicę). Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."
 };

@@ -1,6 +1,6 @@
 # Źródła otwartych zasobów 3D, danych naukowych i licencje (BIOGENESIS Overdrive)
 
-Wszystkie zasoby zewnętrzne użyte w projekcie pochodzą wyłącznie z bezpłatnych, otwartych repozytoriów naukowych i projektowych (0 PLN kosztów). Dane surowe przed przetworzeniem znajdują się tymczasowo w `assets_raw/` (ignorowanym przez Git), natomiast zoptymalizowane zasoby scenowe w `public/models/` i `public/textures/`.
+Wszystkie zasoby zewnętrzne użyte w projekcie pochodzą z bezpłatnych, otwartych repozytoriów naukowych i projektowych (0 PLN kosztów). **Poprawki ML6 (2026-11-27, audyt komercyjny `docs/atlas_audyt/AUDYT_KOMERCYJNY.md`):** mózg filmu (Allen v1.2) i lektor (Edge) nie mają potwierdzonego prawa do użytku komercyjnego i są do wymiany (decyzje użytkownika (m) i (n)); rejestr plików produktu: `docs/ASSET_REGISTRY.json`; zbiorcze podpisy: `NOTICE`; ekran w aplikacji: `#zrodla`. Dane surowe przed przetworzeniem znajdują się tymczasowo w `assets_raw/` (ignorowanym przez Git), natomiast zoptymalizowane zasoby scenowe w `public/models/` i `public/textures/`.
 
 ---
 
@@ -16,9 +16,9 @@ Wszystkie zasoby zewnętrzne użyte w projekcie pochodzą wyłącznie z bezpłat
   - `VH_Male/v1.2/VH_M_Heart.glb` (serce dorosłego człowieka)
   - `VH_Male/v1.2/VH_M_Blood_Vasculature_Heart.glb` (naczynia wieńcowe i pnie naczyniowe serca)
   - `VH_Male/v1.2/VH_M_Lung.glb` (płuca i drzewo oskrzelowe)
-  - `VH_Male/v1.2/Allen_M_Brain.glb` (mózg z zakrętami, bruzdami, móżdżkiem, hipokampem i strukturami podkorowymi na bazie Allen Human Brain Atlas & Visible Human)
+  - `VH_Male/v1.2/Allen_M_Brain.glb` (mózg z zakrętami, bruzdami, móżdżkiem, hipokampem i strukturami podkorowymi na bazie Allen Human Brain Atlas & Visible Human). **Uwaga (ML6):** wersja **v1.2** tego modelu **nie** była na CC BY 4.0; warunki Allen Institute dla tej wersji nie dopuszczają użytku komercyjnego. Licencję CC BY 4.0 Allen podaje dopiero od 1.09.2022 (HRA v1.3, https://3d.nih.gov/entries/20960). `public/models/brain_macro.glb` z v1.2 jest **do wymiany**: decyzja użytkownika (m) – przebudowa z kory Brain for Blender (Z-Anatomy, CC BY-SA).
 - **Źródło:** https://github.com/hubmapconsortium/ccf-3d-reference-object-library
-- **Licencja:** **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+- **Licencja:** **Creative Commons Attribution 4.0 International (CC BY 4.0)** dla serca, naczyń serca i płuc (z wyjątkiem Allen_M_Brain v1.2, wyżej).
 - **Atrybucja wymagana:** Human Biomolecular Atlas Program (HuBMAP) / Indiana University Cyberscience & DBCLS / NIH Visible Human / Allen Institute for Brain Science (modyfikacja: decymacja, nadanie shape keys skurczu/oddechu/przekroju oraz tekstur PBR w Blenderze 5.2).
 
 ---
@@ -46,8 +46,10 @@ Wszystkie pliki atomowe z bazy **RCSB PDB / wwPDB** należą do **domeny publicz
 ## 5. Tekstury, modele proceduralne, narracja i ścieżka dźwiękowa
 - **Proceduralne tekstury PBR i shadery** (`src/shaders/bioPbrTextures.ts`, `src/shaders/cutawayShader.ts`, `vascularFlowShader.ts`, `actionPotentialShader.ts`, `membraneProtonShader.ts`): napisane od zera w ramach projektu BIOGENESIS (własne / MIT-kompatybilne).
 - **Ścieżka dźwiękowa i SFX** (`AdaptiveMusicEngine.ts`, `SpatialAudioSystem.ts`): syntezowana lokalnie w czasie rzeczywistym za pomocą Web Audio API (0 zewnętrznych próbek płatnych).
-- **Lektor polski** (`public/audio/narration/*.mp3`): wygenerowany lokalnie za pomocą otwartego narzędzia `edge-tts` (głosy `pl-PL-MarekNeural` oraz `pl-PL-ZofiaNeural`).
-- **Oprogramowanie i biblioteki UI/3D:** React, Three.js, React Three Fiber, Drei, Postprocessing, GSAP, Zustand, Tailwind CSS, Lucide Icons — otwarte licencje MIT. Blender 5.2.1 LTS oraz FFmpeg 9.0 użyte wyłącznie jako lokalne narzędzia produkcyjne offline.
+- **Lektor polski** (`public/audio/narration/*.mp3`): **nie lokalnie** – `edge-tts` wysyła tekst do usługi „Czytaj na głos” przeglądarki Microsoft Edge (głosy `pl-PL-MarekNeural` i `pl-PL-ZofiaNeural`) i zapisuje odpowiedź. Nie znaleziono dokumentu Microsoftu, który dopuszcza komercyjne użycie tych nagrań (komercję wprost dopuszcza płatna usługa Azure). **Do wymiany:** decyzja użytkownika (n) – lokalny syntezator Piper (kod MIT) z głosem o licencji dopuszczającej komercję; w filmie informacja „głos syntetyczny”.
+- **Oprogramowanie i biblioteki UI/3D** (pełna lista z wersjami: `src/credits/libraries.generated.json`, generowana przy buildzie): React, React DOM, Three.js, React Three Fiber, Drei, @react-three/postprocessing, Zustand, Tailwind CSS – **MIT**; Lucide (`lucide-react`) – **ISC**; `postprocessing` – **Zlib**; dekoder Draco (z pakietu three, kopiowany do `dist/draco/`) – **Apache-2.0**. **GSAP usunięty** (ML4; był na własnej licencji GreenSock „Standard no-charge”, nie MIT, i nie był używany).
+- **Czcionki:** Figtree, JetBrains Mono, Noto Sans – **SIL Open Font License 1.1**, z własnego serwera przez pakiety `@fontsource/*` (ML4; wcześniej Google Fonts CDN, co przekazywało adres IP ucznia do Google).
+- Blender 5.2.1 LTS oraz FFmpeg 9.0 użyte wyłącznie jako lokalne narzędzia produkcyjne offline.
 
 ---
 
@@ -62,7 +64,7 @@ Rendery plansz (`public/atlas/<układ>/*.webp`) powstały lokalnie w Blenderze 5
 | Źródło | Licencja | Wymagana atrybucja | Użycie w atlasie |
 |---|---|---|---|
 | **Z-Anatomy** (`Startup.blend`) | **CC BY-SA 4.0** | Z-Anatomy (Gauthier Kervyn, Marcin Zieliński) | szkielet, mięśnie, naczynia (krzywe), nerwy, narządy, mózg, gruczoły |
-| **BodyParts3D** (baza większości modeli Z-Anatomy) | **CC BY-SA 2.1 JP** | © The Database Center for Life Science (DBCLS) | pośrednio, przez Z-Anatomy |
+| **BodyParts3D** (baza większości modeli Z-Anatomy) | **CC BY-SA 2.1 JP** (wersja, z której korzysta Z-Anatomy); dziś DBCLS udostępnia BodyParts3D na **CC BY 4.0** | © The Database Center for Life Science (DBCLS) | pośrednio, przez Z-Anatomy |
 | **HuBMAP Human Reference Atlas**, CCF 3D Reference Object Library (VH Male / VH Female) | **CC BY 4.0** | HuBMAP; NIH Visible Human / Indiana University | narządy w zbliżeniach i wybrane narządy w widokach całego ciała (tabela niżej) |
 | **RCSB PDB** (`5H53`, przez Molecular Nodes) | domena publiczna / CC0 | Fujii i Namba 2017 (źródło struktury) | mięśniowy: mostek poprzeczny |
 | Modele dołączone do Z-Anatomy (wg `Readme.md` Z-Anatomy): „White matter” (University of Washington), „Cranial Nerves and Foramina” (University of Dundee, CAHID, **CC BY 4.0**) | w ramach Z-Anatomy | University of Washington; University of Dundee, CAHID | istota biała i nerwy czaszkowe (wzór lub część modeli Z-Anatomy) |
@@ -80,8 +82,8 @@ Z-Anatomy zawiera dwa modele na licencjach niekomercyjnych: **nerkę (CC BY-NC)*
 ### Układy
 | Plansza | Z-Anatomy (CC BY-SA 4.0, na bazie BodyParts3D) | HuBMAP (CC BY 4.0) | Inne |
 |---|---|---|---|
-| Nerwowy | nerwy, rdzeń, mózg, szkielet | – | – |
-| Mózg | półkule, móżdżek, pień, struktury przekroju | – | – |
+| Nerwowy | nerwy, rdzeń, mózg, szkielet | – | kora: Brain for Blender (A. M. Winkler, CC BY-SA 3.0) |
+| Mózg | półkule, móżdżek, pień, struktury przekroju | – | kora: Brain for Blender (A. M. Winkler, CC BY-SA 3.0) |
 | Dokrewny (hormonalny) | gruczoły dokrewne, naczynia, szkielet | nerki (VH Male) | schemat kory i rdzenia nadnercza: BIOGENESIS |
 | Mięśniowy | mięśnie, szkielet | – | PDB 5H53 (domena publiczna) |
 | Kostny | szkielet | – | schemat wnętrza kości: BIOGENESIS |

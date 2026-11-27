@@ -14,6 +14,36 @@ export const POWLOKOWY: AtlasPlateLayout = {
   changeIllustration: ["skin_forehead","skin_back","skin_trunk","sweat_gland","vessels_sup"],
   heroMetricId: "powlokowy.metric.energia_z_pracy_miesni_zamieniana_w_cieplo",
   scaleFreeViews: ["detail"],
+  // Wyróżnik CIEPŁO (M6, docs/atlas_rezyser/M6_SPECYFIKACJE_WYROZNIKOW.md §W4 i §7; kontrakt KONTRAKT_WYROZNIKA.md).
+  // Komponent 2D: src/atlas/signatures/powlokowy.tsx; wtyczka 3D: src/biomotion/signatures/powlokowy.ts.
+  // Krople potu: public/atlas/powlokowy/signature/drops.json (plate_powlokowy.py, ATLAS_SIGNATURE=1).
+  signature: {
+    id: "CIEPLO",
+    namePl: "Ciepło i pot",
+    variable: {
+      // kierunek przepływu skórnego (start: zwężenie, po pracy: więcej krwi) i proporcja potu czoło : dłoń z faktów;
+      // krok między stopniami przepływu i poświaty jest umowny → chip „ilustracja”
+      kind: "metric",
+      factIds: [
+        "powlokowy.summary.sprint",
+        "powlokowy.role.vessels_sup.sprint",
+        "powlokowy.role.great_saphenous.sprint",
+        "powlokowy.role.cephalic.sprint",
+        "powlokowy.metric.pot_czolo_i_dlon",
+        "powlokowy.metric.energia_z_pracy_miesni_zamieniana_w_cieplo"
+      ],
+      labelPl: "ile krwi płynie pod skórą i gdzie ciało się poci"
+    },
+    flows: ["vein_saphenous", "vein_small_saphenous", "vein_cephalic"],
+    anchors: ["skin_forehead", "skin_trunk", "great_saphenous", "cephalic", "basilic", "skin_back", "small_saphenous"],
+    legend: [
+      { symbol: "flow", labelPl: "jasny pas w żyle pod skórą: więcej krwi oddaje ciepło" },
+      { symbol: "particle", labelPl: "kropla potu: więcej kropli to więcej potu" },
+      { symbol: "glow", labelPl: "ciepła poświata skóry (stopnie umowne)" }
+    ],
+    chips: ["ilustracja", "powiększone"], // stopnie przepływu i poświaty umowne; krople potu powiększone
+    acts: [6, 11]
+  },
   views: [
     "front",
     "back",

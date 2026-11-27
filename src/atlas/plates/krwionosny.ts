@@ -19,6 +19,31 @@ export const KRWIONOSNY: AtlasPlateLayout = {
     { metric: "krwionosny.metric.objetosc_wyrzutowa", anchors: ["d_left_ventricle"] },
   ],
   heroMetricId: "krwionosny.metric.udzial_miesni_w_przeplywie_krwi",
+  // M6, wyróżnik ROZDZIAŁ (docs/atlas_rezyser/M6_SPECYFIKACJE_WYROZNIKOW.md §W1 i §7). Stopnie przepływu na torach
+  // i reguła: src/atlas/signatures/krwionosny.tsx (2D), src/biomotion/signatures/krwionosny.ts (3D).
+  signature: {
+    id: "ROZDZIAL",
+    namePl: "Rozdział krwi",
+    variable: {
+      kind: "metric", // kierunek z faktów, krok między stopniami umowny → chip „ilustracja”
+      factIds: [
+        "krwionosny.metric.udzial_miesni_w_przeplywie_krwi",
+        "krwionosny.metric.udzial_miesni_w_przeplywie_krwi.rest",
+        "krwionosny.role.femoral.sprint",
+        "krwionosny.role.portal.sprint",
+        "krwionosny.role.carotid.sprint",
+      ],
+      labelPl: "dokąd płynie krew",
+    },
+    flows: ["artery_leg", "vein_leg", "artery_gut", "artery_head"],
+    anchors: ["femoral", "saphenous", "portal", "carotid", "aortic_arch"],
+    legend: [
+      { symbol: "flow", labelPl: "krew w ruchu: szybciej i jaśniej znaczy więcej krwi" },
+      { symbol: "particle", labelPl: "krwinka czerwona lub niebieska: krew utlenowana lub odtlenowana (kolor umowny)" },
+    ],
+    chips: ["ilustracja", "powiększone"],
+    acts: [3, 6, 12],
+  },
   views: [
     "front",
     "detail"

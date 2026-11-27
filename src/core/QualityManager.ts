@@ -120,3 +120,27 @@ export class AdaptiveQualityController {
     }
   }
 }
+
+/**
+ * ML5: poziom jakości na start. Słaby sprzęt (renderer programowy, zintegrowane GPU telefonów i starszych laptopów,
+ * mało pamięci lub rdzeni, ekran dotykowy telefonu) zaczyna od 'Low'; adaptacja może potem podnieść poziom, gdy
+ * klatki są szybkie (AdaptiveQualityController). Pozostałe: 'High' jak dotąd.
+ */
+export function detectInitialQualityTier(): QualityTier {
+  try {
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    if (window.matchMedia?.('(max-width: 767px) and (pointer: coarse)').matches) return 'Low';
+    if ((nav.deviceMemory ?? 8) <= 4 || (nav.hardwareConcurrency ?? 8) <= 4) return 'Low';
+    const canvas = document.createElement('canvas');
+    const gl = (canvas.getContext('webgl2') ?? canvas.getContext('webgl')) as WebGLRenderingContext | null;
+    if (!gl) return 'Low';
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    if (/SwiftShader|llvmpipe|Software|Microsoft Basic Render|Mali|Adreno|PowerVR|Intel.*(HD|UHD) Graphics/i.test(renderer)) return 'Low';
+    if (/Intel.*Iris/i.test(renderer)) return 'Medium';
+    return 'High';
+  } catch {
+    return 'Medium';
+  }
+}

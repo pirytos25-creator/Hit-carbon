@@ -2,21 +2,26 @@ import { StrictMode, lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { assetUrl } from './core/assetUrl';
+import PhoneFallback, { filmForced, isPhone } from './ui/PhoneFallback';
 
 // Atlas układów to osobny tryb pod adresem #atlas (bez sceny 3D i 12 aktów).
 const AtlasApp = lazy(() => import('./atlas/AtlasApp'));
 // ML1: ekran „Źródła i licencje” (#zrodla), wspólny dla atlasu, widoku 3D, gablot i filmu.
 const SourcesPage = lazy(() => import('./credits/SourcesPage'));
+// ML5: wersja tekstowa filmu (#film-tekst) i ekran zastępczy na telefon.
+const FilmTextPage = lazy(() => import('./ui/FilmTextPage'));
 
 const isAtlas = () => window.location.hash.startsWith('#atlas');
 const isSources = () => window.location.hash.startsWith('#zrodla');
-type Mode = 'atlas' | 'zrodla' | 'film';
-const modeNow = (): Mode => (isAtlas() ? 'atlas' : isSources() ? 'zrodla' : 'film');
+const isFilmText = () => window.location.hash.startsWith('#film-tekst');
+type Mode = 'atlas' | 'zrodla' | 'film-tekst' | 'film';
+const modeNow = (): Mode => (isAtlas() ? 'atlas' : isSources() ? 'zrodla' : isFilmText() ? 'film-tekst' : 'film');
 
 // Film: wczesne wczytanie modelu siłowni i manifestu narracji (dawniej <link rel="preload"> w index.html, które
 // wczytywało je także w #atlas i dawało ostrzeżenia w konsoli). Atlas ich nie potrzebuje.
-if (modeNow() === 'film') {
-  for (const href of ['/models/athlete_gym.glb', '/audio/narration/manifest.json']) {
+if (modeNow() === 'film' && (!isPhone() || filmForced())) {
+  for (const href of [assetUrl('/models/athlete_gym.glb'), assetUrl('/audio/narration/manifest.json')]) {
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'fetch';
@@ -28,6 +33,7 @@ if (modeNow() === 'film') {
 
 function Root() {
   const [mode] = useState(modeNow);
+  const [phoneGate, setPhoneGate] = useState(() => isPhone() && !filmForced());
   useEffect(() => {
     const onHash = () => {
       // Zmiana trybu (film <-> atlas <-> źródła): pełne przeładowanie, żeby każdy tryb startował czysto.
@@ -37,8 +43,8 @@ function Root() {
     return () => window.removeEventListener('hashchange', onHash);
   }, [mode]);
 
-  if (mode === 'film') return <App />;
-  return <Suspense fallback={null}>{mode === 'atlas' ? <AtlasApp /> : <SourcesPage />}</Suspense>;
+  if (mode === 'film') return phoneGate ? <PhoneFallback onForce={() => setPhoneGate(false)} /> : <App />;
+  return <Suspense fallback={null}>{mode === 'atlas' ? <AtlasApp /> : mode === 'film-tekst' ? <FilmTextPage /> : <SourcesPage />}</Suspense>;
 }
 
 createRoot(document.getElementById('root')!).render(

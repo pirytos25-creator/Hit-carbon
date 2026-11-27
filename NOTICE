@@ -1,0 +1,39 @@
+BIOGENESIS: The HIIT Experience – materiały osób trzecich (NOTICE)
+Stan: 2026-11-27. Pełny rejestr plików: docs/ASSET_REGISTRY.json. W aplikacji: ekran „Źródła i licencje” (#zrodla).
+
+MODELE I DANE ANATOMICZNE
+- Z-Anatomy (Gauthier Kervyn, Marcin Zieliński), https://github.com/Z-Anatomy/Models-of-human-anatomy
+  Licencja: CC BY-SA 4.0. Zmiany: wybór i uproszczenie struktur, przekroje, kolory, render 2D, eksport 3D.
+- BodyParts3D, (c) The Database Center for Life Science (DBCLS), https://lifesciencedb.jp/bp3d/
+  Licencja wersji użytej w Z-Anatomy: CC BY-SA 2.1 JP (https://creativecommons.org/licenses/by-sa/2.1/jp/).
+- Kora mózgu: Brain for Blender, Anderson M. Winkler, brainder.org, https://brainder.org/brain-for-blender
+  Licencja: CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0. Siatki z FreeSurfer 5.2.0, MRI jednej osoby.
+- „Cranial Nerves and Foramina”, University of Dundee, CAHID (w Z-Anatomy). Licencja: CC BY 4.0.
+- HuBMAP Human Reference Atlas, CCF 3D Reference Object Library; NIH Visible Human / Indiana University,
+  https://github.com/hubmapconsortium/ccf-3d-reference-object-library. Licencja: CC BY 4.0.
+  Zmiany: dopasowanie do szkieletu Z-Anatomy, decymacja, ruch (shape keys), przekroje, materiały, render.
+- RCSB Protein Data Bank / wwPDB: 5H53, 8H9T, 5XTD, 3KG2, 1B8M, https://www.rcsb.org/. CC0 1.0.
+- MakeHuman / MPFB2 (siatka bazowa, targety, szkielet). CC0 1.0.
+- Poly Haven, HDRI studio_small_09, https://polyhaven.com/a/studio_small_09. CC0 1.0.
+
+TEKSTY ŹRÓDŁOWE
+- Betts, J. G., Desaix, P., Johnson, E., Johnson, J. E., Korol, O., Kruse, D., Poe, B., Wise, J. A., Womble, M.,
+  Young, K. A. Anatomy and Physiology 2e. OpenStax, Houston 2022. Access for free at
+  https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction
+  Licencja: CC BY 4.0 (wersja: repozytorium openstax/osbooks-anatomy-physiology, commit b0058a7 z 11.03.2026).
+  Zmiany: tekst przetłumaczony na polski i opracowany na nowo.
+- Pozostałe publikacje są cytowane odnośnikiem (autorzy, tytuł, PMID/DOI) przy faktach w atlasie i w filmie.
+
+CZCIONKI (SIL Open Font License 1.1, https://openfontlicense.org/)
+- Figtree (Erik Kennedy), JetBrains Mono (JetBrains), Noto Sans (Google, Noto Project) – przez pakiety @fontsource.
+
+BIBLIOTEKI W APLIKACJI (lista z wersjami: src/credits/libraries.generated.json)
+- React, React DOM (Meta Platforms, Inc. and affiliates) – MIT
+- three.js (three.js authors) – MIT
+- @react-three/fiber, @react-three/drei, @react-three/postprocessing, zustand (Poimandres) – MIT
+- postprocessing (Raoul van Rüschen) – Zlib
+- lucide-react (Lucide Contributors) – ISC
+- Tailwind CSS (Tailwind Labs, narzędzie budowania; wynikowy CSS w aplikacji) – MIT
+- Dekoder Draco (Google, z pakietu three: examples/jsm/libs/draco) – Apache-2.0; tekst licencji: dist/draco/LICENSE.txt
+
+Pełne teksty licencji MIT, ISC i Zlib znajdują się w katalogach pakietów (node_modules/<pakiet>/LICENSE).

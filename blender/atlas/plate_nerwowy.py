@@ -2,7 +2,8 @@
 Plansza: UKŁAD NERWOWY w sprincie (faza 1, agent 1).
   blender.exe --background --disable-autoexec atlas_raw/z_anatomy/extracted/Z-Anatomy/Startup.blend ^
       --python blender/atlas/plate_nerwowy.py
-Zmienne: ATLAS_DRY=1 (tylko lista dopasowań), ATLAS_QUICK=1 (podgląd), ATLAS_ANCHORS_ONLY=1 (kotwice + flows.json).
+Zmienne: ATLAS_DRY=1 (tylko lista dopasowań), ATLAS_QUICK=1 (podgląd), ATLAS_ANCHORS_ONLY=1 (kotwice + flows.json),
+NERW_SIGNATURE_SPRITE=1 (tylko sprite pakietu impulsu dla wyróżnika IMPULS, public/atlas/nerwowy/signature/).
 
 Co pokazuje:
   droga rozkazu ruchu: kora ruchowa -> rdzeń kręgowy (opona twarda, korzenie, ogon koński) -> sploty
@@ -32,6 +33,105 @@ from mathutils import Vector  # noqa: E402
 
 NERV = "7: Nervous system & Sense organs"
 DRY = bool(os.environ.get("ATLAS_DRY"))
+
+# ---------------------------------------------------------------- M6: sprite pakietu impulsu (wyróżnik IMPULS, 2D)
+def bake_pulse_sprite(size=96):
+    """Pakiet impulsu do planszy 2D: biały, świecący rdzeń (sygnał) w bursztynowej poświacie układu nerwowego.
+    Osobna, czysta scena (bez Freestyle i kompozytora ze Startup.blend), przezroczyste tło, kamera ortograficzna.
+    Wynik: public/atlas/nerwowy/signature/pulse.webp (CC BY-SA 4.0 jak plansza, geometria własna, bez modeli)."""
+    sc = bpy.data.scenes.new("ATL_pulse_sprite")
+    for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            sc.render.engine = eng
+            break
+        except TypeError:
+            continue
+    sc.render.resolution_x = sc.render.resolution_y = size
+    sc.render.film_transparent = True
+    sc.render.use_freestyle = False
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.image_settings.color_mode = 'RGBA'
+    sc.view_settings.view_transform = 'Standard'
+    w = bpy.data.worlds.new("ATL_pulse_world")
+    sc.world = w
+    amber = al.hex_to_linear(al.SYSTEM_COLORS["nerve"])
+
+    def sphere(name, r, mat):
+        me = bpy.data.meshes.new(name)
+        import bmesh
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=r)
+        bm.to_mesh(me)
+        bm.free()
+        for p in me.polygons:
+            p.use_smooth = True
+        o = bpy.data.objects.new(name, me)
+        me.materials.append(mat)
+        sc.collection.objects.link(o)
+        return o
+
+    def emit_mat(name, color, strength, halo):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs[0].default_value = color
+        em.inputs[1].default_value = strength
+        if not halo:
+            nt.links.new(em.outputs[0], out.inputs[0])
+            return m
+        # poświata: krycie rośnie ku środkowi (współczynnik „facing” w potędze), brzeg znika
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs[0].default_value = 0.5
+        inv = nt.nodes.new("ShaderNodeMath")
+        inv.operation = 'SUBTRACT'
+        inv.inputs[0].default_value = 1.0
+        nt.links.new(lw.outputs["Facing"], inv.inputs[1])
+        pw = nt.nodes.new("ShaderNodeMath")
+        pw.operation = 'POWER'
+        pw.inputs[1].default_value = 2.2
+        nt.links.new(inv.outputs[0], pw.inputs[0])
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(pw.outputs[0], mix.inputs[0])
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs[0])
+        try:
+            m.surface_render_method = 'BLENDED'
+        except (AttributeError, TypeError):
+            pass
+        return m
+
+    core = sphere("ATL_pulse_core", 0.22, emit_mat("ATL_pulse_core_m", (1.0, 0.97, 0.9, 1.0), 2.0, False))
+    core.location.y = -0.3  # rdzeń przed przednią ścianą poświaty (kamera ortograficzna: rozmiar bez zmian), więc zostaje biały
+    sphere("ATL_pulse_halo", 0.48, emit_mat("ATL_pulse_halo_m", amber, 1.6, True))
+    cam_d = bpy.data.cameras.new("ATL_pulse_cam")
+    cam_d.type = 'ORTHO'
+    cam_d.ortho_scale = 1.0
+    cam = bpy.data.objects.new("ATL_pulse_cam", cam_d)
+    cam.location = (0, -3, 0)
+    cam.rotation_euler = (Vector((0, 0, 0)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    out_dir = os.path.join(al.OUT_ROOT, "nerwowy", "signature")
+    os.makedirs(out_dir, exist_ok=True)
+    png = os.path.join(out_dir, "pulse.png")
+    sc.render.filepath = png
+    bpy.ops.render.render(write_still=True, scene=sc.name)
+    import subprocess
+    subprocess.run(["magick", png, "-quality", "92", png[:-4] + ".webp"], check=True)
+    os.remove(png)
+    print("ATLAS_SPRITE", png[:-4] + ".webp")
+
+
+if os.environ.get("NERW_SIGNATURE_SPRITE"):  # tryb osobny: tylko sprite, bez planszy
+    bake_pulse_sprite()
+    raise SystemExit(0)
+
 
 
 def strip_side(name):
@@ -444,6 +544,17 @@ fem = curve_points("Femoral nerve.r")
 # wychodzi poziomo z kanału kręgowego na wysokości początku nerwu udowego, bez odcinka w górę ku nadnerczu.
 paths["front_femoral"] = ("front", cord_line(fem[0].z, fem[0].z, n=2) + fem,
                           "Rozkaz ruchu: rdzeń (L2–L4) → splot lędźwiowy → nerw udowy → mięsień czworogłowy")
+# M6 (wyróżnik IMPULS): częstotliwość wyładowań motoneuronu zmierzono w m. piszczelowym przednim, który unerwia
+# n. strzałkowy głęboki (gałąź n. strzałkowego wspólnego, a ten n. kulszowego). Tor salwy kończy się więc w tym
+# mięśniu (kontrola M6 Dyrygenta), a nie w łydce: kora -> rdzeń -> n. kulszowy -> n. strzałkowy wspólny -> głęboki.
+# Koniec toru: brzusiec m. piszczelowego przedniego (ok. z = 0,28 m), powyżej kotwicy deep_fibular (z = 0,25).
+cfib = curve_points("Common fibular nerve.r")
+dfib = [p for p in curve_points("Deep fibular nerve.r") if p.z > 0.28]
+fib_route = sci + cfib + dfib
+paths["back_fibular"] = ("back", [cortex_l, medulla] + cord_line(dura_mx.z - 0.02, dura_mn.z + 0.01, side=-0.004) + fib_route,
+                         "Rozkaz ruchu: kora → rdzeń → n. kulszowy → n. strzałkowy → m. piszczelowy przedni")
+paths["front_fibular"] = ("front", cord_line(dura_mn.z + 0.12, dura_mn.z + 0.01, n=3) + fib_route,
+                          "Rozkaz ruchu: rdzeń → n. kulszowy → n. strzałkowy głęboki → m. piszczelowy przedni")
 # Współczulny: pień współczulny -> nerw trzewny -> nadnercze (rdzeń nadnerczy wydziela adrenalinę).
 st = curve_points("Sympathetic trunk.r")
 # Zgromadzenie (anatom): włókna przedzwojowe do rdzenia nadnerczy wychodzą z odcinka piersiowego (ok. Th5–Th12),
@@ -472,3 +583,4 @@ print("ATLAS_FLOWS", [(fl["key"], len(fl["points"])) for fl in flows])
 plate.write_flows3d([{"id": key, "kind": "autonomic" if key == "front_sympathetic" else "nerve", "labelPl": label,
                       "views": [view], "points": pts}
                      for key, (view, pts, label) in paths.items() if view in VIEWS])
+
