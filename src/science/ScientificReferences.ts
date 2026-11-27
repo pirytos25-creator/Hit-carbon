@@ -987,26 +987,41 @@ export const SCIENTIFIC_REFERENCES: Record<string, ScientificReference> = {
     sourceLicense: 'CC BY-NC-ND 4.0',
   },
   // E1-K3 (fakty podręcznikowe, gablota serca M5): źródła z ISBN albo NBK (model §3.6 pkt 9)
+  // I-2: openstax.org od 2026-03-19 podaje dla A&P 2e licencję CC BY-NC-SA 4.0 i zakaz wprowadzania tekstu do modeli
+  // językowych. Ten wpis zostaje tylko jako adres podręcznika; fakt z cytatem nie może na niego wskazywać (walidator:
+  // atlas_check_data, licencja NC). Cytaty i fakty: openstax_ap2e_b0058a7 (niżej).
   openstax_ap2e: {
     id: 'openstax_ap2e',
     authors: 'Betts, J. G., i in.',
     year: 2022,
+    title: 'Anatomy and Physiology 2e (openstax.org, wersja bieżąca)',
+    journal: 'OpenStax (Rice University), Houston; ISBN 978-1-951693-42-8; na openstax.org od 2026-03-19 CC BY-NC-SA 4.0',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction',
+    acts: [],
+    summaryPl: 'Bieżąca wersja podręcznika na openstax.org (CC BY-NC-SA 4.0 od 2026-03-19). Nie jest źródłem cytatów w atlasie.',
+    sourceLicense: 'CC BY-NC-SA 4.0 (openstax.org od 2026-03-19)',
+  },
+  // I-2 / ML3: wersja CC BY 4.0 (licencja nieodwołalna) z repozytorium OpenStax na commicie b0058a7 z 2026-03-11.
+  // Wszystkie cytaty atlasu z OpenStax występują w niej dosłownie (docs/atlas_audyt/OPENSTAX_b0058a7_porownanie.md:
+  // 99 fragmentów, 0 niezgodnych). Lokalny klon: atlas_raw/openstax_ap2e_b0058a7/ (poza Gitem).
+  openstax_ap2e_b0058a7: {
+    id: 'openstax_ap2e_b0058a7',
+    authors: 'Betts, J. G., Desaix, P., Johnson, E., Johnson, J. E., Korol, O., Kruse, D., Poe, B., Wise, J. A., Womble, M., Young, K. A.',
+    year: 2022,
     title: 'Anatomy and Physiology 2e',
-    journal: 'OpenStax (Rice University), Houston; ISBN 978-1-951693-42-8 (druk 978-1-711494-06-7); CC BY 4.0',
-    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy',
+    journal: 'OpenStax (Rice University), Houston; ISBN 978-1-951693-42-8 (druk 978-1-711494-06-7); CC BY 4.0, wersja repozytorium b0058a7',
+    url: 'https://github.com/openstax/osbooks-anatomy-physiology/tree/b0058a743bdd2cc08196abaaa7d5469970c0d80c',
     acts: [],
     summaryPl:
-      'Otwarty podręcznik anatomii i fizjologii (CC BY 4.0): budowa serca (19.1), układ bodźcoprzewodzący (19.2), cykl pracy serca (19.3), krew (18.1, 18.3), drogi krążenia (20.5).',
+      'Otwarty podręcznik anatomii i fizjologii (CC BY 4.0, wersja repozytorium b0058a7): budowa serca (19.1), układ bodźcoprzewodzący (19.2), cykl pracy serca (19.3), krew (18.1, 18.3), drogi krążenia (20.5), mięśnie, układ nerwowy, oddechowy i powłokowy.',
     sourceLicense: 'CC BY 4.0',
-    // ML3: openstax.org od 2026-03-19 podaje CC BY-NC-SA 4.0; cytaty sprawdzone dosłownie w wersji b0058a7 (CC BY 4.0,
-    // licencja nieodwołalna): docs/atlas_audyt/OPENSTAX_b0058a7_porownanie.md (99 fragmentów, 0 niezgodnych).
     sourceVersion: {
       label: 'repozytorium openstax/osbooks-anatomy-physiology, commit b0058a7',
       url: 'https://github.com/openstax/osbooks-anatomy-physiology/tree/b0058a743bdd2cc08196abaaa7d5469970c0d80c',
       date: '2026-03-11',
     },
     attributionPl:
-      'Betts, J. G., Desaix, P., Johnson, E., Johnson, J. E., Korol, O., Kruse, D., Poe, B., Wise, J. A., Womble, M., Young, K. A. Anatomy and Physiology 2e. OpenStax, Houston 2022. Access for free at https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction. Licencja CC BY 4.0 (wersja: repozytorium openstax/osbooks-anatomy-physiology, commit b0058a7 z 11.03.2026). Zmiany: tekst przetłumaczony na polski i opracowany na nowo.',
+      'Na podstawie: Betts i in., Anatomy and Physiology 2e, OpenStax, CC BY 4.0 (wersja repozytorium b0058a7); tekst przetłumaczony i opracowany na nowo. Access for free at https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction',
   },
   clinical_methods_cyanosis: {
     id: 'clinical_methods_cyanosis',

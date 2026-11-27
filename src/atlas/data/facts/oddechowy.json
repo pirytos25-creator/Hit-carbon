@@ -445,7 +445,7 @@
    "textPl": "Przewód biegnący od krtani w stronę płuc",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -475,7 +475,7 @@
    "textPl": "Chrząstki chronią tchawicę przed zapadnięciem",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -536,7 +536,7 @@
    "textPl": "Przy forsownym wdechu unoszą klatkę piersiową",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -624,7 +624,7 @@
    "textPl": "Objętość oddechowa: ok. 500 ml powietrza przy spokojnym oddychaniu",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -746,7 +746,7 @@
    "textPl": "Kurczy się przy spokojnym oddychaniu, czyli w spoczynku",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -833,7 +833,7 @@
    "textPl": "Mięśniowa ściana zmienia przepływ powietrza",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -863,7 +863,7 @@
    "textPl": "Tlen przechodzi do krwi, CO₂ do pęcherzyka",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -924,7 +924,7 @@
    "textPl": "Tu krew pobiera tlen z pęcherzyków",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
