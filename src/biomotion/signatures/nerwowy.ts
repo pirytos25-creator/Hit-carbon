@@ -17,7 +17,7 @@
  *  - prędkość pakietu stała i poglądowa 0,8 m/s (tor 1,2 m w 1,5 s, chip „ruch poglądowy”): NIE koduje prędkości przewodzenia;
  *  - przy zmianie state01 zmienia się tylko częstość wysyłania nowych pakietów; biegnące pakiety nie przyspieszają;
  *  - na końcu toru (m. piszczelowy przedni) krótki błysk końcowego odcinka nerwu: koniec tego samego ruchu.
- * Low: pakiet = emisja na rurze nerwu (shader), bez sprite'a, najwyżej 6 pakietów. High/Cinematic: dodatkowo poświata
+ * Low: pakiet = kometa na rurze nerwu (biały rdzeń, bursztynowa smuga, fala zgrubienia; shader), bez sprite'a, najwyżej 6 pakietów. High/Cinematic: dodatkowo poświata
  * (sprite wypieczony w Blenderze), nieprzezroczysta (alphaTest) w profilu `atlas`, addytywna tylko w profilu `film`; do 20 pakietów.
  * prefers-reduced-motion i pauza: stopklatka bieżącego stanu (pakiety rozłożone co odstęp z bieżącej częstotliwości).
  */
@@ -28,9 +28,11 @@ import FACTS from '../../atlas/data/facts/nerwowy.json';
 // ---------------------------------------------------------------- reguła (wspólna z 2D)
 const SPEED_M_S = 0.8;
 const SPACING_SPRINT_M = 0.24;
-const SIGMA_M = 0.03; // połowa długości pakietu na rurze
+const SIGMA_M = 0.025; // połowa długości białego rdzenia pakietu
+const TAIL_M = 0.055; // smuga za pakietem wzdłuż nerwu (e-krotny spadek, widoczna ok. 13 cm); przy odstępie sprintu 0,24 m zostaje przerwa
+const FRONT_M = 0.018; // ostry przód pakietu
 const FLASH_SEC = 0.4;
-const FLASH_LEN_M = 0.06; // końcowy odcinek nerwu, który błyska
+const FLASH_LEN_M = 0.08; // końcowy odcinek nerwu, który błyska
 const CHECKED = new Set(['checked_agent', 'checked_human', 'checked']);
 const MAX_HEADS = 20;
 
@@ -53,19 +55,20 @@ const F_REST = firstNumber(factValue(`${F_ID}.rest`)) ?? 8.5;
 export const impulseSpacingM = (state01: number) => (SPACING_SPRINT_M * F_SPRINT) / (F_REST + (F_SPRINT - F_REST) * state01);
 
 /**
- * Struktury leżące na torach IMPULSU: [meshId, promień przynależności do toru (m), pogrubienie kopii (m)].
+ * Struktury leżące na torach IMPULSU: [meshId, promień przynależności do toru (m), pogrubienie kopii (m), fala (m)].
  * Pogrubienie: kopia rury jest odsunięta od osi toru, więc pakiet jest „koralikiem” na nerwie, widocznym także tam,
- * gdzie rura ma na ekranie 2–3 px (całe ciało, 1440×900). Rdzeń i kora są szerokie, więc tylko o włos.
+ * gdzie rura ma na ekranie 2–3 px (całe ciało, 1440×900). Fala: w miejscu pakietu kopia pęcznieje jeszcze o tyle
+ * (przesunięcie wierzchołków w shaderze), więc impuls widać jako przesuwającą się „bańkę” na nerwie (pokaz, decyzja (p)).
  */
-const ON_TRACK: [string, number, number][] = [
-  ['za:Precentral gyrus.l', 0.03, 0.001],
-  ['za:Medulla oblongata.l', 0.02, 0.001],
-  ['za:Medulla oblongata.r', 0.02, 0.001],
-  ['za:Spinal dura', 0.025, 0.0015],
-  ['za:Cauda equina', 0.02, 0.003],
-  ['za:Sciatic nerve.r', 0.018, 0.003],
-  ['za:Common fibular nerve.r', 0.015, 0.0035],
-  ['za:Deep fibular nerve.r', 0.015, 0.0035],
+const ON_TRACK: [string, number, number, number][] = [
+  ['za:Precentral gyrus.l', 0.03, 0.001, 0.002],
+  ['za:Medulla oblongata.l', 0.02, 0.001, 0.002],
+  ['za:Medulla oblongata.r', 0.02, 0.001, 0.002],
+  ['za:Spinal dura', 0.025, 0.0015, 0.003],
+  ['za:Cauda equina', 0.02, 0.003, 0.003],
+  ['za:Sciatic nerve.r', 0.018, 0.003, 0.004],
+  ['za:Common fibular nerve.r', 0.015, 0.0035, 0.004],
+  ['za:Deep fibular nerve.r', 0.015, 0.0035, 0.004],
 ];
 
 // ---------------------------------------------------------------- rzut na tor
@@ -100,11 +103,11 @@ function meshRefs(ctx: Signature3DContext, meshId: string): MeshRef[] {
 
 /** Kopia trójkątów struktur na torze z atrybutem aArc (świat → układ grupy wyróżnika). */
 function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry | null {
-  const pos: number[] = [], nor: number[] = [], arc: number[] = [];
+  const pos: number[] = [], nor: number[] = [], arc: number[] = [], dir: number[] = [], bulge: number[] = [];
   const inv = new THREE.Matrix4().copy(ctx.scene.matrixWorld).invert();
   const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
   const foot = new THREE.Vector3(), radial = new THREE.Vector3();
-  for (const [meshId, maxD, inflate] of ON_TRACK) {
+  for (const [meshId, maxD, inflate, wave] of ON_TRACK) {
     for (const { mesh, id } of meshRefs(ctx, meshId)) {
       const g = mesh.geometry;
       const P = g.getAttribute('position'), N = g.getAttribute('normal'), I = g.getAttribute('_id');
@@ -113,7 +116,7 @@ function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry |
       if (mesh.parent) mesh.updateWorldMatrix(true, false); // siatki z ctx.meshes są poza sceną z gotowym matrixWorld: nie nadpisywać
       const m = new THREE.Matrix4().multiplyMatrices(inv, mesh.matrixWorld);
       nm.getNormalMatrix(m);
-      const cache = new Map<number, [number, number, number, number, number, number, number, number] | null>();
+      const cache = new Map<number, number[] | null>();
       const vert = (k: number) => {
         let c = cache.get(k);
         if (c !== undefined) return c;
@@ -121,9 +124,10 @@ function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry |
         v.fromBufferAttribute(P, k).applyMatrix4(m);
         const [s, d] = project(pl, v, foot);
         if (d > maxD) { cache.set(k, null); return null; }
-        if (d > 1e-5) v.addScaledVector(radial.subVectors(v, foot).normalize(), inflate); // od osi toru na zewnątrz
+        if (d > 1e-5) radial.subVectors(v, foot).normalize(); else radial.set(0, 0, 0);
+        v.addScaledVector(radial, inflate); // od osi toru na zewnątrz
         if (N) n.fromBufferAttribute(N, k).applyMatrix3(nm).normalize(); else n.set(0, 0, 1);
-        c = [v.x, v.y, v.z, n.x, n.y, n.z, s, d];
+        c = [v.x, v.y, v.z, n.x, n.y, n.z, s, radial.x, radial.y, radial.z, wave];
         cache.set(k, c);
         return c;
       };
@@ -131,7 +135,7 @@ function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry |
       for (let t = 0; t < count; t += 3) {
         const a = vert(idx ? idx.getX(t) : t), b = vert(idx ? idx.getX(t + 1) : t + 1), c = vert(idx ? idx.getX(t + 2) : t + 2);
         if (!a || !b || !c) continue;
-        for (const w of [a, b, c]) { pos.push(w[0], w[1], w[2]); nor.push(w[3], w[4], w[5]); arc.push(w[6]); }
+        for (const w of [a, b, c]) { pos.push(w[0], w[1], w[2]); nor.push(w[3], w[4], w[5]); arc.push(w[6]); dir.push(w[7], w[8], w[9]); bulge.push(w[10]); }
       }
     }
   }
@@ -140,6 +144,8 @@ function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry |
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   geo.setAttribute('aArc', new THREE.Float32BufferAttribute(arc, 1));
+  geo.setAttribute('aDir', new THREE.Float32BufferAttribute(dir, 3));
+  geo.setAttribute('aBulge', new THREE.Float32BufferAttribute(bulge, 1));
   return geo;
 }
 
@@ -150,14 +156,40 @@ function buildTube(path: SignaturePath, pl: Poly): THREE.BufferGeometry {
   const a = new Float32Array(uv.count);
   for (let i = 0; i < uv.count; i++) a[i] = uv.getX(i) * pl.len;
   geo.setAttribute('aArc', new THREE.BufferAttribute(a, 1));
+  geo.setAttribute('aDir', geo.getAttribute('normal').clone());
+  geo.setAttribute('aBulge', new THREE.BufferAttribute(new Float32Array(uv.count).fill(0.004), 1));
   return geo;
 }
+
+/**
+ * Pakiet jak kometa: ostry przód (FRONT_M), biały rdzeń (SIGMA_M) i bursztynowa smuga za nim (TAIL_M), wszystko
+ * na kopii rury nerwu. Wierzchołki w pakiecie odsuwają się od osi toru o aBulge (fala zgrubienia). Ciemny obrys na
+ * krawędzi pakietu daje kontrast z bursztynowym nerwem. Nieprzezroczyste, discard poza pakietem, jedno wywołanie.
+ */
+const PROFILE_GLSL = /* glsl */ `
+  uniform float uHeads[${MAX_HEADS}]; uniform int uCount; uniform float uSigma, uTail, uFront, uEnd, uFlash, uFlashLen;
+  // t: smuga i fala (0..1), c: biały rdzeń (0..1)
+  void profile(float a, out float t, out float c){
+    t = 0.; c = 0.;
+    for (int i = 0; i < ${MAX_HEADS}; i++) {
+      if (i >= uCount) break;
+      float x = a - uHeads[i];
+      float tt = x > 0. ? exp(-(x / uFront) * (x / uFront)) : exp(x / uTail);
+      float cc = exp(-(x / uSigma) * (x / uSigma));
+      t = max(t, tt); c = max(c, cc);
+    }
+    float f = uFlash * smoothstep(uEnd - uFlashLen, uEnd - uFlashLen * .25, a);
+    t = max(t, f); c = max(c, f * .85);
+  }`;
 
 function pulseMaterial(core: THREE.Color, glow: THREE.Color) {
   return new THREE.ShaderMaterial({
     uniforms: {
       uHeads: { value: new Float32Array(MAX_HEADS).fill(-10) },
+      uCount: { value: 0 },
       uSigma: { value: SIGMA_M },
+      uTail: { value: TAIL_M },
+      uFront: { value: FRONT_M },
       uEnd: { value: 1 },
       uFlash: { value: 0 },
       uFlashLen: { value: FLASH_LEN_M },
@@ -165,19 +197,28 @@ function pulseMaterial(core: THREE.Color, glow: THREE.Color) {
       uGlow: { value: glow },
     },
     vertexShader: /* glsl */ `
-      attribute float aArc; varying float vArc; varying vec3 vN;
-      void main(){ vArc = aArc; vN = normalize(normalMatrix * normal);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: /* glsl */ `
-      uniform float uHeads[${MAX_HEADS}]; uniform float uSigma, uEnd, uFlash, uFlashLen; uniform vec3 uCore, uGlow;
+      attribute float aArc; attribute vec3 aDir; attribute float aBulge;
       varying float vArc; varying vec3 vN;
+      ${PROFILE_GLSL}
       void main(){
-        float k = 0.;
-        for (int i = 0; i < ${MAX_HEADS}; i++) { float x = (vArc - uHeads[i]) / uSigma; k = max(k, exp(-x * x)); }
-        k = max(k, uFlash * smoothstep(uEnd - uFlashLen, uEnd - uFlashLen * .3, vArc));
-        if (k < .18) discard;                       // nieprzezroczyste: poza pakietem nic nie rysujemy
-        float rim = .75 + .25 * abs(vN.z);          // lekka bryła rury
-        gl_FragColor = vec4(mix(uGlow, uCore, smoothstep(.4, .8, k)) * rim, 1.);
+        float t, c; profile(aArc, t, c);
+        vArc = aArc;
+        vN = normalize(normalMatrix * normal);
+        vec3 p = position + aDir * aBulge * (.35 * t + .65 * c); // fala zgrubienia: najmocniej w rdzeniu pakietu
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uCore, uGlow;
+      varying float vArc; varying vec3 vN;
+      ${PROFILE_GLSL}
+      void main(){
+        float t, c; profile(vArc, t, c);              // dokładnie na pikselu (wierzchołki rury bywają rzadkie)
+        if (t < .1) discard;                          // nieprzezroczyste: poza pakietem i smugą nic nie rysujemy
+        vec3 tail = mix(uGlow, vec3(1., .96, .8), .45 * t) * mix(.78, 1.1, t); // smuga: od jasnożółtej ku bursztynowi, gaśnie ku tyłowi
+        vec3 col = mix(tail, uCore, smoothstep(.3, .75, c));
+        float face = abs(vN.z);
+        col *= mix(.3, 1., smoothstep(.12, .42, face)); // ciemny obrys na krawędzi (kontrast z nerwem)
+        gl_FragColor = vec4(col, 1.);
       }`,
     polygonOffset: true,
     polygonOffsetFactor: -2,
@@ -239,7 +280,7 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
       });
       for (let i = 0; i < cap; i++) {
         const s = new THREE.Sprite(spriteMat);
-        s.scale.setScalar(0.034);
+        s.scale.setScalar(0.05);
         s.visible = false;
         root.add(s);
         sprites.push(s);
@@ -265,6 +306,7 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
     const heads = mat.uniforms.uHeads.value as Float32Array;
     heads.fill(-10);
     for (let i = 0; i < live.length && i < cap; i++) heads[i] = live[i];
+    mat.uniforms.uCount.value = Math.min(live.length, cap);
     mat.uniforms.uFlash.value = Math.max(0, 1 - flashAge / FLASH_SEC);
     for (let i = 0; i < sprites.length; i++) {
       const s = sprites[i];
