@@ -1,0 +1,146 @@
+/**
+ * Gospodarz wtyczki 3D wyróżnika w widoku 3D atlasu (KONTRAKT_WYROZNIKA.md §4, M6).
+ * Ładuje src/biomotion/signatures/<uklad>.ts przez loadSignature3D, buduje kontekst (tory z flows3d, siatki struktur,
+ * poziom jakości, profil 'atlas') i co klatkę podaje Signature3DFrame. Brak wtyczki albo brak `signature` planszy = nic.
+ *
+ * - `meshes(meshId)`: trójkąty TEJ struktury wycięte ze scalonych plików po atrybucie `_id` (pamięć podręczna),
+ *   `matrixWorld` = układ świata sceny; siatki nie są w scenie.
+ * - Tory: tylko `signature.flows` obecne w flows3d.json i w bieżącym widoku (w układzie sceny, `za`).
+ * - Poziom jakości: atlas nie ma wyboru jakości, więc 'Low' (budżet sprzętu szkolnego); `?jakosc3d=High` do pomiarów.
+ * - beatPhase: zegar BioClock z tętnem umownym 60 → 150/min według state01 (atlas nie ma osi czasu filmu).
+ */
+import * as THREE from 'three';
+import type { AtlasPlateContent } from '../atlas/types';
+import { systemOfPlate } from '../atlas/palette';
+import { BioClock } from '../biomotion/clock/BioClock';
+import { tierParams } from '../biomotion/quality/tiers';
+import { loadSignature3D, signaturePathFromPoints, type Signature3DHandle, type SignaturePath } from '../biomotion/signatures';
+import type { QualityTier } from '../types/biogenesis';
+import { za, type Flow3, type LoadedFile } from './engine';
+
+const QUALITIES: readonly QualityTier[] = ['Low', 'Medium', 'High', 'Ultra', 'Cinematic'];
+
+function qualityFromUrl(): QualityTier {
+  const q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('jakosc3d') : null;
+  return (QUALITIES as readonly string[]).includes(q ?? '') ? (q as QualityTier) : 'Low';
+}
+
+export class SignatureHost {
+  readonly group = new THREE.Group();
+  private handle: Signature3DHandle | null = null;
+  private clock = new BioClock();
+  private cache = new Map<string, THREE.Mesh[] | null>();
+  private disposed = false;
+  private lastKey = '';
+  /** wyróżnik działa: rama ukrywa wtedy strzałki torów (decyzja UX §1: strzałki tylko w legendzie) */
+  get active() { return this.handle !== null; }
+
+  constructor(private files: LoadedFile[], private flows: Flow3[], private content: AtlasPlateContent) {
+    this.group.name = 'atlas3d:signature';
+  }
+
+  async start(scene: THREE.Scene, camera: THREE.Camera, reduced: boolean, inView: (f: Flow3) => boolean) {
+    const sig = this.content.signature;
+    if (!sig) return;
+    if (import.meta.env.DEV) (window as unknown as { __atlas3dSig?: SignatureHost }).__atlas3dSig = this; // pomiar i zrzuty
+    const create = await loadSignature3D(this.content.id);
+    if (!create || this.disposed) return;
+    scene.add(this.group);
+    const sys = systemOfPlate(this.content.id);
+    const quality = qualityFromUrl();
+    try {
+      this.handle = create({
+        signature: sig,
+        scene: this.group,
+        camera,
+        paths: this.paths(inView),
+        meshes: (id) => this.meshes(id),
+        quality,
+        tier: tierParams(quality),
+        look: 'atlas',
+        color: (hex) => hex, // profil 'atlas' bez mapowania tonów: token bez kompensacji
+        colors: { system: sys?.color ?? '#e2e8f0', light: sys?.light ?? '#e2e8f0' },
+        reducedMotion: reduced,
+      });
+    } catch (e) {
+      // błąd wtyczki nie może zatrzymać widoku 3D: widok działa jak bez wyróżnika
+      console.error(`[atlas3d] wyróżnik ${this.content.id}:`, e);
+      this.handle = null;
+      scene.remove(this.group);
+    }
+  }
+
+  /** Tory wyróżnika w bieżącym widoku (setPaths przy zmianie widoku). */
+  paths(inView: (f: Flow3) => boolean): SignaturePath[] {
+    const ids = this.content.signature?.flows ?? [];
+    return ids.map((id) => this.flows.find((f) => f.id === id)).filter((f): f is Flow3 => !!f && inView(f) && f.points.length > 1)
+      .map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map(za)));
+  }
+
+  setView(key: string, inView: (f: Flow3) => boolean) {
+    if (key === this.lastKey) return;
+    this.lastKey = key;
+    this.handle?.setPaths?.(this.paths(inView));
+  }
+
+  meshes(meshId: string): THREE.Mesh[] | null {
+    if (this.cache.has(meshId)) return this.cache.get(meshId)!;
+    const out: THREE.Mesh[] = [];
+    for (const f of this.files) {
+      const id = f.byMesh.get(meshId);
+      if (!id) continue;
+      for (const src of f.meshes) {
+        const idAttr = src.geometry.getAttribute('_id');
+        if (!idAttr) continue;
+        const P = src.geometry.getAttribute('position'), N = src.geometry.getAttribute('normal'), I = src.geometry.getIndex();
+        const count = I ? I.count : P.count;
+        const pos: number[] = [], nor: number[] = [];
+        for (let k = 0; k + 2 < count; k += 3) {
+          const a = I ? I.getX(k) : k;
+          if (Math.round(idAttr.getX(a)) !== id) continue;
+          for (let j = 0; j < 3; j++) {
+            const i = I ? I.getX(k + j) : k + j;
+            pos.push(P.getX(i), P.getY(i), P.getZ(i));
+            if (N) nor.push(N.getX(i), N.getY(i), N.getZ(i));
+          }
+        }
+        if (!pos.length) continue;
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        if (nor.length) geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); else geo.computeVertexNormals();
+        const m = new THREE.Mesh(geo);
+        m.name = meshId;
+        src.updateWorldMatrix(true, false);
+        m.matrixAutoUpdate = false;
+        m.matrix.copy(src.matrixWorld);
+        m.matrixWorld.copy(src.matrixWorld);
+        out.push(m);
+      }
+    }
+    const res = out.length ? out : null;
+    this.cache.set(meshId, res);
+    return res;
+  }
+
+  update(timeSec: number, state01: number, changeView: boolean, paused: boolean, hidden: boolean) {
+    if (!this.handle) return;
+    this.group.visible = !hidden;
+    const hr = 60 + 90 * state01;
+    const { dt, seeked } = this.clock.update(timeSec, hr, 12 + 28 * state01);
+    try {
+      this.handle.update({ timeSec, dtSec: paused ? 0 : dt, seeked, state01, changeView, paused, beatPhase: this.clock.beatPhase });
+    } catch (e) {
+      console.error(`[atlas3d] wyróżnik ${this.content.id}:`, e);
+      this.dispose();
+    }
+  }
+
+  dispose() {
+    this.disposed = true;
+    try { this.handle?.dispose(); } catch (e) { console.error(e); }
+    this.handle = null;
+    this.group.removeFromParent();
+    for (const arr of this.cache.values()) for (const m of arr ?? []) m.geometry.dispose();
+    this.cache.clear();
+  }
+}

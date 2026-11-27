@@ -11,6 +11,7 @@ import {
   Rail, applyViews, attachLights, dirToAngles, disposeFiles, highlight, makeFlow, setUniform, shotFor, za,
   type AtlasData, type LoadedFile, type Flow3,
 } from './engine';
+import { SignatureHost } from './signatureHost';
 
 export const FOV = 16;
 const PENDING = 'opis czeka na sprawdzenie źródła';
@@ -51,6 +52,8 @@ export class Controller {
   private dive: { organ: string; t: number; dir: 1 | -1; alpha0: Map<LoadedFile, Float32Array>; onDone: (organ: string) => void } | null = null;
   /** tryb „Co się zmieniło” (rama AtlasApp) dla wtyczek wyróżników */
   changeView = false;
+  /** wtyczka 3D wyróżnika planszy (M6); bez wtyczki nic nie robi */
+  private sig: SignatureHost;
   get diving() { return this.dive !== null; }
 
   constructor(
@@ -61,6 +64,7 @@ export class Controller {
     this.mainViews = new Set(Object.keys(v).filter((k) => v[k].frame === 'body' && !k.startsWith('detail')));
     this.mainView = ['front', 'side', 'body_front', 'back'].find((k) => this.mainViews.has(k)) ?? [...this.mainViews][0] ?? Object.keys(v)[0];
     this.stats.bytes = bytes;
+    this.sig = new SignatureHost(files, data.flows, content);
   }
 
   get details(): { view: string; title: string }[] {
@@ -78,7 +82,9 @@ export class Controller {
     for (const { mesh } of this.flows) scene.add(mesh);
     this.rail = new Rail(camera, this.mainShot());
     this.applyMode();
+    void this.sig.start(scene, camera, this.reduced, (f) => this.inMode(f));
     this.detach = () => {
+      this.sig.dispose();
       offLights();
       for (const f of this.files) scene.remove(f.root);
       for (const { mesh } of this.flows) { scene.remove(mesh); mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); }
@@ -390,6 +396,12 @@ export class Controller {
     }
   }
 
+  private inMode(f: Flow3) {
+    return this.mode.kind === 'main'
+      ? f.frame === 'body' && (!f.views?.length || f.views.some((x) => this.mainViews.has(x)))
+      : !!f.views?.includes(this.mode.view);
+  }
+
   // ------------------------------------------------ klatka
   frame(dt: number, gl: THREE.WebGLRenderer) {
     this.time += this.reduced ? 0 : dt;
@@ -399,17 +411,19 @@ export class Controller {
     this.stateMix += Math.sign(target - this.stateMix) * Math.min(Math.abs(target - this.stateMix), dt / 0.9); // przenikanie 0,9 s
     setUniform(this.files, 'uState', this.stateMix);
     setUniform(this.files, 'uTime', this.time);
-    const inMode = (f: Flow3) => this.mode.kind === 'main'
-      ? f.frame === 'body' && (!f.views?.length || f.views.some((x) => this.mainViews.has(x)))
-      : !!f.views?.includes(this.mode.view);
+    const inMode = (f: Flow3) => this.inMode(f);
+    // wyróżnik 3D aktywny: strzałki torów tylko w legendzie (decyzja UX §1), ruch pokazuje wtyczka
+    const arrows = !this.sig.active;
     for (const { mesh, f } of this.flows) {
-      const on = inMode(f) && (!f.states?.length || f.states.includes(this.state));
+      const on = arrows && inMode(f) && (!f.states?.length || f.states.includes(this.state));
       mesh.visible = on;
       const u = (mesh.material as THREE.ShaderMaterial).uniforms;
       u.uTime.value = this.time;
       u.uOn.value = 0.35 + 0.65 * this.stateMix;
       u.uSpeed.value = 0.35 + 0.65 * this.stateMix; // 2 stopnie jakościowe (ilustracja), nie liczba
     }
+    this.sig.setView(this.mode.kind === 'main' ? 'main' : this.mode.view, inMode);
+    this.sig.update(this.time, this.stateMix, this.changeView, this.reduced, !!this.dive);
     const kv = this.kvName();
     const key = `${this.mode.kind === 'main' ? 'm' : this.mode.view}|${kv.name}|${this.state}|${this.level}`;
     if (key !== this.labelKey) { this.labels = this.buildLabels(); this.rebuildLabelDom(); this.labelKey = key; }

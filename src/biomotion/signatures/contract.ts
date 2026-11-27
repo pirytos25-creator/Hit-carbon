@@ -34,11 +34,11 @@ export interface Signature3DContext {
   paths: SignaturePath[];
   /**
    * Siatki struktury po meshId z bindings.json (np. kości dla KONSTRUKCJI, skóra dla CIEPŁA); null = brak w tym widoku.
-   * Zwraca SCALONE siatki pliku (wiele struktur, atrybut wierzchołka `_id`) razem z numerem `_id` tej struktury:
-   * wtyczka filtruje trójkąty po `_id` (np. `Math.round(_id.getX(index[i])) === id`) i NIE modyfikuje tych siatek
-   * (własna kopia trójkątów, własny materiał).
+   * Każda siatka zawiera TYLKO trójkąty tej struktury (odbiorca wycina je ze scalonych plików po atrybucie `_id`
+   * i przechowuje w pamięci podręcznej), a `matrixWorld` jest ustawione na układ świata odbiorcy. Siatki nie są w scenie:
+   * wtyczka czyta z nich geometrię (własna kopia, własny materiał) i ich nie modyfikuje.
    */
-  meshes: (meshId: string) => { mesh: THREE.Mesh; id: number }[] | null;
+  meshes: (meshId: string) => THREE.Mesh[] | null;
   /** poziom jakości z QualityManager i parametry modułu dla niego (gęstość cząstek, przezroczystość, LOD) */
   quality: QualityTier;
   tier: BioTierParams;
