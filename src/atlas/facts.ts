@@ -164,7 +164,7 @@ export function buildPlate(layout: AtlasPlateLayout, file: AtlasFactsFile): Atla
   const summaryVerified: Partial<Record<AtlasState, AtlasVerifiedSummary>> = {};
   for (const st of ['rest', 'sprint'] as AtlasState[]) {
     const v = byId.get(`${layout.id}.summaryVerified.${st}`);
-    if (v) summaryVerified[st] = { text: v.textPl ?? '', referenceIds: v.referenceIds, source: v.checkedBy?.note ?? '' };
+    if (v) summaryVerified[st] = { text: v.textPl ?? '', referenceIds: v.referenceIds, source: v.notePl ?? '' };
   }
   const note = byId.get(`${layout.id}.protocolNote`);
   const refs = (st: AtlasState) => sum(st).referenceIds;
