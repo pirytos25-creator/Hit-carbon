@@ -86,11 +86,13 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     nodes.filter((m) => fn(nameOf(m), part(m))).map((m) => ({ mesh: m, part: part(m), color: color(part(m)) }));
   const wall = (side: 'L' | 'R') => (wallsTissue ? MYO : side === 'L' ? TOK.artery : TOK.vein);
   const morphSlot = (name: string, k: number) => MORPH_SLOT[name] ?? k;
+  const anatomy: THREE.Mesh[] = [];
   const L = stage.addGroup(of(isLeft, () => wall('L')), { nMorph: 2, morphSlot, shader: impulse });
   const R = stage.addGroup(of(isRight, () => wall('R')), { nMorph: 2, morphSlot, shader: impulse });
   const AV = stage.addGroup(of((_, p) => p === 'mitral_valve' || p === 'tricuspid_valve', () => VALVE), { nMorph: 1, morphSlot, doubleSide: true, shader: impulse });
   const SL = stage.addGroup(of((_, p) => p === 'aortic_valve' || p === 'pulmonary_valve', () => VALVE), { nMorph: 1, morphSlot, doubleSide: true, shader: impulse });
-  stage.addGroup(of((n, p) => !isLeft(n, p) && !isRight(n, p) && !valve(p), vesselColor), { doubleSide: true, shader: impulse });
+  const V = stage.addGroup(of((n, p) => !isLeft(n, p) && !isRight(n, p) && !valve(p), vesselColor), { doubleSide: true, shader: impulse });
+  for (const g of [L, R, AV, SL, V]) if (g) anatomy.push(g);
   if (L) stage.capGroup(L, 1, CUT);
   if (R) stage.capGroup(R, 2, CUT);
   stage.setCut(true, new THREE.Vector3(0, 0, -1), CUT_C);
@@ -164,15 +166,17 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     flows.push({ p, base: count });
   }
 
-  const c: [number, number, number] = [0.004, 0.004, 0];
+  // S2: pierwsze ujęcie z marginesem (serce z naczyniami ≤ 80% kadru, środek ramki w środku kadru)
+  const fr = stage.frameObjects(anatomy, 0.8);
+  const c = fr.target;
   const mid = saPoint.clone().lerp(avPoint, 0.5);
   const set = (m: THREE.Mesh | undefined, i: number, val: number) => { if (m?.morphTargetInfluences) m.morphTargetInfluences[i] = val; };
 
   return {
     shots: {
-      przekroj: { az: 0, el: 4, dist: 0.62, target: c },
-      tyl: { az: 180, el: 4, dist: 0.62, target: c },
-      podstawa: { az: 0, el: 35, dist: 0.6, target: c },
+      przekroj: { az: 0, el: 4, dist: fr.dist, target: c },
+      tyl: { az: 180, el: 4, dist: fr.dist, target: c },
+      podstawa: { az: 0, el: 35, dist: fr.dist * 0.97, target: c },
       przedsionek: { az: -18, el: 8, dist: 0.32, target: [mid.x, mid.y, mid.z] },
     },
     applyFlags(f) {
@@ -235,8 +239,8 @@ export const organ: OrganConfig = {
     { id: 'przekroj', labelPl: 'Przekrój' }, { id: 'tyl', labelPl: 'Tył' }, { id: 'podstawa', labelPl: 'Podstawa' }, { id: 'przedsionek', labelPl: 'Przedsionek' },
   ],
   toggles: [
-    { id: 'cut', labelOn: 'Przekrój wł.', labelOff: 'Przekrój wył.', initial: true },
-    { id: 'walls', labelOn: 'Ściany: mięsień', labelOff: 'Ściany: barwa krwi', initial: true },
+    { id: 'cut', labelOn: 'Przekrój: włączony', labelOff: 'Przekrój: wyłączony', initial: true },
+    { id: 'walls', labelOn: 'Ściany serca: mięsień', labelOff: 'Ściany serca: barwa krwi', initial: true },
   ],
   legend: [
     { swatch: 'dot', colors: [TOK.artery, TOK.vein], uiKey: 'legendBloodPl' },

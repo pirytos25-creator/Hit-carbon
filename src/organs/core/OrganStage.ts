@@ -179,6 +179,20 @@ export class OrganStage {
     return mesh;
   }
 
+  /**
+   * Kadr z marginesem (S2 pokazu): cel = środek ramki obiektów, odległość taka, by bryła zajęła najwyżej `fill`
+   * wysokości i szerokości kadru (FOV pionowe 16°, proporcje płótna). Ramka liczona z wierzchołków (bez cząstek).
+   */
+  frameObjects(objs: THREE.Object3D[], fill = 0.8): { target: [number, number, number]; dist: number } {
+    const box = new THREE.Box3();
+    for (const o of objs) box.expandByObject(o, true);
+    const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+    const t = Math.tan((this.camera.fov * Math.PI) / 360);
+    const aspect = Math.max(0.5, this.camera.aspect || 1);
+    const half = Math.max(size.y / 2 / fill, size.x / 2 / fill / aspect, size.z / 2 / fill / aspect);
+    return { target: [c.x, c.y, c.z], dist: half / t + Math.max(size.x, size.z) / 2 };
+  }
+
   /** Nowa barwa całej grupy (token × AO), np. „ściany w barwie krwi”. */
   recolor(mesh: THREE.Mesh, color: string) {
     const col = mesh.geometry.attributes.color as THREE.BufferAttribute;

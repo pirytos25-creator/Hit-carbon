@@ -130,8 +130,11 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   applyCut();
 
   const s = pj.size, R = Math.max(s[0], s[1], s[2]);
-  const d = R * 4.3; // kadr: mózg z początkiem rdzenia przy FOV 16°
-  const ty = s[1] * 0.12; // środek kadru nieco nad środkiem ramki (rdzeń kręgowy wydłuża ramkę w dół)
+  // S2: kadr z marginesem z ramki części (mózg z początkiem rdzenia ≤ 80% kadru)
+  const fr = stage.frameObjects([...groups.values()], 0.8);
+  const d = fr.dist;
+  const ty = fr.target[1];
+  void R;
   const stem = c.pons ?? [0, 0, 0];
 
   return {
@@ -198,9 +201,9 @@ export const organ: OrganConfig = {
     { id: 'bok', labelPl: 'Bok' }, { id: 'gora', labelPl: 'Z góry' }, { id: 'tyl', labelPl: 'Tył' }, { id: 'przekroj', labelPl: 'Przekrój' },
   ],
   toggles: [
-    { id: 'lobes', labelOn: 'Płaty: barwy', labelOff: 'Płaty: tkanka', initial: true },
-    { id: 'cut', labelOn: 'Przekrój wł.', labelOff: 'Przekrój wył.', initial: false },
-    { id: 'pathway', labelOn: 'Droga ruchowa wł.', labelOff: 'Droga ruchowa wył.', initial: false },
+    { id: 'lobes', labelOn: 'Płaty: w kolorach', labelOff: 'Płaty: jednolite', initial: true },
+    { id: 'cut', labelOn: 'Przekrój: włączony', labelOff: 'Przekrój: wyłączony', initial: false },
+    { id: 'pathway', labelOn: 'Droga ruchowa: widoczna', labelOff: 'Droga ruchowa: ukryta', initial: false },
   ],
   legend: [ // „Jak czytać” wg scenariusza Reżysera (opisy znaków interfejsu)
     { swatch: 'glow', textPl: 'jasny punkt z bursztynową poświatą: rozkaz w drodze' },
