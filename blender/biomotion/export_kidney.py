@@ -162,6 +162,7 @@ O_PAR = ov.decimate(ov.solid_to_object(G, par, "kidney_parenchyma"), target=6000
 O_PYR = ov.decimate(ov.solid_to_object(G, pyr, "kidney_pyramids"), target=24000, smooth_iters=3)
 O_COL = ov.decimate(ov.solid_to_object(G, col, "kidney_collecting"), target=20000, smooth_iters=3)
 LOG["solids"] = {o.name: ov.closed_stats(o) for o in (O_PAR, O_PYR, O_COL)}
+LOG["solids_note"] = "grupy: cortex | pyramids+papillae | pelvis+ureter (każda razem szczelna)"
 
 # części do wyboru (partId) i ich źródła: brodawka vs piramida po najbliższym źródle; miedniczka vs moczowód tak samo
 PART_IDS = {"cortex": 1, "renal_pyramids": 2, "renal_papillae": 3, "renal_pelvis": 4, "ureter": 5, "renal_artery": 6, "renal_vein": 7}
@@ -169,18 +170,28 @@ lab_pyr = ov.nearest_label(O_PYR, [("renal_papillae", K[n]) for n in K if "papil
 lab_col = ov.nearest_label(O_COL, [("renal_pelvis", U[n]) for n in U if "pelvis" in n or "calyx" in n] + [("ureter", U["ureter_L"])])
 
 
-def set_part(o, labels):
-    a = o.data.attributes.new("partId", "FLOAT", "POINT")
-    for i, L in enumerate(labels):
-        a.data[i].value = PART_IDS[L]
+def split_by_label(o, labels, keys):
+    """Dzieli szczelną bryłę na kawałki wg etykiet wierzchołków (twarz -> etykieta większości); razem dalej szczelne."""
+    out = []
+    for key in keys:
+        me = o.data.copy(); bm = bmesh.new(); bm.from_mesh(me)
+        bm.verts.ensure_lookup_table()
+        kill = []
+        for f in bm.faces:
+            ls = [labels[v.index] for v in f.verts]
+            if max(set(ls), key=ls.count) != key: kill.append(f)
+        bmesh.ops.delete(bm, geom=kill, context="FACES")
+        bm.to_mesh(me); bm.free()
+        if len(me.polygons) == 0: continue
+        ob = bpy.data.objects.new("part_" + key, me); scene.collection.objects.link(ob); out.append(ob)
+    bpy.data.objects.remove(o)
+    return out
 
 
-set_part(O_PAR, ["cortex"] * len(O_PAR.data.vertices))
-set_part(O_PYR, lab_pyr)
-set_part(O_COL, lab_col)
-set_part(ART, ["renal_artery"] * len(ART.data.vertices))
-set_part(VEIN, ["renal_vein"] * len(VEIN.data.vertices))
-ART.name, VEIN.name = "kidney_artery", "kidney_vein"
+O_PAR.name = "part_cortex"
+PYR_PARTS = split_by_label(O_PYR, lab_pyr, ["renal_pyramids", "renal_papillae"])
+COL_PARTS = split_by_label(O_COL, lab_col, ["renal_pelvis", "ureter"])
+ART.name, VEIN.name = "part_renal_artery", "part_renal_vein"
 for n in list(K) + list(U):
     bpy.data.objects.remove(K.pop(n) if n in K else U.pop(n))
 
@@ -326,7 +337,7 @@ LOG["blood_branches"] = len(branches); LOG["urine_paths"] = len(urine_paths)
 LOG["paths"] = {k: len(v) for k, v in paths.items()}
 
 # ------------------------------------------------------------------ AO do koloru wierzchołków (Cycles)
-ALL = [O_PAR, O_PYR, O_COL, ART, VEIN]
+ALL = [O_PAR] + PYR_PARTS + COL_PARTS + [ART, VEIN]
 try:
     scene.render.engine = 'CYCLES'; scene.cycles.samples = 16; scene.cycles.device = 'CPU'
     scene.render.bake.target = 'VERTEX_COLORS'
@@ -372,15 +383,15 @@ with open(os.path.join(OUT, "nerka_paths.json"), "w") as f:
 
 # ------------------------------------------------------------------ podgląd: przekrój wypełniony (bisekcja + zalanie), Workbench
 if PREVIEW:
-    cols = {"kidney_parenchyma": (0.62, 0.36, 0.32, 1), "kidney_pyramids": (0.40, 0.16, 0.20, 1), "kidney_collecting": (0.93, 0.83, 0.45, 1),
-            "kidney_artery": (0.85, 0.2, 0.25, 1), "kidney_vein": (0.24, 0.43, 0.85, 1)}
+    cols = {"part_cortex": (0.62, 0.36, 0.32, 1), "part_renal_pyramids": (0.40, 0.16, 0.20, 1), "part_renal_papillae": (0.5, 0.2, 0.3, 1),
+            "part_renal_pelvis": (0.93, 0.83, 0.45, 1), "part_ureter": (0.93, 0.83, 0.45, 1), "part_renal_artery": (0.85, 0.2, 0.25, 1), "part_renal_vein": (0.24, 0.43, 0.85, 1)}
     for o in ALL:
         o.color = cols[o.name]
         bm = bmesh.new(); bm.from_mesh(o.data)
-        dz = {"kidney_parenchyma": 0, "kidney_collecting": 0.0003, "kidney_pyramids": 0.0006}.get(o.name, 0)  # podgląd: kolejność zalania jak stencil w aplikacji
+        dz = 0.0006 if "pyram" in o.name or "papil" in o.name else 0.0003 if "pelvis" in o.name or "ureter" in o.name else 0  # podgląd: kolejność zalania jak stencil w aplikacji
         r = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, -CUT_Z - dz, 0), plane_no=(0, -1, 0), clear_outer=True)
         edges = [e for e in r["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
-        if o.name.startswith("kidney_p") or o.name == "kidney_collecting":
+        if "artery" not in o.name and "vein" not in o.name:
             try: bmesh.ops.holes_fill(bm, edges=edges, sides=0)
             except Exception: pass
         bm.to_mesh(o.data); bm.free()

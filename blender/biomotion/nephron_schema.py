@@ -122,6 +122,16 @@ def build():
     ven = catmull([peri[-1], V(0.033, 0.006, 0.008), V(0.005, 0.0, 0.009), V(-0.03, 0.004, 0.007), V(-0.08, 0.01, 0.004)], 8)
     objs.append(tube("nephron_peritubular", peri, 0.0011, "nephron_vessels"))
     objs.append(tube("nephron_venule", ven, 0.0017, "nephron_venule"))
+    # jedna siatka na część, nazwa „part_<klucz>” (kontrakt gabloty)
+    merged = []
+    groups = {key: [o for o in objs if int(o.data.attributes["partId"].data[0].value) == PART_IDS[key]] for key in PART_IDS}
+    for key, grp in groups.items():
+        if not grp: continue
+        for o in bpy.data.objects: o.select_set(o in grp)
+        bpy.context.view_layer.objects.active = grp[0]
+        if len(grp) > 1: bpy.ops.object.join()
+        grp[0].name = "part_" + key; merged.append(grp[0])
+    objs = merged
     for o in objs:
         o["atl_source"] = "schemat_wlasny"; o["atl_license"] = "schemat wlasny projektu (kod)"; o["schematic"] = True
 
