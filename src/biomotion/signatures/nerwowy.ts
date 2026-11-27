@@ -4,7 +4,8 @@
  *
  * Pomysł (decyzja Dyrygenta (k), przepisany, bez kodu z AtlasClaude): fala impulsu to przesuwane świecenie po PRAWDZIWEJ
  * rurze nerwu Z-Anatomy. Przy starcie wtyczka:
- *  1. bierze trójkąty struktur leżących na torze (ctx.meshes: scalone siatki pliku + numer _id struktury; siatek atlasu
+ *  1. bierze trójkąty struktur leżących na torze (ctx.meshes: siatki samej struktury z gotowym matrixWorld, poza sceną –
+ *     kontrakt Wizualizatora W-2; obsługiwany też starszy kształt { mesh, id } ze scaloną siatką pliku; siatek atlasu
  *     nie modyfikuje, robi własną kopię),
  *  2. rzutuje każdy wierzchołek na tor z flows3d (ctx.paths) i zapisuje atrybut aArc = metry wzdłuż toru (raz, nie co klatkę),
  *  3. rysuje kopię JEDNYM wywołaniem materiałem nieprzezroczystym, który odrzuca (discard) wszystko poza pakietami.
@@ -90,7 +91,7 @@ function project(pl: Poly, q: THREE.Vector3, foot?: THREE.Vector3): [number, num
 }
 
 type MeshRef = { mesh: THREE.Mesh; id: number };
-/** ctx.meshes: wg Wizualizatora { mesh, id }[] (scalona siatka pliku + numer _id); dopuszczamy też same siatki struktury. */
+/** ctx.meshes: siatki samej struktury (W-2, id = -1: bez filtra po _id) albo { mesh, id } (scalona siatka pliku + numer _id). */
 function meshRefs(ctx: Signature3DContext, meshId: string): MeshRef[] {
   const r = ctx.meshes(meshId) as unknown as (MeshRef | THREE.Mesh)[] | null;
   if (!r) return [];
@@ -109,7 +110,7 @@ function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry |
       const P = g.getAttribute('position'), N = g.getAttribute('normal'), I = g.getAttribute('_id');
       const idx = g.getIndex();
       if (!P) continue;
-      mesh.updateWorldMatrix(true, false);
+      if (mesh.parent) mesh.updateWorldMatrix(true, false); // siatki z ctx.meshes są poza sceną z gotowym matrixWorld: nie nadpisywać
       const m = new THREE.Matrix4().multiplyMatrices(inv, mesh.matrixWorld);
       nm.getNormalMatrix(m);
       const cache = new Map<number, [number, number, number, number, number, number, number, number] | null>();
