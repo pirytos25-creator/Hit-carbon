@@ -170,3 +170,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
   - agenci kostny i nerwowy: wzmocnienie efektu 3D na pokaz.
 - **Następne:** M7 (8 wyróżników: oddechowy, pokarmowy, moczowy, limfatyczny, hormonalny, mięśniowy, mózg, rozrodczy) po specyfikacjach Reżysera; potem M9 szlif i ścieżka pokazu.
 - Zlecenia w pliku: `side-session-notes/…/dyrygent/ZLECENIA_otwarte.md`.
+- **M7 ruszył** (2026-11-27): 8 agentów układów według `BRIEF_M7_wyrozniki.md` i `M7_SPECYFIKACJE_WYROZNIKOW.md` (Reżyser, `b12e0d6`). Hormonalny nie potwierdził odbioru wiadomości (sprawdzić później). Scenariusze M8 przekazane pomocnikowi i Wizualizatorowi. Szlify M9 rozpisane w `ZLECENIA_otwarte.md`.
