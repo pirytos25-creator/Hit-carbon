@@ -1,14 +1,191 @@
 {
  "schemaVersion": 1,
  "plate": null,
- "organ": "mozg",
- "description": "Gablota mózgu i rdzenia kręgowego (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres P V.7.5). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”. ID z prefiksem mozg_gablota., żeby nie mylić z faktami planszy mozg.",
+ "organ": "mozg_gablota",
+ "description": "Gablota mózgu i rdzenia kręgowego (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres P V.7.5). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”. Klucz mozg_gablota (gablota M8c Wizualizatora), żeby nie mylić z faktami planszy mozg.",
+ "lesson": {
+  "goal": {
+   "id": "mozg_gablota.lesson.goal",
+   "textPl": "Jak mózg wysyła polecenie ruchu do mięśni?",
+   "status": "checked_agent",
+   "derivedFrom": [
+    "mozg_gablota.role.precentral_gyrus",
+    "mozg_gablota.role.spinal_cord"
+   ],
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+    "rows": [
+     "mozg_gablota.lesson.goal"
+    ],
+    "note": "M8c_lesson_kontrola.md mozg_gablota.lesson.goal: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+   }
+  },
+  "steps": [
+   {
+    "id": "kresomozgowie",
+    "titlePl": "Kresomózgowie i półkule",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.hemispheres",
+     "mozg_gablota.role.cerebrum"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "kresomozgowie"
+     ],
+     "note": "M8c_lesson_kontrola.md kresomozgowie: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "platy",
+    "titlePl": "Płaty",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.frontal_lobe",
+     "mozg_gablota.role.parietal_lobe",
+     "mozg_gablota.role.temporal_lobe",
+     "mozg_gablota.role.occipital_lobe"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "platy"
+     ],
+     "note": "M8c_lesson_kontrola.md platy: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "kora_ruchowa",
+    "titlePl": "Kora ruchowa i czuciowa",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.precentral_gyrus",
+     "mozg_gablota.role.postcentral_gyrus"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "kora_ruchowa"
+     ],
+     "note": "M8c_lesson_kontrola.md kora_ruchowa: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "droga_w_dol",
+    "titlePl": "Droga w dół",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.brainstem",
+     "mozg_gablota.role.midbrain",
+     "mozg_gablota.role.pons",
+     "mozg_gablota.role.medulla"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "droga_w_dol"
+     ],
+     "note": "M8c_lesson_kontrola.md droga_w_dol: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "mozdzek",
+    "titlePl": "Móżdżek może poprawiać polecenia ruchowe",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.cerebellum"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "mozdzek"
+     ],
+     "note": "M8c_lesson_kontrola.md mozdzek: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "do_nogi",
+    "titlePl": "Wyjście: do nogi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.spinal_cord"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "do_nogi"
+     ],
+     "note": "M8c_lesson_kontrola.md do_nogi: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "id": "mozg_gablota.quiz.kora_ruchowa",
+    "kind": "pick_part",
+    "questionPl": "Wskaż zakręt, który jest pierwszorzędową korą ruchową.",
+    "answerPart": "precentral_gyrus",
+    "factId": "mozg_gablota.role.precentral_gyrus",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.precentral_gyrus"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "quiz 1 (POPRAWKA)"
+     ],
+     "note": "M8c_lesson_kontrola.md quiz 1 (POPRAWKA): zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "mozg_gablota.quiz.mozdzek",
+    "kind": "pick_part",
+    "questionPl": "Wskaż móżdżek.",
+    "answerPart": "cerebellum",
+    "factId": "mozg_gablota.role.cerebellum",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.cerebellum"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "quiz 2"
+     ],
+     "note": "M8c_lesson_kontrola.md quiz 2: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "mozg_gablota.quiz.plat_ruchowy",
+    "kind": "pick_part",
+    "questionPl": "Wskaż płat, który wiąże się głównie z czynnościami ruchowymi.",
+    "answerPart": "frontal_lobe",
+    "answerPartsAlso": [
+     "precentral_gyrus"
+    ],
+    "factId": "mozg_gablota.role.frontal_lobe",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.frontal_lobe"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8c_lesson_kontrola.md",
+     "rows": [
+      "quiz 3 (POPRAWKA)"
+     ],
+     "note": "M8c_lesson_kontrola.md quiz 3 (POPRAWKA): zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   }
+  ]
+ },
  "facts": [
   {
    "id": "mozg_gablota.role.cerebrum",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "cerebrum",
    "textPl": "Kresomózgowie odpowiada za wiele wyższych czynności nerwowych, takich jak pamięć, emocje i świadomość.",
    "status": "checked_agent",
@@ -33,7 +210,7 @@
    "id": "mozg_gablota.role.hemispheres",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "hemispheres",
    "textPl": "Szczelina podłużna dzieli kresomózgowie na dwie wyraźne połowy: prawą i lewą półkulę mózgu.",
    "status": "checked_agent",
@@ -58,7 +235,7 @@
    "id": "mozg_gablota.role.frontal_lobe",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "frontal_lobe",
    "textPl": "Płat czołowy leży przed bruzdą środkową. Wiąże się głównie z czynnościami ruchowymi.",
    "status": "checked_agent",
@@ -83,7 +260,7 @@
    "id": "mozg_gablota.role.parietal_lobe",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "parietal_lobe",
    "textPl": "Płat ciemieniowy odpowiada głównie za czucie somatyczne, czyli ogólne wrażenia czuciowe z ciała.",
    "status": "checked_agent",
@@ -108,7 +285,7 @@
    "id": "mozg_gablota.role.temporal_lobe",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "temporal_lobe",
    "textPl": "W płacie skroniowym leży obszar kory, który przetwarza informacje słuchowe. Są w nim też obszary kluczowe dla tworzenia się pamięci.",
    "status": "checked_agent",
@@ -133,7 +310,7 @@
    "id": "mozg_gablota.role.occipital_lobe",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "occipital_lobe",
    "textPl": "W płacie potylicznym zaczyna się przetwarzanie informacji wzrokowych. W widzeniu mogą pomagać też inne części mózgu.",
    "status": "checked_agent",
@@ -158,7 +335,7 @@
    "id": "mozg_gablota.role.precentral_gyrus",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "precentral_gyrus",
    "textPl": "Zakręt przedśrodkowy to pierwszorzędowa kora ruchowa. Jej neurony przekazują komórkom rdzenia kręgowego polecenia poruszania mięśniami szkieletowymi.",
    "status": "checked_agent",
@@ -183,7 +360,7 @@
    "id": "mozg_gablota.role.postcentral_gyrus",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "postcentral_gyrus",
    "textPl": "Zakręt zaśrodkowy leży za bruzdą środkową; to pierwszorzędowa kora czuciowa. Przetwarza wszystkie wrażenia dotykowe, m.in. dotyk, ucisk, łaskotanie, ból, swędzenie i wibracje.",
    "status": "checked_agent",
@@ -208,7 +385,7 @@
    "id": "mozg_gablota.role.cerebellum",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "cerebellum",
    "textPl": "Móżdżek w dużej mierze odpowiada za porównywanie informacji z kresomózgowia z informacjami czuciowymi, które docierają z ciała przez rdzeń kręgowy. Wysyła sygnały, które mogą poprawiać polecenia ruchowe, tak aby ruchy były skoordynowane.",
    "status": "checked_agent",
@@ -233,7 +410,7 @@
    "id": "mozg_gablota.role.brainstem",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "brainstem",
    "textPl": "Pień mózgu tworzą śródmózgowie, most i rdzeń przedłużony. Przez nerwy czaszkowe steruje głową i szyją, a jego ośrodki regulują pracę układu krążenia i układu oddechowego.",
    "status": "checked_agent",
@@ -258,7 +435,7 @@
    "id": "mozg_gablota.role.midbrain",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "midbrain",
    "textPl": "Śródmózgowie to mała część mózgu między wzgórzem a mostem. Koordynuje informacje wzrokowe, słuchowe i informacje z czucia ciała.",
    "status": "checked_agent",
@@ -283,7 +460,7 @@
    "id": "mozg_gablota.role.pons",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "pons",
    "textPl": "Most to główne połączenie między móżdżkiem a pniem mózgu.",
    "status": "checked_agent",
@@ -308,7 +485,7 @@
    "id": "mozg_gablota.role.medulla",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "medulla",
    "textPl": "Rdzeń przedłużony razem z mostem reguluje kilka kluczowych czynności, m.in. pracę układu krążenia i oddychanie oraz ich tempo.",
    "status": "checked_agent",
@@ -333,7 +510,7 @@
    "id": "mozg_gablota.role.diencephalon",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "diencephalon",
    "textPl": "Dwie główne części międzymózgowia to wzgórze i podwzgórze.",
    "status": "checked_agent",
@@ -358,7 +535,7 @@
    "id": "mozg_gablota.role.thalamus",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "thalamus",
    "textPl": "Wszystkie informacje czuciowe, z wyjątkiem węchowych, przechodzą przez wzgórze, zanim przetworzy je kora mózgu.",
    "status": "checked_agent",
@@ -383,7 +560,7 @@
    "id": "mozg_gablota.role.hypothalamus",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "hypothalamus",
    "textPl": "Podwzgórze w dużej mierze reguluje homeostazę organizmu. Kieruje autonomicznym układem nerwowym, a przez przysadkę także układem hormonalnym.",
    "status": "checked_agent",
@@ -408,7 +585,7 @@
    "id": "mozg_gablota.role.spinal_cord",
    "kind": "organ_role",
    "plate": null,
-   "organ": "mozg",
+   "organ": "mozg_gablota",
    "part": "spinal_cord",
    "textPl": "Drogi wstępujące rdzenia kręgowego niosą informacje czuciowe do mózgu, a drogi zstępujące niosą polecenia ruchowe z mózgu. Od połączenia dróg czuciowych i ruchowych w rdzeniu kręgowym zależy koordynacja odruchów.",
    "status": "checked_agent",
