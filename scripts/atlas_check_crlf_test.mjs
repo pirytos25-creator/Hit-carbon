@@ -67,6 +67,8 @@ try {
     // E1-K3: fakt podręcznikowy gabloty bez dosłownego cytatu (pierwszy rekord serce.json traci pole quote)
     ['atlas_check_data.mjs', 'src/atlas/data/organs/serce.json', '"quote": "', '"quote_usuniety": "', /textbook_consensus bez dosłownego cytatu/],
     // decyzja (l): cytat ze źródła zastrzeżonego (Clinical Methods, „all rights reserved”) wraca do danych produktu
+    // I-3: tekst lekcji gabloty pokazywany, a jego fakt źródłowy nie istnieje
+    ['atlas_check_data.mjs', 'src/atlas/data/organs/serce.json', '"serce.funkcja.zastawki_kierunek"\r\n', '"serce.funkcja.nie_ma_takiego"\r\n', /derivedFrom serce\.funkcja\.nie_ma_takiego nie istnieje/],
     // I-2: fakt z cytatem OpenStax wskazuje bieżące openstax.org (CC BY-NC-SA od 2026-03-19) zamiast wersji b0058a7
     ['atlas_check_data.mjs', 'src/atlas/data/organs/serce.json', '"openstax_ap2e_b0058a7"', '"openstax_ap2e"', /cytat przy źródle openstax_ap2e \(CC BY-NC-SA/],
     // decyzja (k′): plansza z korą Brainder traci atrybucję autora w stopce

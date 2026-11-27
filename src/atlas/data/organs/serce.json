@@ -6,6 +6,173 @@
  "interface": {
   "legendBloodPl": "Na tym schemacie krew uboga w tlen jest niebieska."
  },
+ "lesson": {
+  "goal": {
+   "id": "serce.lesson.goal",
+   "textPl": "Jak serce pompuje krew?",
+   "status": "checked_agent",
+   "derivedFrom": [
+    "serce.funkcja.dwie_polowy",
+    "serce.funkcja.kolejnosc_cyklu"
+   ],
+   "checkedBy": {
+    "report": "M5_lesson_kontrola.md",
+    "rows": [
+     "serce.lesson.goal"
+    ],
+    "note": "M5_lesson_kontrola.md serce.lesson.goal: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+   }
+  },
+  "steps": [
+   {
+    "id": "dwie_drogi",
+    "titlePl": "Dwie połowy, dwie drogi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.prawa_pluca_lewa_cialo",
+     "serce.funkcja.dwie_polowy"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "dwie_drogi"
+     ],
+     "note": "M5_lesson_kontrola.md dwie_drogi: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "zastawki",
+    "titlePl": "Zastawki: tylko w jedną stronę",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.zastawki_kierunek"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "zastawki"
+     ],
+     "note": "M5_lesson_kontrola.md zastawki: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "kolejnosc_skurczu",
+    "titlePl": "Skurcz: przedsionki, potem komory",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.kolejnosc_cyklu"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "kolejnosc_skurczu"
+     ],
+     "note": "M5_lesson_kontrola.md kolejnosc_skurczu: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "automatyzm",
+    "titlePl": "Automatyzm serca",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.automatyzm"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "automatyzm"
+     ],
+     "note": "M5_lesson_kontrola.md automatyzm: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "sprint",
+    "titlePl": "Sprint: serce bije szybciej i wyrzuca więcej krwi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "krwionosny.metric.tetno_hr",
+     "krwionosny.metric.objetosc_wyrzutowa"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "sprint (POPRAWKA)"
+     ],
+     "note": "M5_lesson_kontrola.md sprint (POPRAWKA): zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "dokad_plynie",
+    "titlePl": "Dokąd płynie ta krew",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "krwionosny.metric.udzial_miesni_w_przeplywie_krwi"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "dokad_plynie"
+     ],
+     "note": "M5_lesson_kontrola.md dokad_plynie: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "id": "serce.quiz.lewa_komora",
+    "kind": "pick_part",
+    "questionPl": "Wskaż komorę, która jest główną pompą krążenia dużego.",
+    "answerPart": "left_ventricle",
+    "factId": "serce.role.left_ventricle",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.role.left_ventricle"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "serce.quiz.lewa_komora (POPRAWKA)"
+     ],
+     "note": "M5_lesson_kontrola.md serce.quiz.lewa_komora (POPRAWKA): zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "serce.quiz.zastawka_aortalna",
+    "kind": "pick_part",
+    "questionPl": "Wskaż zastawkę, która nie pozwala krwi cofać się z aorty.",
+    "answerPart": "aortic_valve",
+    "factId": "serce.role.aortic_valve",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.role.aortic_valve"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "serce.quiz.zastawka_aortalna (POPRAWKA)"
+     ],
+     "note": "M5_lesson_kontrola.md serce.quiz.zastawka_aortalna (POPRAWKA): zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "serce.quiz.objetosc_wyrzutowa",
+    "kind": "metric_direction",
+    "questionPl": "W sprincie objętość krwi wyrzucanej przy jednym uderzeniu: rośnie czy maleje?",
+    "metricId": "krwionosny.metric.objetosc_wyrzutowa",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "krwionosny.metric.objetosc_wyrzutowa"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "serce.quiz.objetosc_wyrzutowa"
+     ],
+     "note": "M5_lesson_kontrola.md serce.quiz.objetosc_wyrzutowa: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   }
+  ]
+ },
  "facts": [
   {
    "id": "serce.funkcja.dwie_polowy",

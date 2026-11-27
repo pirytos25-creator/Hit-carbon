@@ -924,7 +924,10 @@ export function AtlasApp() {
       </main>
 
       {/* Panel lekcji (P1): pytanie → liczba-bohater → opis ≤ 3 zdania → ⓘ → Więcej */}
-      <aside className="shrink-0 lg:w-[360px] border-t lg:border-t-0 lg:border-l border-slate-800 p-5 flex flex-col gap-4 lg:overflow-y-auto bio-scroll">
+      {/* I-3 (M5): w czasie otwartej gabloty panel planszy znika, gablota dostaje całą szerokość; przełącznik momentu zostaje */}
+      <aside
+        className={`shrink-0 lg:w-[360px] border-t lg:border-t-0 lg:border-l border-slate-800 p-5 flex flex-col gap-4 lg:overflow-y-auto bio-scroll ${organ && organReady ? "hidden" : ""}`}
+      >
         <header className="flex flex-col gap-1">
           {!narrow && (
             <div className="flex items-center justify-between gap-2">
