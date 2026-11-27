@@ -466,6 +466,12 @@ Wszyscy trzej badacze niezależnie wskazali te same decyzje:
   - Przebudowa mózgu filmu (m) i lektor Piper (n) mają **pierwszeństwo w ML zaraz po M5**. Stare pliki znikają z bieżącego drzewa, a w historii zostają.
   - Do repo nie trafia nic o niepewnej licencji.
   - **Zasada „bez push” obowiązuje dalej.** Push i PR tylko na wyraźną prośbę użytkownika. PR #1 zostaje otwarty jako WIP, a scalanie odbywa się lokalnie.
+- (p) 2026-11-27, **priorytet: pokaz z efektem „wow”** (słowa użytkownika: „test możesz odpuścić, to na razie ma być pokazane, żeby zrobić efekt wow. Licencje również, wrócimy do tego, jeśli będą zainteresowani”):
+  - test z licealistami (bramka B) odłożony;
+  - **kamień ML wstrzymany** w obecnym stanie: nie robimy przebudowy mózgu filmu, lektora Piper, dalszych dokumentów prawnych ani WCAG; to, co już zrobione i sprawdzone, zostaje scalone, a niczego nie cofamy;
+  - zasady stałe zostają: żadnych nowych zasobów NC/ND, każdy plik z jedną licencją, cytaty NC/ND poza danymi;
+  - kolejność: (a) M6 do końca, (b) M8 gabloty nerki, wątroby i mózgu, (c) M7 pozostałe wyróżniki i akty filmu, (d) szlif pod pokaz (ścieżka 3–5 minut);
+  - fakty sprawdzamy dalej (jakość treści).
 
 Dopóki nie ma pozostałych odpowiedzi, plan przyjmuje:
 - mężczyzna ok. 25 lat, rekreacyjnie aktywny (zgodny z modelem 3D i z `fitnessLevel: 'recreational'`)
