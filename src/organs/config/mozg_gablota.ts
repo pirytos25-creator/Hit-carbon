@@ -1,13 +1,13 @@
 /**
  * Gablota MÓZGU (M8c): ten sam mózg co w widoku 3D planszy mózgu i nerwowej, czyli Z-Anatomy z korą Brainder
- * (decyzja k′; CC BY-SA). Płaty w odcieniach barwy układu, droga ruchowa jako SCHEMAT-rura z falą impulsu
- * (kora ruchowa → torebka wewnętrzna → konar → most → piramida → skrzyżowanie → rdzeń), rozjaśnienie części w krokach,
- * przekrój pośrodkowy (lewa półkula zdjęta, widać przyśrodkową powierzchnię prawej, międzymózgowie i pień).
+ * (decyzja k′; CC BY-SA). Scenariusz Reżysera: docs/atlas_rezyser/M8_SCENARIUSZE_GABLOT.md §C („decyzja sprint”):
+ * 1 obrót na szynie · 2 płaty zapalają się kolejno · 3 kora ruchowa rozjaśnia się od góry (reszta przygaszona) ·
+ * 4 przekrój pośrodkowy, impuls z kory przez pień do rdzenia (droga = SCHEMAT-rura) · 5 pętla korekty móżdżku · 6 wyjście.
+ * Krok 7 (krople mleczanu) pominięty: opcja, a barwa kropli byłaby dwuznaczna (uwaga Reżysera).
  * Zasoby: public/atlas3d/_organs/mozg_gablota/mozg_gablota.glb (blender/biomotion/export_brain.py, poza Gitem) + paths.json.
- * Kroki filmu są robocze (do scenariusza Reżysera M8_SCENARIUSZ_mozg.md); tytuły i quiz tylko z danych (lesson).
+ * Tytuły kroków, cel i quiz tylko z danych (lesson); podpisy = fakty partii 3b.
  */
 import * as THREE from 'three';
-import { BioClock } from '../../biomotion';
 import type { OrganStage } from '../core/OrganStage';
 import type { OrganConfig, OrganContent, OrganStep } from '../core/types';
 import { BRAIN_NAME_PL, BRAIN_PARTS, BRAIN_SCHEMATIC, brainSceneKey, type BrainPart } from './mozg_gablota.parts';
@@ -16,8 +16,9 @@ import { BRAIN_NAME_PL, BRAIN_PARTS, BRAIN_SCHEMATIC, brainSceneKey, type BrainP
 const BRAIN = '#9B7BEA', BRAIN_L = '#C3AEF5', NERVE = '#E8B23A', NERVE_L = '#F6D27A', WHITE = '#D8D1C4', STEM = '#9AA4B5';
 const mix = (a: string, b: string, t: number) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 const TISSUE = mix(BRAIN_L, WHITE, 0.55); // kora bez podziału na płaty
+const LOBES = ['frontal_lobe', 'parietal_lobe', 'temporal_lobe', 'occipital_lobe'] as const; // kolejność opisu (krok 2)
 const LOBE_COLOR: Partial<Record<BrainPart | 'cortex_other', string>> = {
-  frontal_lobe: BRAIN, precentral_gyrus: NERVE, parietal_lobe: BRAIN_L, postcentral_gyrus: NERVE_L,
+  frontal_lobe: BRAIN, precentral_gyrus: NERVE, parietal_lobe: BRAIN_L, postcentral_gyrus: mix(NERVE_L, TISSUE, 0.45),
   temporal_lobe: mix(BRAIN, '#3E6FD8', 0.5), occipital_lobe: mix(BRAIN_L, WHITE, 0.3), cortex_other: TISSUE,
 };
 const OTHER_COLOR: Partial<Record<BrainPart, string>> = {
@@ -27,22 +28,23 @@ const OTHER_COLOR: Partial<Record<BrainPart, string>> = {
 
 interface PathsFile { size: [number, number, number]; motorPath: [number, number, number][]; centers: Record<string, [number, number, number]> }
 
-const F = (o: Partial<Record<'lobes' | 'pathway' | 'wave' | 'cut' | 'glowMotor' | 'glowCerebellum' | 'glowStem' | 'glowDien', boolean>>) =>
-  ({ lobes: false, pathway: false, wave: false, cut: false, glowMotor: false, glowCerebellum: false, glowStem: false, glowDien: false, ...o });
+type Flag = 'lobes' | 'lobeSeq' | 'orbit' | 'motorSweep' | 'motorLit' | 'dim' | 'pathway' | 'wave' | 'loop' | 'cut';
+const F = (o: Partial<Record<Flag, boolean>>): Record<Flag, boolean> =>
+  ({ lobes: false, lobeSeq: false, orbit: false, motorSweep: false, motorLit: false, dim: false, pathway: false, wave: false, loop: false, cut: false, ...o });
 
-/** Kroki ROBOCZE (do scenariusza Reżysera): 1 nowy ruch na krok, fakty partii 3b jako podpisy. */
 const STEPS: OrganStep[] = [
-  { id: 'kresomozgowie', facts: ['mozg_gablota.role.cerebrum', 'mozg_gablota.role.hemispheres'], shot: 'bok', flags: F({ lobes: true }) },
-  { id: 'kora_ruchowa', facts: ['mozg_gablota.role.frontal_lobe', 'mozg_gablota.role.precentral_gyrus'], shot: 'bok', flags: F({ lobes: true, glowMotor: true }) },
-  { id: 'droga_ruchowa', facts: ['mozg_gablota.role.spinal_cord'], shot: 'bok', flags: F({ pathway: true, wave: true, cut: true }) },
-  { id: 'mozdzek', facts: ['mozg_gablota.role.cerebellum'], shot: 'bok', flags: F({ pathway: true, wave: true, cut: true, glowCerebellum: true }) },
-  { id: 'pien_mozgu', facts: ['mozg_gablota.role.brainstem', 'mozg_gablota.role.medulla'], metrics: ['krwionosny.metric.tetno_hr'], shot: 'przekroj', sprint: true,
-    flags: F({ cut: true, glowStem: true }) },
-  { id: 'miedzymozgowie', facts: ['mozg_gablota.role.diencephalon', 'mozg_gablota.role.thalamus', 'mozg_gablota.role.hypothalamus'], shot: 'przekroj', exit: true,
-    flags: F({ cut: true, glowDien: true }) },
+  { id: 'kresomozgowie', facts: ['mozg_gablota.role.hemispheres', 'mozg_gablota.role.cerebrum'], shot: 'gora', flags: F({ orbit: true }) },
+  { id: 'platy', facts: ['mozg_gablota.role.frontal_lobe', 'mozg_gablota.role.parietal_lobe', 'mozg_gablota.role.temporal_lobe', 'mozg_gablota.role.occipital_lobe'],
+    shot: 'bok', flags: F({ lobeSeq: true }) },
+  { id: 'kora_ruchowa', facts: ['mozg_gablota.role.precentral_gyrus', 'mozg_gablota.role.postcentral_gyrus'], shot: 'bok', sprint: true,
+    flags: F({ lobes: true, dim: true, motorSweep: true }) },
+  { id: 'droga_w_dol', facts: ['mozg_gablota.role.brainstem', 'mozg_gablota.role.midbrain', 'mozg_gablota.role.pons', 'mozg_gablota.role.medulla'],
+    shot: 'przekroj', sprint: true, flags: F({ lobes: true, cut: true, motorLit: true, pathway: true, wave: true }) },
+  { id: 'mozdzek', facts: ['mozg_gablota.role.cerebellum'], shot: 'przekroj', sprint: true,
+    flags: F({ lobes: true, cut: true, motorLit: true, pathway: true, wave: true, loop: true }) },
+  { id: 'do_nogi', facts: ['mozg_gablota.role.spinal_cord'], shot: 'przekroj', sprint: true, exit: true,
+    flags: F({ lobes: true, cut: true, pathway: true, wave: true }) },
 ];
-
-const firstNumber = (s: string | undefined) => { const m = s?.replace(',', '.').match(/(\d+(\.\d+)?)/); return m ? parseFloat(m[1]) : null; };
 
 async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   const [gltf, pj] = await Promise.all([
@@ -62,99 +64,122 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
 
   // ---- stan
   const flags = F({ lobes: true });
-  let toggleCut = false, toggleLobes = true, heartRate = 60, time = 0;
-  const clock = new BioClock();
-  const uGlowIds = { value: [0, 0, 0, 0] }, uGlow = { value: 0 };
-  const glow = {
-    key: 'mozg-glow',
-    uniforms: { uGlowIds, uGlow },
-    declarations: 'uniform float uGlowIds[4]; uniform float uGlow;',
-    // rozjaśnienie części kroku (ID z uGlowIds) w barwie `light` układu, pulsujące
-    emissive: `for (int k = 0; k < 4; k++) { if (uGlowIds[k] > .5 && abs(pid - uGlowIds[k]) < .5) totalEmissiveRadiance += uLight * uGlow * .55; }`,
+  let toggleCut = false, toggleLobes = true, togglePath = false, time = 0, stepT = 0, orbitDone = 0, lobesLit = 4, lastLit = -1;
+  const idx = (k: BrainPart) => BRAIN_PARTS.indexOf(k) + 1;
+  const uGlowIds = { value: [0, 0, 0, 0] }, uGlow = { value: 0 }, uSweepId = { value: 0 }, uSweepY = { value: 1 }, uDim = { value: 0 };
+  const ext = {
+    key: 'mozg',
+    uniforms: { uGlowIds, uGlow, uSweepId, uSweepY, uDim },
+    declarations: 'uniform float uGlowIds[4]; uniform float uGlow, uSweepId, uSweepY, uDim;',
+    // rozjaśnienie: części z uGlowIds (barwa `light` układu), pas kory ruchowej od góry do uSweepY, reszta przygaszona przy uDim
+    emissive: `bool lit = false;
+      for (int k = 0; k < 4; k++) { if (uGlowIds[k] > .5 && abs(pid - uGlowIds[k]) < .5) { totalEmissiveRadiance += uLight * uGlow * .55; lit = true; } }
+      if (uSweepId > .5 && abs(pid - uSweepId) < .5) {
+        float band = smoothstep(uSweepY - .012, uSweepY + .004, vObj.y);
+        totalEmissiveRadiance += vec3(.95, .72, .25) * band * .55; lit = lit || band > .5;
+      }
+      if (uDim > .5 && !lit) diffuseColor.rgb *= .55;`,
   };
 
-  // ---- części: każda osobną grupą (barwę płatów da się przełączyć bez przebudowy)
+  // ---- części: każda osobną grupą (barwę płatów przełącza się bez przebudowy)
   const groups = new Map<string, THREE.Mesh>();
-  const colorOf = (key: string, lobes: boolean) => (key in LOBE_COLOR ? (lobes ? LOBE_COLOR[key as keyof typeof LOBE_COLOR]! : TISSUE) : OTHER_COLOR[key as BrainPart] ?? TISSUE);
+  const colorOf = (key: string, colored: boolean) => (key in LOBE_COLOR ? (colored ? LOBE_COLOR[key as keyof typeof LOBE_COLOR]! : TISSUE) : OTHER_COLOR[key as BrainPart] ?? TISSUE);
+  const shownColor = new Map<string, string>();
   for (const [key, meshes] of byPart) {
     const part = (BRAIN_PARTS as readonly string[]).includes(key) ? key : null; // cortex_other: bez wyboru
-    const g = stage.addGroup(meshes.map((mesh) => ({ mesh, part, color: colorOf(key, true) })), { doubleSide: true, shader: glow });
-    if (g) groups.set(key, g);
+    const g = stage.addGroup(meshes.map((mesh) => ({ mesh, part, color: colorOf(key, true) })), { doubleSide: true, shader: ext });
+    if (g) { groups.set(key, g); shownColor.set(key, colorOf(key, true)); }
   }
+  const paint = (key: string, color: string) => { const g = groups.get(key); if (g && shownColor.get(key) !== color) { stage.recolor(g, color); shownColor.set(key, color); } };
 
-  // ---- droga ruchowa: SCHEMAT-rura (barwa `nerve`) z falą impulsu (biały rdzeń, poświata `nerve.light`)
-  const pts = pj.motorPath.map((p) => new THREE.Vector3(...p));
-  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
-  const tubeGeo = new THREE.TubeGeometry(curve, 160, 0.0019, 8, false);
-  const uWave = { value: -1 }, uOn = { value: 0 };
-  const tubeMat = new THREE.MeshLambertMaterial({ color: NERVE, emissive: new THREE.Color(NERVE).multiplyScalar(0.25), flatShading: true });
-  tubeMat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { uWave, uOn, uCore: { value: new THREE.Color('#ffffff') }, uGlowC: { value: new THREE.Color(NERVE_L) } });
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlong;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlong = uv.x;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAlong; uniform float uWave, uOn; uniform vec3 uCore, uGlowC;')
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        float dd = abs(vAlong - uWave);
-        float ring = uOn * (1. - smoothstep(0., .06, dd));
-        float core = uOn * (1. - smoothstep(0., .018, dd));
-        totalEmissiveRadiance += uGlowC * ring * 1.1 + uCore * core * 1.2;`);
+  // ---- rury-schematy z falą impulsu (biały rdzeń, poświata `nerve.light`): droga ruchowa i pętla móżdżku
+  const tube = (pts: THREE.Vector3[], r: number, part: string) => {
+    const uWave = { value: -1 }, uOn = { value: 0 };
+    const mat = new THREE.MeshLambertMaterial({ color: NERVE, emissive: new THREE.Color(NERVE).multiplyScalar(0.25), flatShading: true });
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, { uWave, uOn, uCore: { value: new THREE.Color('#ffffff') }, uGlowC: { value: new THREE.Color(NERVE_L) } });
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlong;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlong = uv.x;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAlong; uniform float uWave, uOn; uniform vec3 uCore, uGlowC;')
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          float dd = abs(vAlong - uWave);
+          totalEmissiveRadiance += uGlowC * uOn * (1. - smoothstep(0., .06, dd)) * 1.1 + uCore * uOn * (1. - smoothstep(0., .018, dd)) * 1.2;`);
+    };
+    mat.customProgramCacheKey = () => 'mozg-rura';
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), Math.max(40, pts.length * 24), r, 8, false);
+    const mesh = stage.addSchematic(geo, part, mat);
+    mesh.renderOrder = 8;
+    return { mesh, uWave, uOn };
   };
-  tubeMat.customProgramCacheKey = () => 'mozg-droga';
-  const tube = stage.addSchematic(tubeGeo, 'motor_pathway', tubeMat);
-  tube.renderOrder = 8;
+  const motor = tube(pj.motorPath.map((p) => new THREE.Vector3(...p)), 0.0019, 'motor_pathway');
+  // pętla korekty (krok 5): z rdzenia (czucie z ciała) do móżdżku i z móżdżku z powrotem do drogi ruchowej na wysokości śródmózgowia
+  const c = pj.centers;
+  const v = (k: string) => new THREE.Vector3(...(c[k] ?? [0, 0, 0]));
+  const loopPts = [v('spinal_cord').lerp(v('medulla'), 0.6), v('medulla').lerp(v('cerebellum'), 0.55), v('cerebellum'), v('cerebellum').lerp(v('midbrain'), 0.5), v('midbrain')]
+    .map((p) => p.setX(Math.min(p.x, -0.003))); // prawa strona (lewa zdjęta w przekroju)
+  const loop = tube(loopPts, 0.0014, 'motor_pathway');
 
   const applyCut = () => stage.setCut(toggleCut || flags.cut, new THREE.Vector3(-1, 0, 0), 0.0008); // zdjęta lewa półkula (+X)
-  const applyLobes = () => { for (const [key, g] of groups) if (key in LOBE_COLOR) stage.recolor(g, colorOf(key, toggleLobes || flags.lobes)); };
+  const applyColors = () => {
+    const colored = (key: string) => {
+      if (flags.lobeSeq) { const i = LOBES.indexOf(key as (typeof LOBES)[number]); return i >= 0 ? i < lobesLit : false; }
+      return toggleLobes || flags.lobes;
+    };
+    for (const key of groups.keys()) if (key in LOBE_COLOR) paint(key, colorOf(key, colored(key)));
+  };
   applyCut();
 
   const s = pj.size, R = Math.max(s[0], s[1], s[2]);
   const d = R * 4.3; // kadr: mózg z początkiem rdzenia przy FOV 16°
   const ty = s[1] * 0.12; // środek kadru nieco nad środkiem ramki (rdzeń kręgowy wydłuża ramkę w dół)
-  const c = pj.centers;
-  const mid = (k: string): [number, number, number] => c[k] ?? [0, 0, 0];
-  const stem = mid('pons');
+  const stem = c.pons ?? [0, 0, 0];
 
   return {
     shots: {
       bok: { az: 90, el: 8, dist: d, target: [0, ty, 0] },
+      gora: { az: 30, el: 32, dist: d, target: [0, ty, 0] },
       przod: { az: 0, el: 6, dist: d, target: [0, ty, 0] },
-      skos: { az: 50, el: 18, dist: d * 1.05, target: [0, ty * 0.6, 0] },
       tyl: { az: 160, el: 14, dist: d, target: [0, ty, 0] },
-      przekroj: { az: 90, el: 4, dist: d * 0.8, target: [stem[0], stem[1] + 0.02, stem[2]] },
+      przekroj: { az: 90, el: 4, dist: d * 0.85, target: [stem[0], stem[1] + 0.025, stem[2]] },
     },
     applyFlags(f) {
       Object.assign(flags, f);
-      tube.visible = flags.pathway;
-      uOn.value = flags.wave ? 1 : 0;
-      const idx = (k: BrainPart) => BRAIN_PARTS.indexOf(k) + 1;
-      const ids = [
-        ...(flags.glowMotor ? [idx('precentral_gyrus')] : []),
-        ...(flags.glowCerebellum ? [idx('cerebellum')] : []),
-        ...(flags.glowStem ? [idx('medulla'), idx('pons'), idx('midbrain')] : []),
-        ...(flags.glowDien ? [idx('thalamus'), idx('hypothalamus')] : []),
-      ].slice(0, 4);
-      uGlowIds.value = [0, 1, 2, 3].map((i) => ids[i] ?? 0);
+      stepT = 0; orbitDone = 0; lastLit = -1;
+      lobesLit = flags.lobeSeq ? 0 : 4;
+      motor.mesh.visible = flags.pathway || togglePath;
+      motor.uOn.value = flags.wave || togglePath ? 1 : 0;
+      loop.mesh.visible = flags.loop;
+      loop.uOn.value = flags.loop ? 1 : 0;
+      uSweepId.value = flags.motorSweep || flags.motorLit ? idx('precentral_gyrus') : 0;
+      uSweepY.value = flags.motorLit ? -1 : 1; // motorLit: cały pas od razu
+      uDim.value = flags.dim ? 1 : 0;
+      uGlowIds.value = [0, 0, 0, 0];
       applyCut();
-      applyLobes();
+      applyColors();
     },
     setToggle(id, on) {
       if (id === 'cut') { toggleCut = on; applyCut(); }
-      if (id === 'lobes') { toggleLobes = on; applyLobes(); }
-      if (id === 'pathway') { if (on) { flags.pathway = true; flags.wave = true; } tube.visible = flags.pathway || on; uOn.value = flags.wave || on ? 1 : 0; }
+      if (id === 'lobes') { toggleLobes = on; applyColors(); }
+      if (id === 'pathway') { togglePath = on; motor.mesh.visible = flags.pathway || on; motor.uOn.value = flags.wave || on ? 1 : 0; }
     },
-    setMoment(state, metric) {
-      // rytm pulsu pnia (ośrodki krążenia i oddychania w rdzeniu przedłużonym) = tętno z faktu planszy krwionośnej
-      const hr = metric('krwionosny.metric.tetno_hr');
-      heartRate = state === 'sprint' ? firstNumber(hr?.sprint) ?? 150 : firstNumber(hr?.rest) ?? 60;
-    },
+    setMoment() { /* tempo ruchów nie zależy od momentu (fala jest poglądowa); moment pokazuje rama i metryki */ },
     step(dt, run) {
-      if (run) time += dt;
-      clock.update(time, heartRate, 12);
-      // fala: jedno pobudzenie co 1,6 s, przejście 1,1 s („ruch poglądowy · zwolnione”: prawdziwe przewodzenie trwa ułamek sekundy)
+      if (run) { time += dt; stepT += dt; }
+      // 1: obrót na szynie ok. 60° (jedyny ruch kroku), po dojechaniu do ujęcia
+      if (flags.orbit && run && !stage.rail.moving && orbitDone < 60) { const a = Math.min(60 - orbitDone, dt * 15); stage.orbit(a, 0); orbitDone += a; }
+      // 2: płaty zapalają się kolejno co 1,3 s (porządek opisu, nie fizjologia); błysk przy zapaleniu
+      if (flags.lobeSeq) {
+        lobesLit = run ? Math.min(4, Math.floor(stepT / 1.3) + 1) : 4;
+        if (lobesLit !== lastLit) { lastLit = lobesLit; applyColors(); uGlowIds.value = [idx(LOBES[lobesLit - 1]), 0, 0, 0]; }
+        uGlow.value = run ? Math.max(0, 1 - (stepT % 1.3) / 0.9) : 0;
+      }
+      // 3: pas kory ruchowej od góry do dołu w 1,6 s (bryła ma ok. ±0,12 m w osi Y od środka ramki)
+      if (flags.motorSweep) uSweepY.value = run ? 0.13 - Math.min(1, stepT / 1.6) * 0.18 : -1;
+      // 4–6: impuls w drodze ruchowej co 1,6 s (przejście 1,1 s, „ruch poglądowy · zwolnione”); 5: pętla korekty w przerwach
       const ph = (time % 1.6) / 1.1;
-      uWave.value = run || !flags.wave ? (ph <= 1 ? ph : -1) : 0.55; // stopklatka: impuls w połowie drogi
-      const beat = clock.beatPhase;
-      uGlow.value = flags.glowStem ? 0.55 + 0.45 * Math.exp(-beat * 6) : 0.85;
+      motor.uWave.value = run ? (ph <= 1 ? ph : -1) : 0.55;
+      const lp = ((time + 0.8) % 1.6) / 1.1;
+      loop.uWave.value = run ? (lp <= 1 ? lp : -1) : 0.5;
     },
   };
 }
@@ -164,23 +189,23 @@ export const organ: OrganConfig = {
   namePl: 'Mózg',
   system: 'mozg',
   systemNamePl: 'Mózg',
-  exitLabelPl: 'Wróć do widoku mózgu ›',
+  exitLabelPl: 'Wróć do widoku 3D ›',
   parts: BRAIN_PARTS,
   partNamePl: BRAIN_NAME_PL,
   schematicParts: BRAIN_SCHEMATIC,
   sceneKeyOfPanelPart: brainSceneKey,
   shotButtons: [
-    { id: 'bok', labelPl: 'Bok' }, { id: 'przod', labelPl: 'Przód' }, { id: 'tyl', labelPl: 'Tył' }, { id: 'przekroj', labelPl: 'Przekrój' },
+    { id: 'bok', labelPl: 'Bok' }, { id: 'gora', labelPl: 'Z góry' }, { id: 'tyl', labelPl: 'Tył' }, { id: 'przekroj', labelPl: 'Przekrój' },
   ],
   toggles: [
     { id: 'lobes', labelOn: 'Płaty: barwy', labelOff: 'Płaty: tkanka', initial: true },
     { id: 'cut', labelOn: 'Przekrój wł.', labelOff: 'Przekrój wył.', initial: false },
     { id: 'pathway', labelOn: 'Droga ruchowa wł.', labelOff: 'Droga ruchowa wył.', initial: false },
   ],
-  legend: [
-    { swatch: 'dot', colors: [BRAIN, BRAIN_L, NERVE], textPl: 'barwy: płaty mózgu, kora ruchowa i czuciowa' },
-    { swatch: 'glow', textPl: 'jasny punkt na rurze: impuls nerwowy' },
-    { swatch: 'schema', textPl: 'rura w jednym kolorze: schemat drogi ruchowej, bez skali' },
+  legend: [ // „Jak czytać” wg scenariusza Reżysera (opisy znaków interfejsu)
+    { swatch: 'glow', textPl: 'jasny punkt z bursztynową poświatą: rozkaz w drodze' },
+    { swatch: 'dot', colors: [NERVE], textPl: 'rozjaśniony obszar kory: tu powstaje rozkaz ruchu' },
+    { swatch: 'schema', textPl: 'bryła w jednym kolorze: droga jako schemat, bez skali' },
   ],
   chips: (f) => ['schemat · bez skali', ...(!f || f.wave ? ['ruch poglądowy · zwolnione'] : [])],
   steps: STEPS,
