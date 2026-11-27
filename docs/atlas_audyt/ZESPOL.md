@@ -172,3 +172,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - Zlecenia w pliku: `side-session-notes/…/dyrygent/ZLECENIA_otwarte.md`.
 - **M7 ruszył** (2026-11-27): 8 agentów układów według `BRIEF_M7_wyrozniki.md` i `M7_SPECYFIKACJE_WYROZNIKOW.md` (Reżyser, `b12e0d6`). Hormonalny nie potwierdził odbioru wiadomości (sprawdzić później). Scenariusze M8 przekazane pomocnikowi i Wizualizatorowi. Szlify M9 rozpisane w `ZLECENIA_otwarte.md`.
 - Scalone `203121c`: źródło OpenStax b0058a7 (84 odwołania, blokada wersji NC-SA), lekcja gabloty serca (10 sprawdzonych tekstów), gablota bez panelu planszy (S1 częściowo). Otwarte: 2 wpisy rejestru dla gabloty serca (`check:licencje`).
+- **M8c ZALICZONY** (gablota mózgu, `a97b86c`) i kostny po wzmocnieniu fali. Teksty lekcji mózgu w kontroli (`M8c_lesson_kontrola.md`). Dane mózgu: `organs/mozg_gablota.json` (integrator). GLB gablot w głównym checkoucie skopiowane z worktree Wizualizatora (poza Gitem).
