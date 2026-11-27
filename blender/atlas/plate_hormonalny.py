@@ -321,6 +321,10 @@ GHOST_ORGAN = {"liver": 0.20, "heart": 0.22, "kidney": 0.30}
 def organ_material(kind):
     """Narządy docelowe i nerki: kolor kontekstu mięśni/tła, półprzezroczyste (kontekst, nie układ aktywny).
     'skull': kości czaszki jak context_bone_ghost, ale alfa 0,10 (lokalny materiał, bo ATL_bone_ghost jest wspólny)."""
+    if kind == "glow":  # wyróżnik M7: wątroba jako odbiorca sygnału, jasny wariant koloru układu, bez cieni
+        light = next(s["light"] for s in json.load(open(os.path.join(al.ROOT, "src", "atlas", "data", "palette.json"),
+                                                        encoding="utf-8"))["systems"] if s["key"] == "endo")
+        return al.make_material("ENDO_receiver_glow", al.hex_to_linear(light), roughness=0.6, emission=0.35)
     if kind == "skull":
         return al.make_material("ENDO_bone_ghost_head", al.hex_to_linear(al.CONTEXT_COLORS["bone"]), roughness=0.75,
                                 alpha=0.10, backface_culling=True)
@@ -452,6 +456,40 @@ if FIT_DIR:
     fitp.render(views=("front", "side"), states=("sprint",))
     with open(os.path.join(FIT_DIR, "fit_report.json"), "w", encoding="utf-8") as f:
         json.dump(fit, f, indent=1, ensure_ascii=False)
+    raise SystemExit(0)
+
+# ---------------------------------------------------------------- sprite'y wyróżnika NADAWCA → ODBIORCA (M7)
+# ENDO_SIGNATURE=1: public/atlas/hormonalny/signature/drop.webp (kropla hormonu, 128×128, ta sama paleta i światło co plansza)
+# oraz liver_glow.webp (wątroba „odbiorca”: jasny wariant koloru układu, ta sama kamera co widok front, 1000×1800).
+# Kamera widoku front z public/atlas/hormonalny/anchors.json, żeby warstwa leżała piksel w piksel na renderze planszy.
+if os.environ.get("ENDO_SIGNATURE"):
+    import shutil
+    sig_dir = os.path.join(al.OUT_ROOT, ID, "signature")
+    tmp = os.path.join(os.environ.get("TEMP", "."), "endo_sig_tmp")
+    os.makedirs(sig_dir, exist_ok=True)
+    os.makedirs(tmp, exist_ok=True)
+    os.environ.pop("ATLAS_QUICK", None)
+    with open(os.path.join(al.OUT_ROOT, ID, "anchors.json"), encoding="utf-8") as f:
+        cam = json.load(f)["views"]["front"]["camera"]
+    # 1) warstwa wątroby
+    lp = EndoPlate(ID + "_sig_liver", resolution=RES, out_dir=os.path.join(tmp, "liver"))
+    lp.add([liver], role="organ_glow")
+    lp.set_view("front", direction="front", center=Vector(cam["center"]), ortho_scale=cam["orthoScale"])
+    lp.render(views=("front",), states=("sprint",))
+    shutil.copy(os.path.join(tmp, "liver", "front_sprint.webp"), os.path.join(sig_dir, "liver_glow.webp"))
+    # 2) kropla: spłaszczona kula (jak createDropletGeometry w 3D), kolor układu w pełni, lekka emisja sprintu
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=0.01, location=(5.0, 0.0, 0.0))
+    drop = bpy.context.active_object
+    drop.name = "ATL_hormone_drop"
+    drop.scale = (1.0, 1.0, 0.82)
+    for p in drop.data.polygons:
+        p.use_smooth = True
+    dp = EndoPlate(ID + "_sig_drop", resolution=(128, 128), out_dir=os.path.join(tmp, "drop"))
+    dp.add([drop], role="active", system="endo", sprint_level=1.0, ctx="muscle")
+    dp.set_view("front", direction="front", center=Vector((5.0, 0.0, 0.0)), ortho_scale=0.024)
+    dp.render(views=("front",), states=("sprint",))
+    shutil.copy(os.path.join(tmp, "drop", "front_sprint.webp"), os.path.join(sig_dir, "drop.webp"))
+    print("ENDO_SIGNATURE", os.listdir(sig_dir))
     raise SystemExit(0)
 
 # ---------------------------------------------------------------- plansza / podgląd
