@@ -45,12 +45,6 @@ ASSETS = [
         b"glTF",
     ),
     (
-        "HuBMAP Allen_M_Brain (CC BY 4.0)",
-        "https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/Allen_M_Brain.glb",
-        os.path.join(RAW_DIR, "Allen_M_Brain.glb"),
-        b"glTF",
-    ),
-    (
         "RCSB PDB 8H9T Human ATP Synthase (Public Domain / CC0)",
         "https://files.rcsb.org/download/8H9T.cif",
         os.path.join(RAW_DIR, "8H9T.cif"),

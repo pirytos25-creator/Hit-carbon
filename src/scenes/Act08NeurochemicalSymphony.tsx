@@ -45,7 +45,7 @@ const SYSTEM_HIGHLIGHT_REGIONS: Record<NeurochemicalSystemId, BrainRegionId[]> =
 export const NEURAL_FOREST_DIVE_POS = new THREE.Vector3(0.32, -0.18, -5.2);
 
 /**
- * Akt VIII — Benchmark D (Mózg Allen Brain Atlas + Zanurzenie w Las Neuronów):
+ * Akt VIII — Benchmark D (Mózg Z-Anatomy/Brainder + Zanurzenie w Las Neuronów):
  * - Realny anatomiczny mózg człowieka (zakręty, bruzdy, móżdżek, pień, ciało modzelowate, jądra głębokie)
  * - Płynny anatomiczny przekrój strzałkowy prawej półkuli (cutawayShader) odsłaniający hipokamp, wzgórze, NAcc i VTA
  * - 6 dynamicznych układów neurochemicznych + płynne wejście w organiczny Las Neuronów (`neural_forest.glb`)!
@@ -108,7 +108,7 @@ export function Act08NeurochemicalSymphony() {
     const u = liveSimulationRef.actProgress;
     const activeRegions = SYSTEM_HIGHLIGHT_REGIONS[activeNeuroSystem];
 
-    // Animate anatomical right-hemisphere cutaway revealing deep Allen Brain nuclei (starts u=0.14 -> full slice X=+0.06 at u=0.58)
+    // Animate anatomical right-hemisphere cutaway revealing deep brain nuclei (Z-Anatomy) (starts u=0.14 -> full slice X=+0.06 at u=0.58)
     const sliceK = THREE.MathUtils.smoothstep(u, 0.14, 0.48);
     cortexCutUniforms.uCutProgress.value = THREE.MathUtils.lerp(1.25, 0.05, sliceK);
 
@@ -141,11 +141,11 @@ export function Act08NeurochemicalSymphony() {
       <pointLight position={[1.8, 2.0, 2.2]} intensity={1.15} color="#e0f2fe" />
       <pointLight position={[-1.8, -0.5, 1.8]} intensity={1.05} color={pathColor} />
 
-      {/* Macro Real Human Brain (Allen Brain Atlas) */}
+      {/* Mózg (Z-Anatomy, kora Brainder; CC BY-SA) */}
       <group scale={1.35}>
         <primitive object={clonedBrain} />
 
-        {/* Anatomically aligned dynamic axonal pathways along Allen Brain coordinates */}
+        {/* Anatomically aligned dynamic axonal pathways along brain coordinates */}
         {activeNeuroSystem === 'dopamine' && (
           <>
             <NeuralPathwayTube points={[[0.04, -0.22, -0.04], [0.10, -0.04, 0.30]]} radius={0.015} waveColor="#f59e0b" speed={1.8} />
