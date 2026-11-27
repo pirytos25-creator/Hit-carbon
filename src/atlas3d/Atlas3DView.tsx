@@ -215,6 +215,7 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
       {ctrl && (
         <p className="atlas3d-lic">
           Modele: Z-Anatomy (CC BY-SA 4.0){ctrl.data.manifest.files.some((f) => f.path.includes('hra_')) ? ', HuBMAP / NIH Visible Human (CC BY 4.0)' : ''}; zmienione (uproszczenie siatek, scalenie).
+          {[...new Set(ctrl.data.manifest.files.flatMap((f) => f.credits ?? []))].map((c) => <span key={c}> {c}.</span>)}
         </p>
       )}
     </div>

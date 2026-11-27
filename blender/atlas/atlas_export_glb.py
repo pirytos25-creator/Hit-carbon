@@ -49,6 +49,10 @@ LIC = {
     "hra": "HuBMAP Human Reference Atlas 3D (CC BY 4.0; NIH Visible Human / Indiana University). Dopasowanie: atlas_lib.align_hubmap. https://humanatlas.io",
 }
 LIC_ID = {"za": "CC-BY-SA-4.0", "hra": "CC-BY-4.0"}
+# Kora mózgu Z-Anatomy pochodzi z Brain for Blender (Brainder); atrybucja wg decyzji (k′), pole `credits` pliku w manifeście
+BRAINDER_CREDIT = "Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0"
+CORTEX_COLLECTIONS = {"Neo-cortex", "Left cerebral hemisphere", "Right cerebal hemisphere", "Interlobular sulci"}
+
 KEY_VIEWS = ("front", "left", "back", "right")  # widoki kluczowe 3D (obrót poziomy co 90°)
 STAGING_X = 5.0  # środek kadru dalej niż 5 m od osi ciała = scena zbliżenia poza ciałem
 # zbliżenia zbudowane przy środku świata, ale NIE w ramie ciała (geometria schematyczna, np. włókna mięśnia)
@@ -161,6 +165,8 @@ def export_glb(fname, layers, lic, out_dir):
     """layers: [(nazwa warstwy, [obiekty])]. Jeden plik = jedna licencja. Zwraca opis pliku do manifestu."""
     if lic == "za":
         al.license_check([o for _, objs in layers for o in objs], fname)
+    credits = sorted({BRAINDER_CREDIT for _, objs in layers for o in objs
+                      if lic == "za" and {c.name for c in o.users_collection} & CORTEX_COLLECTIONS})
     col = bpy.data.collections.new("ATL3D_" + fname)
     bpy.context.scene.collection.children.link(col)
     table, objs, rep = [], [], []
@@ -195,7 +201,7 @@ def export_glb(fname, layers, lic, out_dir):
     for ob in objs:
         bpy.data.objects.remove(ob, do_unlink=True)
     print(f"ATL3D_FILE {fname}: {os.path.getsize(path) / 1e6:.1f} MB")
-    return {"file": fname + ".glb", "license": LIC_ID[lic], "attribution": LIC[lic], "layers": rep, "ids": table,
+    return {"file": fname + ".glb", "license": LIC_ID[lic], "attribution": LIC[lic], "credits": credits, "layers": rep, "ids": table,
             "tris": sum(r["tris"] for r in rep)}
 
 

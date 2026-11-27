@@ -38,7 +38,7 @@ function packShared() {
   const ids = { schemaVersion: 1, files: {} };
   for (const f of ex.files) {
     const bytes = pack(path.join(BUILD, '_shared', f.file), path.join(OUT, '_shared', f.file));
-    ids.files[f.file] = { license: f.license, attribution: f.attribution, bytes, tris: f.tris, layers: f.layers, ids: f.ids };
+    ids.files[f.file] = { license: f.license, attribution: f.attribution, credits: f.credits ?? [], bytes, tris: f.tris, layers: f.layers, ids: f.ids };
     console.log(`_shared/${f.file}: ${(bytes / 1e6).toFixed(2)} MB, ${f.tris} trójkątów`);
   }
   writeJson(path.join(OUT, '_shared', 'ids.json'), ids);
@@ -113,7 +113,7 @@ function packPlate(plate, shared) {
   for (const f of ex.files) {
     const bytes = pack(path.join(BUILD, plate, f.file), path.join(out, f.file));
     tables[f.file] = f.ids;
-    files.push({ path: f.file, license: f.license, attribution: f.attribution, frame: f.frame, bytes, tris: f.tris, layers: f.layers });
+    files.push({ path: f.file, license: f.license, attribution: f.attribution, credits: f.credits ?? [], frame: f.frame, bytes, tris: f.tris, layers: f.layers });
   }
   const skipped = []; // obiekty bez geometrii (np. pomocnicze ramki kadru): nie ma ich w żadnej siatce
   const structures = ex.items.flatMap((it) => {
@@ -129,7 +129,7 @@ function packPlate(plate, shared) {
   const usedShared = [...new Set(structures.filter((s) => s.file.startsWith('_shared/')).map((s) => s.file))];
   for (const sf of usedShared) {
     const d = shared.files[sf.slice(8)];
-    files.unshift({ path: sf, license: d.license, attribution: d.attribution, frame: 'body', bytes: d.bytes, tris: d.tris, layers: d.layers, shared: true });
+    files.unshift({ path: sf, license: d.license, attribution: d.attribution, credits: d.credits ?? [], frame: 'body', bytes: d.bytes, tris: d.tris, layers: d.layers, shared: true });
   }
   const anchors = readJson(path.join(ATLAS, plate, 'anchors.json'));
   const flows = flowsFor(plate, ex.views, anchors);
