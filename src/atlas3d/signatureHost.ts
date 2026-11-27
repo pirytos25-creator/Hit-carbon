@@ -21,7 +21,9 @@ import { za, type Flow3, type LoadedFile } from './engine';
 const QUALITIES: readonly QualityTier[] = ['Low', 'Medium', 'High', 'Ultra', 'Cinematic'];
 
 function qualityFromUrl(): QualityTier {
-  const q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('jakosc3d') : null;
+  const sp = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  if (sp?.has('pokaz')) return 'High'; // S9: jakość „Pokaz” na mocnym komputerze
+  const q = sp?.get('jakosc3d') ?? null;
   return (QUALITIES as readonly string[]).includes(q ?? '') ? (q as QualityTier) : 'Low';
 }
 
