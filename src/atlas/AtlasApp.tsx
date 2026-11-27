@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
+import { licenseUrl } from '../credits/sources';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
 import { computeChange } from './change';
@@ -122,6 +123,30 @@ function cite(id: string): string {
   return `${first} ${r.year}`;
 }
 
+/** Pozycja listy źródeł; źródło z pełnym podpisem (I-2: OpenStax b0058a7) dostaje link do treści licencji i do wersji. */
+function CiteItem({ id }: { id: string }) {
+  const r = SCIENTIFIC_REFERENCES[id];
+  const lic = r?.attributionPl && r.sourceLicense ? licenseUrl(r.sourceLicense) : undefined;
+  return (
+    <li>
+      {fullCite(id)}
+      {lic && (
+        <>
+          {' '}
+          (<a className="underline underline-offset-2 hover:text-slate-200" href={lic} target="_blank" rel="noreferrer">licencja {r!.sourceLicense}</a>
+          {r!.sourceVersion && (
+            <>
+              ,{' '}
+              <a className="underline underline-offset-2 hover:text-slate-200" href={r!.sourceVersion.url} target="_blank" rel="noreferrer">wersja źródła</a>
+            </>
+          )}
+          )
+        </>
+      )}
+    </li>
+  );
+}
+
 function fullCite(id: string): string {
   const r = SCIENTIFIC_REFERENCES[id];
   if (!r) return id;
@@ -206,7 +231,7 @@ function MetricCard({
           {m.conversionNote && <p>Przeliczenie: {m.conversionNote}</p>}
           <ul className="list-disc pl-4">
             {m.referenceIds.map((id) => (
-              <li key={id}>{fullCite(id)}</li>
+              <CiteItem key={id} id={id} />
             ))}
           </ul>
         </div>
@@ -1034,7 +1059,7 @@ export function AtlasApp() {
                 <h3 className="font-mono-tech text-[14px] tracking-[0.14em] uppercase text-slate-400">Źródła opisów na planszy</h3>
                 <ul className="text-[14px] text-slate-400 leading-snug list-disc pl-4">
                   {roleSources.map((id) => (
-                    <li key={id}>{fullCite(id)}</li>
+                    <CiteItem key={id} id={id} />
                   ))}
                 </ul>
               </section>

@@ -318,7 +318,7 @@
    "textPl": "Główny mięsień unoszący ramię w bok",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -378,7 +378,7 @@
    "textPl": "Zgina kręgosłup, np. przy siadaniu z leżenia („brzuszki”)",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -408,7 +408,7 @@
    "textPl": "Zgina kręgosłup, np. przy siadaniu z leżenia („brzuszki”)",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -438,7 +438,7 @@
    "textPl": "Część mięśnia czworogłowego: prostuje kolano",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -498,7 +498,7 @@
    "textPl": "Największa część czworogłowego; prostuje kolano",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e",
+    "openstax_ap2e_b0058a7",
     "statpearls_nbk532309"
    ],
    "evidence": null,
@@ -518,7 +518,7 @@
    "locator": "StatPearls „Anatomy, Bony Pelvis and Lower Limb: Vastus Lateralis Muscle” (2023), NBK532309, Introduction; PMID 30335342 + OpenStax A&P 2e (ISBN 978-1-951693-42-8), §11.6",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532309/ ; https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
    "quoteSource": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "quoteNote": "Pominięto część cytatu ze źródła CC BY-NC-ND 4.0; cytat dowodowy: side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
   },
@@ -688,7 +688,7 @@
    "textPl": "Należy do mięśni kulszowo-goleniowych, które zginają kolano",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -749,7 +749,7 @@
    "textPl": "Należy do mięśni kulszowo-goleniowych, które zginają kolano",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -871,7 +871,7 @@
    "textPl": "Silny mięsień łydki; pomaga utrzymać postawę pionową",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -933,7 +933,7 @@
    "textPl": "Największa część czworogłowego; prostuje kolano",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e",
+    "openstax_ap2e_b0058a7",
     "statpearls_nbk532309"
    ],
    "evidence": null,
@@ -953,7 +953,7 @@
    "locator": "StatPearls „Anatomy, Bony Pelvis and Lower Limb: Vastus Lateralis Muscle” (2023), NBK532309, Introduction; PMID 30335342 + OpenStax A&P 2e (ISBN 978-1-951693-42-8), §11.6",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532309/",
    "quoteSource": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "quoteNote": "Pominięto część cytatu ze źródła CC BY-NC-ND 4.0; cytat dowodowy: side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
   },
@@ -998,7 +998,7 @@
    "textPl": "Dźwignia dla mięśni poruszających biodrem i kolanem",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e",
+    "openstax_ap2e_b0058a7",
     "statpearls_nbk532982"
    ],
    "evidence": null,
@@ -1018,7 +1018,7 @@
    "locator": "OpenStax A&P 2e (ISBN 978-1-951693-42-8), §11.1 Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems + StatPearls „Anatomy, Bony Pelvis and Lower Limb: Femur” (2023), NBK532982, Introduction; PMID 30422577",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems ; https://www.ncbi.nlm.nih.gov/books/NBK532982/",
    "quoteSource": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "quoteNote": "Pominięto część cytatu ze źródła CC BY-NC-ND 4.0; cytat dowodowy: side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
   },
@@ -1033,7 +1033,7 @@
    "textPl": "Dźwignia dla mięśni poruszających biodrem i kolanem",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e",
+    "openstax_ap2e_b0058a7",
     "statpearls_nbk532982"
    ],
    "evidence": null,
@@ -1053,7 +1053,7 @@
    "locator": "OpenStax A&P 2e (ISBN 978-1-951693-42-8), §11.1 Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems + StatPearls „Anatomy, Bony Pelvis and Lower Limb: Femur” (2023), NBK532982, Introduction; PMID 30422577",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems ; https://www.ncbi.nlm.nih.gov/books/NBK532982/",
    "quoteSource": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "quoteNote": "Pominięto część cytatu ze źródła CC BY-NC-ND 4.0; cytat dowodowy: side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
   },
@@ -1068,7 +1068,7 @@
    "textPl": "Mięśnie kulszowo-goleniowe: zginają kolano",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -1313,7 +1313,7 @@
    "textPl": "Mostek poprzeczny miozyny z aktyną wywołuje skurcz",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,

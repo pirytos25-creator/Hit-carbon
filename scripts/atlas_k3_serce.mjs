@@ -74,7 +74,7 @@ const facts = rows.map((r) => {
     quote: r.quote,
     locator: LOCATOR_FIX[r.id] ?? r.source.replace(/^OS 2e, ISBN [\d-]+, /, 'OS 2e, '),
     url: r.url,
-    referenceIds: [isCM ? 'clinical_methods_cyanosis' : 'openstax_ap2e'],
+    referenceIds: [isCM ? 'clinical_methods_cyanosis' : 'openstax_ap2e_b0058a7'],
     tier: NUMBERS.has(r.id) ? 'student' : 'primary',
     checkedBy: {
       report: 'side-session-notes/dyrygent/E1K3_serce_kontrola.md',
