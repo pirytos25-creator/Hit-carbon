@@ -1,6 +1,6 @@
 /**
  * Test końców linii walidatorów atlasu (po M3): w checkoucie z core.autocrlf=true źródła mają CRLF.
- * Kopiuje src/, docs/atlas_audyt/, public/atlas3d/ i public/atlas/*/flows3d.json do katalogu tymczasowego, zamienia końce linii plików tekstowych
+ * Kopiuje src/, docs/atlas_audyt/, public/atlas3d/ i public/atlas/<plansza>/flows3d.json do katalogu tymczasowego, zamienia końce linii plików tekstowych
  * na CRLF i uruchamia atlas_check_facts.mjs oraz atlas_check_data.mjs z ATLAS_ROOT = kopia:
  *  1) kopia CRLF bez zmian -> 0 błędów (żadnych fałszywych alarmów);
  *  2) kopia CRLF z prawdziwymi błędami -> walidatory je wykrywają (zdanie robocze w Podstawowym, StatusNotes poza
