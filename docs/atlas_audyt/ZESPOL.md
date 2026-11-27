@@ -155,3 +155,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - **OpenStax na openstax.org jest od 19.03.2026 na CC BY-NC-SA** (`ZRODLA_FAKTOW.md`): cytaty OpenStax wychodzą z danych repo (integrator), a powrót jest możliwy po porównaniu z klonem b0058a7 (CC BY 4.0) za zgodą użytkownika. Partia 3 tylko z klonu i z Open Oregon.
 - **M5 ZALICZONY i scalony** (`70f9b04`, audyt `wizualizator_M5.md`), razem z hostem wyróżników 3D (`107d5fb`). Teksty lekcji gabloty w kontroli. Partia 3b (55 faktów narządów) zatwierdzona; partia 3a po rundzie 1 (37 OK, 12 do rundy 2, 15 bez pokrycia).
 - **(p) Priorytet pokazu „wow”**: bramka B odłożona, ML wstrzymany po ML1–ML4 (scalone `45c3ece`). Kolejność M6 → M8 (pomocnik 3D na nerkę i wątrobę) → M7 → M9 szlif (ścieżka pokazu).
+- **M6 ZALICZONY** (`c8f103f`): 4 wyróżniki scalone i sprawdzone w 2D i 3D. ML5 i ML6 integratora scalone (`7f7bbcd`, zrobione przed (p)). Pomocnik 3D M8b: `local_7df2f5b8…`.
