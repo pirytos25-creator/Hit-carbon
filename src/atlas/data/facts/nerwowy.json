@@ -394,7 +394,7 @@
    "textPl": "Łańcuch zwojów współczulnych wzdłuż kręgosłupa („walcz lub uciekaj”)",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -820,7 +820,7 @@
    "textPl": "Koordynuje odruchy, łącząc drogi czucia i ruchu",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -1123,7 +1123,7 @@
    "textPl": "Małe jednostki ruchowe włączają się pierwsze i dają słaby skurcz",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,

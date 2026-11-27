@@ -6,6 +6,8 @@
  *  2. są klucze checkedBy / auto / quoteNote / quoteSource w kodzie aplikacji (poza bibliotekami);
  *  3. strona ładuje coś z zewnętrznego serwera (CDN czcionek, skryptów, dekoderów): adres IP ucznia nie może trafiać
  *     do firm trzecich bez umowy (RODO). Odnośniki <a href> do źródeł są dozwolone – to nie są wczytania.
+ *  4. plik public/** albo zasób dist/ spoza kodu nie ma wpisu w docs/ASSET_REGISTRY.json albo ma licencję spoza białej listy
+ *     (status „do_wymiany” = ostrzeżenie z numerem decyzji użytkownika);
  * Uruchomienie: npm run build && npm run check:licencje   (dist/ musi być świeży)
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -61,6 +63,10 @@ for (const p of dataFiles) {
     const cb = f.checkedBy;
     if (cb?.report && /\.md$/.test(cb.report)) probes.push({ what: `checkedBy.report faktu ${f.id}`, s: cb.report.split('/').pop() });
   }
+  // M5: teksty lekcji gablot (pole lesson) też nie niosą do bundla nazw raportów kontroli
+  const l = readJson(p).lesson;
+  for (const it of l ? [l.goal, ...(l.steps ?? []), ...(l.quiz ?? [])].filter(Boolean) : [])
+    if (it.checkedBy?.report) probes.push({ what: `checkedBy.report lekcji ${it.id}`, s: it.checkedBy.report.split('/').pop() });
 }
 const seen = new Set();
 for (const { what, s } of probes) {
@@ -91,6 +97,47 @@ for (const [p, t] of text) {
     for (const m of t.matchAll(/(@import\s+url\(|url\()\s*["']?(https?:)?\/\/[^)"']+/gi)) err(`${rel(p)}: zewnętrzny zasób w CSS: ${m[0].slice(0, 120)}`);
   }
 }
+
+// ---------------------------------------------------------------- 4. rejestr zasobów (ML6, docs/ASSET_REGISTRY.json)
+// Każdy plik public/** (także budowane modele 3D poza Gitem) i każdy zasób dist/ spoza kodu (czcionki, dekoder Draco,
+// obrazy dołączone przez Vite) ma wpis; licencja wyniku z białej listy, a status 'do_wymiany' to ostrzeżenie z decyzją.
+const registry = readJson(join(root, 'docs/ASSET_REGISTRY.json'));
+const globRe = (g) => new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$');
+const entries = registry.entries.map((e) => ({ ...e, re: e.paths.map(globRe) }));
+const entryOf = (p) => entries.find((e) => e.re.some((r) => r.test(p)));
+const allFiles = (d, out = []) => {
+  if (!existsSync(d)) return out;
+  for (const e of readdirSync(d)) {
+    const p = join(d, e);
+    if (statSync(p).isDirectory()) allFiles(p, out);
+    else out.push(p);
+  }
+  return out;
+};
+const CODE = /^dist\/(index\.html|assets\/[^/]+\.(js|css|map))$/;
+const publicCopies = new Set(allFiles(join(root, 'public')).map((p) => rel(p).replace(/^public\//, 'dist/')));
+const regFiles = [
+  ...allFiles(join(root, 'public')).map(rel),
+  ...allFiles(dist).map(rel).filter((p) => !CODE.test(p) && !publicCopies.has(p)),
+];
+const warned = new Set();
+let regOk = 0;
+for (const p of regFiles) {
+  const e = entryOf(p);
+  if (!e) {
+    err(`${p}: brak wpisu w docs/ASSET_REGISTRY.json`);
+    continue;
+  }
+  if (e.status === 'do_wymiany') {
+    if (!warned.has(e)) console.log(`UWAGA ${e.paths.join(', ')}: ${e.what} – licencja „${e.license}”, do wymiany: decyzja ${e.decision ?? '(brak)'}`);
+    warned.add(e);
+    continue;
+  }
+  if (!registry.whitelist.includes(e.license)) err(`${p}: licencja „${e.license}” spoza białej listy (wpis: ${e.what})`);
+  else regOk++;
+}
+for (const e of entries) for (const id of e.sources ?? []) if (!registry.sources[id]) err(`ASSET_REGISTRY: wpis „${e.what}” wskazuje nieznane źródło ${id}`);
+console.log(`Rejestr zasobów: ${regFiles.length} plików, ${regOk} z licencją z białej listy, ${warned.size} grup do wymiany`);
 
 console.log(`Sprawdzone pliki dist: ${files.length}; próbki usuniętych treści: ${seen.size}`);
 console.log(errors ? `WYNIK: check:licencje ${errors} błędów` : 'WYNIK: check:licencje OK');

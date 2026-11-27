@@ -250,8 +250,11 @@ export interface AtlasSignature {
   flows: string[];
   anchors: string[];
   legend: { symbol: 'particle' | 'pulse' | 'glow' | 'counter' | 'flow'; labelPl: string }[];
-  /** Chipy na scenie; „zwolnione ×N” z liczbą N z reguły wyróżnika (np. „zwolnione ×4”). */
-  chips: ('powiększone' | 'ilustracja' | 'ruch poglądowy' | 'schemat · bez skali' | `zwolnione ×${number}`)[];
+  /**
+   * Chipy na scenie; „zwolnione ×N” z liczbą N z reguły wyróżnika (np. „zwolnione ×4”); „przerwa umowna” – odstęp
+   * między falami ruchu wybrany dla czytelności, nie z pomiaru (np. kostny: 0,8 s między falami nacisku).
+   */
+  chips: ('powiększone' | 'ilustracja' | 'ruch poglądowy' | 'schemat · bez skali' | 'przerwa umowna' | `zwolnione ×${number}`)[];
   acts: number[];
 }
 

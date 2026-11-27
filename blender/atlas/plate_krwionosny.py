@@ -130,9 +130,14 @@ FLOW_PATHS = {
     "artery_leg": ("artery", "Krew z serca do nogi (aorta → t. udowa → t. piszczelowa przednia)",
                    ["Thoracic aorta", "Abdominal aorta", "Common iliac artery.r",
                     "External iliac artery.r", "Femoral artery.r", "Popliteal artery.r", "Anterior tibial artery.r"]),
-    "vein_leg": ("vein", "Powrót krwi z nogi do serca (ż. odpiszczelowa → ż. główna dolna)",
-                 ["Great saphenous vein.r", "Femoral vein.r", "External iliac vein.r", "Common iliac vein.r",
-                  "Inferior vena cava (abdominal part)", "Inferior vena cava (thoracic part)"]),
+    # M6 (ROZDZIAŁ): żyły GŁĘBOKIE towarzyszące tętnicom toru artery_leg (praca mięśni, pompa mięśniowa).
+    # Ż. odpiszczelowa jest powierzchowna (skóra, wyróżnik CIEPŁO planszy powłokowej), więc tu jej nie ma.
+    "vein_leg": ("vein", "Powrót krwi z nogi do serca żyłami głębokimi (ż. piszczelowe przednie → ż. główna dolna)",
+                 ["Anterior tibial veins.r", "Popliteal vein.r", "Femoral vein.r", "External iliac vein.r",
+                  "Common iliac vein.r", "Inferior vena cava (abdominal part)", "Inferior vena cava (thoracic part)"]),
+    # M6 (ROZDZIAŁ): krew do jelit (aorta brzuszna → t. krezkowa górna); w sprincie płynie tędy mniej krwi.
+    "artery_gut": ("artery", "Krew do jelit (aorta brzuszna → t. krezkowa górna)",
+                   ["Thoracic aorta", "Abdominal aorta", "Superior mesenteric artery"]),
     # lewa t. szyjna wspólna (prosto z łuku aorty): po prawej stronie ciała tor tętnicy nakładał się na ż. szyjną wewnętrzną
     "artery_head": ("artery", "Krew do mózgu (łuk aorty → lewa t. szyjna wspólna)",
                     ["Left common carotid artery"]),
@@ -144,6 +149,15 @@ for fid, (kind, label, names) in FLOW_PATHS.items():
     pts, rep = al.vessel_path(names)
     if fid == "vein_head":  # początek przy otworze szyjnym leży za twarzoczaszką: strzałka od poziomu żuchwy
         pts = [p for p in pts if p.z < 1.52]
+    if fid == "artery_gut":
+        # Aortę pokazuje już tor artery_leg (inny stopień przepływu): tor jelit zaczyna się 2 cm nad odejściem
+        # t. krezkowej górnej, żeby jeden odcinek aorty nie niósł dwóch sprzecznych sygnałów.
+        sma0 = al.vessel_path(["Superior mesenteric artery"])[0][0]
+        k = min(range(len(pts)), key=lambda i: (pts[i] - sma0).length)
+        j = k
+        while j > 0 and (pts[j] - pts[k]).length < 0.02:
+            j -= 1
+        pts = pts[j:]
     flow_report[fid] = rep
     flows3d.append({"id": fid, "kind": kind, "labelPl": label, "views": ["front"], "points": pts})
     for line in rep:
@@ -265,6 +279,52 @@ A = {
     "d_svc": {"point": H("VH_M_superior_vena_cava"), "views": ["detail"]},
     "d_cardiac_vein": {"point": H("VH_M_great_cardiac_vein", zband=(0.6, 1.0)), "views": ["detail"]},
 }
+
+
+
+def export_signature_masks():
+    """M6 (ROZDZIAŁ, wersja 2D): maska naczyń widoku `front` w tej samej kamerze co plansza.
+    Kanał R = tętnice (krew utlenowana), B = żyły; kości i serce zasłaniają (holdout), sylwetka ukryta.
+    Wynik: public/atlas/krwionosny/signature/mask_{arteries,veins}.webp (skala szarości). Strumień 2D jest
+    rysowany tylko w pikselach naczynia swojego koloru, więc nie wychodzi poza ścianę naczynia."""
+    import subprocess
+    out = os.path.join(plate.out_dir, "signature")
+    os.makedirs(out, exist_ok=True)
+    pure = {"artery": al.make_material("KRW_mask_artery", (1, 0, 0, 1), emission=0.0),
+            "vein": al.make_material("KRW_mask_vein", (0, 0, 1, 1), emission=0.0)}
+    for sys_, m in pure.items():  # czysta emisja (bez światła), kolor 1:1 w transformacji Standard
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+        b.inputs["Emission Color"].default_value = (1, 0, 0, 1) if sys_ == "artery" else (0, 0, 1, 1)
+        b.inputs["Emission Strength"].default_value = 1.0
+        b.inputs["Specular IOR Level"].default_value = 0.0
+    plate._camera("front")
+    plate._visible("front")
+    for it in plate.items:
+        o, role, system = it[0], it[1], it[2]
+        if role == "context_skin":
+            o.hide_render = True
+        o.is_holdout = role in ("context_bone", "heart")
+        if role == "active" and not o.hide_render:
+            al.assign(o, pure[system])
+    sc = plate.scene
+    next(n for n in sc.world.node_tree.nodes if n.type == "BACKGROUND").inputs[1].default_value = 0.0
+    for ob in [x for x in sc.collection.objects if x.type == "LIGHT"]:
+        ob.hide_render = True
+    png = os.path.join(out, "_mask_rgb.png")
+    sc.render.filepath = png
+    bpy.ops.render.render(write_still=True, scene=sc.name)
+    for ch, name in (("R", "mask_arteries"), ("B", "mask_veins")):
+        subprocess.run(["magick", png, "-alpha", "off", "-channel", ch, "-separate", "-threshold", "35%",
+                        "-define", "webp:lossless=true", os.path.join(out, f"{name}.webp")], check=True)
+    os.remove(png)
+    print("KRW_SIG_MASK", out)
+
+
+if os.environ.get("ATLAS_SIG_MASK"):
+    plate.write_flows3d(flows3d)
+    export_signature_masks()
+    raise SystemExit(0)
 
 meta = plate.render(views=("front", "detail"), states=("rest", "sprint"), anchors=A, flows3d=flows3d)
 print("KRW_FLOW_REPORT", json.dumps(flow_report, ensure_ascii=False))

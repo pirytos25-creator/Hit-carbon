@@ -22,9 +22,25 @@ export function publicFact(f) {
   return out;
 }
 
+/** M5: teksty lekcji gablot (pole lesson) bez metadanych kontroli (checkedBy, auto). */
+const publicLessonItem = (x) => {
+  const { checkedBy: _c, auto: _a, ...rest } = x;
+  return rest;
+};
+
 export function publicFactsFile(data) {
   if (!data || !Array.isArray(data.facts)) return data;
-  return { ...data, facts: data.facts.map(publicFact) };
+  const out = { ...data, facts: data.facts.map(publicFact) };
+  if (data.lesson) {
+    const l = data.lesson;
+    out.lesson = {
+      ...l,
+      ...(l.goal ? { goal: publicLessonItem(l.goal) } : {}),
+      ...(l.steps ? { steps: l.steps.map(publicLessonItem) } : {}),
+      ...(l.quiz ? { quiz: l.quiz.map(publicLessonItem) } : {}),
+    };
+  }
+  return out;
 }
 
 /** Ścieżka pliku faktów (id modułu Vite, ukośniki dowolne, bez zapytania ?import). */

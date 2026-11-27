@@ -60,10 +60,17 @@ export function DiegeticHUD() {
   const isCinemaMode = mode === 'cinematic';
   const cinemaAutoHide = isCinemaMode && isPlaying && !cinemaControlsVisible;
 
-  // Global keyboard shortcuts
+  // Skróty klawiszowe odtwarzacza (ML5, WCAG 2.1.4): tylko gdy fokus jest w odtwarzaczu (#film-player, App.tsx).
+  // Na przycisku, linku, suwaku czy polu Spacja i strzałki robią to, co zwykle, a litery nie działają w polach tekstowych.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+      const player = document.getElementById('film-player');
+      const t = e.target instanceof Element ? e.target : null;
+      if (!player || !t || !player.contains(t)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (t.closest('input, select, textarea, [contenteditable="true"]')) return;
+      const onControl = !!t.closest('button, a[href], summary, [role="button"], [role="slider"], [role="tab"], [role="radio"], [role="switch"]');
+      if (onControl && (e.code === 'Space' || e.key.startsWith('Arrow'))) return;
       const store = useBiogenesisStore.getState();
 
       if (e.code === 'Space') {
@@ -165,7 +172,10 @@ export function DiegeticHUD() {
               Skróty: <span className="font-mono-tech text-slate-300">[Spacja]</span> Pauza ·{' '}
               <span className="font-mono-tech text-slate-300">[← / →]</span> Zmiana Aktu ·{' '}
               <span className="font-mono-tech text-slate-300">[H]</span> Ukryj interfejs ·{' '}
-              <span className="font-mono-tech text-slate-300">[F]</span> Pełny ekran
+              <span className="font-mono-tech text-slate-300">[F]</span> Pełny ekran · skróty działają po kliknięciu sceny
+            </div>
+            <div className="text-[11px] text-slate-400">
+              <a href="#film-tekst" className="underline underline-offset-2 hover:text-white">Tekst filmu (wersja tekstowa 12 aktów)</a>
             </div>
             {/* ML1: stały link do ekranu źródeł i licencji (modele, lektor, biblioteki) */}
             <div className="text-[11px] text-slate-400">

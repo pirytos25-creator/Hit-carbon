@@ -14,6 +14,7 @@ import { CameraSystem, liveCameraMetaRef } from './CameraSystem';
 import { ScaleTransitionSystem } from './ScaleTransitionSystem';
 import { LightingPresetId } from './ShotChoreography';
 import { BioClock, createBioFrame, applyMatte, LOOK_PROFILES, type LookProfileId } from '../biomotion';
+import { assetUrl } from '../core/assetUrl';
 
 const adaptiveController = new AdaptiveQualityController();
 
@@ -338,7 +339,7 @@ export function CinematicDirector() {
 
       {qualityTier !== 'Low' && (
         <Suspense fallback={null}>
-          <Environment files="/textures/studio_small_09_1k.hdr" />
+          <Environment files={assetUrl('/textures/studio_small_09_1k.hdr')} />
         </Suspense>
       )}
 
