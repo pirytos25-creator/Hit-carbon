@@ -21,7 +21,8 @@ interface NarrationManifest {
 
 /**
  * Silnik polskiej narracji lektorskiej:
- * 1. Korzysta z wygenerowanych lokalnie nagrań neuronowych (pl-PL-MarekNeural / pl-PL-ZofiaNeural)
+ * 1. Korzysta z nagrań neuronowych pl-PL-MarekNeural / pl-PL-ZofiaNeural, wygenerowanych przez usługę Edge (edge-tts, nie
+ *    lokalnie; do wymiany na lokalny Piper, decyzja (n), docs/LICENSES_AND_ASSETS.md §5)
  *    z manifestu /audio/narration/manifest.json.
  * 2. W razie braku pliku / błędu dekodowania przełącza się płynnie na Web Speech API (pl-PL) + napisy.
  * 3. Utrzymuje pełną synchronizację z osią czasu, prędkością, pauzą, wyciszeniem i powtarzaniem segmentów.

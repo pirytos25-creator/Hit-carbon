@@ -1,0 +1,18 @@
+Atlas układów BIOGENESIS: plansze (pliki .webp w tym katalogu i podkatalogach)
+
+Licencja: Creative Commons Uznanie autorstwa – Na tych samych warunkach 4.0 (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/deed.pl
+
+Plansze to utwory zależne od:
+- Z-Anatomy (Gauthier Kervyn, Marcin Zieliński), CC BY-SA 4.0, https://github.com/Z-Anatomy/Models-of-human-anatomy
+- BodyParts3D, (c) The Database Center for Life Science (DBCLS), CC BY-SA 2.1 JP
+- kora mózgu (plansze mózg i nerwowy): Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0;
+  w utworze zależnym CC BY-SA 4.0, https://brainder.org/brain-for-blender
+- nerwy czaszkowe: „Cranial Nerves and Foramina”, University of Dundee, CAHID, CC BY 4.0
+- HuBMAP Human Reference Atlas (NIH Visible Human / Indiana University), CC BY 4.0,
+  https://github.com/hubmapconsortium/ccf-3d-reference-object-library
+- RCSB PDB 5H53 (plansza mięśniowa), CC0 1.0
+
+Zmiany: wybór i uproszczenie struktur, dopasowanie modeli HuBMAP do szkieletu Z-Anatomy, przekroje, kolory
+układów, render 2D; schematy wnętrza narządów są opracowaniem własnym. Źródła każdej planszy podaje jej stopka
+w aplikacji oraz ekran „Źródła i licencje”. Pliki .json (kotwice, tory) to dane własne projektu.

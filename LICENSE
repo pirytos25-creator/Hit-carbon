@@ -1,0 +1,23 @@
+BIOGENESIS: The HIIT Experience
+Copyright (c) 2026 autorzy projektu BIOGENESIS. Wszelkie prawa zastrzeżone. / All rights reserved.
+
+1. KOD I TEKSTY PROJEKTU
+   Kod źródłowy (src/, scripts/, blender/ i pozostałe pliki programu) oraz teksty projektu (opisy w atlasie,
+   narracja filmu) nie są objęte licencją otwartą. Publiczne repozytorium służy do wglądu; nie daje prawa do
+   kopiowania, zmieniania ani rozpowszechniania kodu i tekstów poza tym, na co pozwala prawo.
+   [Do decyzji właściciela: licencja kodu i warunki dla szkół (umowa licencyjna). Ten zapis to stan domyślny.]
+
+   The source code and project texts are not under an open licence. The public repository is for viewing only.
+
+2. MATERIAŁY NA LICENCJACH OTWARTYCH (wyjątki od pkt 1; licencja wynika z użytych źródeł i jest nieodwołalna)
+   a) Plansze atlasu (public/atlas/**/*.webp), lokalizator (public/atlas/_lokalizator/) i modele 3D atlasu
+      (public/atlas3d/**), utworzone z modeli Z-Anatomy: Creative Commons Uznanie autorstwa – Na tych samych
+      warunkach 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/deed.pl
+      Wolno je kopiować, zmieniać i rozpowszechniać (także komercyjnie) z podaniem autorów i na tych samych warunkach.
+      Autorzy i źródła: public/atlas/LICENSE-ASSETS.txt, NOTICE.
+   b) Materiały osób trzecich (modele, dane, czcionki, biblioteki) zachowują swoje licencje: zob. NOTICE
+      i docs/ASSET_REGISTRY.json.
+
+3. ZASOBY DO WYMIANY (bez potwierdzonego prawa do użytku komercyjnego; nie są objęte żadną licencją od nas)
+   - public/models/brain_macro.glb (Allen_M_Brain v1.2) – decyzja (m): przebudowa z kory Brain for Blender;
+   - public/audio/narration/**/*.mp3 (edge-tts) – decyzja (n): nowe nagrania lokalnym syntezatorem Piper.
