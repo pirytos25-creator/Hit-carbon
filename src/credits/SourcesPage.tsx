@@ -207,13 +207,22 @@ export default function SourcesPage() {
             <ul className="flex flex-col gap-2">
               {openText.map((r) => (
                 <li key={r.id} className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-sm leading-snug text-slate-300">
-                  {r.authors} ({r.year}). {r.title}. {r.journal}.{' '}
-                  {r.url && (
+                  {r.attributionPl ?? `${r.authors} (${r.year}). ${r.title}. ${r.journal}.`}{' '}
+                  {!r.attributionPl && r.url && (
                     <a className="underline underline-offset-2 hover:text-white" href={r.url} target="_blank" rel="noreferrer">
                       {r.url}
                     </a>
                   )}{' '}
                   · <LicenseLink license={r.sourceLicense!} />
+                  {r.sourceVersion && (
+                    <>
+                      {' '}
+                      ·{' '}
+                      <a className="underline underline-offset-2 hover:text-white" href={r.sourceVersion.url} target="_blank" rel="noreferrer">
+                        wersja źródła ({r.sourceVersion.date})
+                      </a>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

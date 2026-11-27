@@ -125,6 +125,8 @@ function cite(id: string): string {
 function fullCite(id: string): string {
   const r = SCIENTIFIC_REFERENCES[id];
   if (!r) return id;
+  // ML3: źródło z pełnym podpisem wymaganym przez licencję (OpenStax: „Access for free at…”, CC BY 4.0, wersja, zmiany)
+  if (r.attributionPl) return r.attributionPl;
   const ids = [r.pmid ? `PMID ${r.pmid}` : '', r.doi ? `DOI ${r.doi}` : ''].filter(Boolean).join(', ');
   return `${r.authors} (${r.year}). ${r.title}. ${r.journal}${ids ? `. ${ids}` : ''}`;
 }
@@ -539,6 +541,11 @@ export function AtlasApp() {
   const change = isCard ? null : computeChange(content);
   const changeOn = changeMode && !!change;
   const quizShown = shownQuiz(content);
+  // ML3: źródła opisów ról widocznych w bieżącym momencie (bez źródeł już podanych przy liczbach)
+  const metricRefs = new Set(content.metrics.flatMap((m) => m.referenceIds));
+  const roleSources = [
+    ...new Set(content.labels.filter((l) => isShown(l.roleStatus?.[shownState])).flatMap((l) => l.referenceIds ?? [])),
+  ].filter((id) => !metricRefs.has(id));
   const groups = PALETTE.groups
     .map((g) => ({ ...g, systems: ATLAS_SYSTEMS.filter((s) => systemOfPlate(s.id)?.group === g.key) }))
     .filter((g) => g.systems.length);
@@ -1020,6 +1027,17 @@ export function AtlasApp() {
                 Podstawa programowa (zakres {curriculum.scope === 'P' ? 'podstawowy' : 'rozszerzony'}), {curriculum.locator}: <q className="italic">{curriculum.quote}</q>
                 <DraftMark on={!isShown(curriculum.status)} />
               </p>
+            )}
+            {roleSources.length > 0 && (
+              // ML3: opisy ról na planszy (np. z OpenStax, CC BY 4.0) mają tu swój pełny podpis źródła.
+              <section className="flex flex-col gap-1" aria-label="Źródła opisów na planszy">
+                <h3 className="font-mono-tech text-[14px] tracking-[0.14em] uppercase text-slate-400">Źródła opisów na planszy</h3>
+                <ul className="text-[14px] text-slate-400 leading-snug list-disc pl-4">
+                  {roleSources.map((id) => (
+                    <li key={id}>{fullCite(id)}</li>
+                  ))}
+                </ul>
+              </section>
             )}
             {extended && <StatusNotes content={content} state={shownState} />}
             <p className="text-[14px] text-slate-400 leading-snug">

@@ -171,6 +171,13 @@ export interface ScientificReference {
    * Brak = licencja nieustalona (audyt licencji koordynatora).
    */
   sourceLicense?: 'CC BY 4.0' | 'CC0 1.0' | 'CC BY-NC-ND 4.0' | 'all rights reserved' | (string & {});
+  /**
+   * Wersja źródła, z której pochodzą cytaty i fakty, gdy licencja zależy od wersji (ML3; np. OpenStax: na openstax.org
+   * od 2026-03-19 CC BY-NC-SA, a repozytorium na commicie b0058a7 z 2026-03-11 – CC BY 4.0, nieodwołalnie).
+   */
+  sourceVersion?: { label: string; url: string; date: string };
+  /** Pełny podpis źródła wymagany przez licencję (autorzy, tytuł, wydawca, link, licencja, zmiany). */
+  attributionPl?: string;
 }
 
 export interface ScientificClaim {

@@ -98,9 +98,9 @@ export const FILM_SOURCES: SourceEntry[] = [
   {
     what: 'Mózg w filmie',
     author: 'HuBMAP / Allen Institute for Brain Science (Allen_M_Brain, wersja v1.2)',
-    license: 'CC BY 4.0 od wersji v1.3',
+    license: 'do wymiany',
     url: 'https://3d.nih.gov/entries/20960',
-    note: 'Model zbudowany z wersji v1.2; przed użyciem komercyjnym zostanie wymieniony na wersję z licencją CC BY 4.0.',
+    note: 'Warunki wersji v1.2 nie dopuszczają użytku komercyjnego. Mózg filmu zostanie przebudowany z kory Brain for Blender (A. M. Winkler, CC BY-SA) z modeli Z-Anatomy (decyzja (m)).',
   },
   {
     what: 'Struktury białek (syntaza ATP, łańcuch oddechowy, receptor AMPA, BDNF)',
@@ -123,8 +123,8 @@ export const FILM_SOURCES: SourceEntry[] = [
   {
     what: 'Głos lektora',
     author: 'głos syntetyczny (edge-tts; głosy pl-PL-MarekNeural i pl-PL-ZofiaNeural, Microsoft)',
-    license: 'do wyjaśnienia',
-    note: 'Nagrania zostaną wygenerowane od nowa drogą dopuszczającą użytek komercyjny.',
+    license: 'do wymiany',
+    note: 'Nagrania zostaną wygenerowane od nowa lokalnym syntezatorem Piper (kod MIT) głosem z licencją dopuszczającą użytek komercyjny (decyzja (n)).',
   },
 ];
 
