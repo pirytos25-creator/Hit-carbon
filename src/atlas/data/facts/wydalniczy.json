@@ -1411,20 +1411,25 @@
    "kind": "summary",
    "plate": "wydalniczy",
    "state": "rest",
-   "textPl": "W spoczynku nerki dostają około jednej piątej krwi wypompowywanej przez serce. W kłębuszkach nerkowych przesącza się z niej osocze: około 180 litrów na dobę. Kanaliki odzyskują prawie całą tę wodę, a reszta to mocz. Spływa on do miedniczki nerkowej, a moczowodami do pęcherza moczowego.",
+   "textPl": "W spoczynku nerki dostają około jednej piątej krwi wypompowywanej przez serce. W kłębuszkach nerkowych przesącza się z niej część osocza: około 180 litrów na dobę u mężczyzn i 150 litrów u kobiet. Około 99% tego przesączu wraca do krwi, a reszta, około 1–2 litrów na dobę, to mocz. Mocz spływa przez kielichy do miedniczki nerkowej, a dalej moczowody przesuwają go do pęcherza moczowego falami skurczów.",
    "status": "checked_agent",
    "referenceIds": [
-    "garza_leslie_2025"
+    "openstax_ap2e_b0058a7"
    ],
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_koncowe_B_horm_mocz_pokarm.md",
-    "rows": [],
-    "note": "fakty_koncowe_B_horm_mocz_pokarm.md: spoczynek Garza i Leslie 2025; sprint disputed -> 2 zmiany dosłownie wg sprawdzającego"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "wydalniczy.summary.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: garza_leslie_2025",
+   "quote": "The heart pumps about 5 L blood per min under resting conditions. Approximately 20 percent […] As blood passes through the glomerulus, 10 to 20 percent of the plasma filters […] about 180 L/day in males and 150 L/day in females. Ninety-nine percent of this filtrate is returned to the circulation by reabsorption so that only about 1–2 liters of urine are produced per day […] it drains into the calyces of the kidney, which merge to form the funnel-shaped renal pelvis […] renal pelvis narrows to become the ureter […] As urine passes through the ureter, it does not passively drain into the bladder but rather is propelled by waves of peristalsis. […] The urinary bladder collects urine from both ureters",
+   "locator": "OS 2e (b0058a7), m46433, 25.5 Physiology of Urine Formation; m46431, 25.4 Microscopic Anatomy of the Kidney; m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46433/index.cnxml"
   },
   {
    "id": "wydalniczy.summary.sprint",
