@@ -1,0 +1,89 @@
+/**
+ * E1-K3 partia 3b: 55 faktów podręcznikowych dla gablot nerki, wątroby i mózgu (M8) do src/atlas/data/organs/
+ * nerka.json, watroba.json, mozg.json. Wejście (notatki zespołu, poza repozytorium):
+ *  - dyrygent/E1K3_partia3b_wyszukane.md: id, zdanie PL, cytat (OpenStax b0058a7), moduł, sekcja;
+ *  - dyrygent/E1K3_partia3b_kontrola.md: werdykty; wiersze POPRAWKA dostają brzmienie sprawdzającego (pierwszy
+ *    cytat „…” w kolumnie), trzecia kontrola Dyrygenta zatwierdziła wszystkie 55 (międzymózgowie: wariant krótki).
+ * Status checked_agent, provenance textbook_consensus, źródło openstax_ap2e_b0058a7, tier primary; żyła środkowa
+ * i triada wątrobowa: student (Rozszerzony). Idempotentny (nadpisuje te trzy pliki).
+ * Uruchomienie: node scripts/atlas_k3_partia3b.mjs <folder notatek …/local_522be64d-…>
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const notes = process.argv[2];
+if (!notes) throw new Error('podaj folder notatek (…/side-session-notes/local_522be64d-…)');
+const W = readFileSync(join(notes, 'dyrygent/E1K3_partia3b_wyszukane.md'), 'utf-8').replace(/\r\n/g, '\n');
+const K = readFileSync(join(notes, 'dyrygent/E1K3_partia3b_kontrola.md'), 'utf-8').replace(/\r\n/g, '\n');
+const cells = (l) => l.replace(/^\| /, '').replace(/ \|$/, '').split(' | ').map((x) => x.trim());
+const rows = (txt) => txt.split('\n').filter((l) => /^\| (nerka|watroba|mozg_gablota)\.(role|funkcja)\.[a-z_0-9]+ \|/.test(l)).map(cells);
+
+const found = rows(W);
+const verdict = new Map(rows(K).map((c) => [c[0], c]));
+if (found.length !== 55) throw new Error(`oczekiwano 55 wierszy wyszukania, jest ${found.length}`);
+// Kolejność sekcji przy cytatach dwuczęściowych (kontrola, „Metoda”): kolumna wyszukującego podawała odwrotnie.
+const SECTION_FIX = {
+  'mozg_gablota.role.cerebellum': '13.2 The Central Nervous System › The Cerebellum ; Chapter Review',
+  'mozg_gablota.role.midbrain': '13.2 The Central Nervous System › Brain Stem › Midbrain ; Brain Stem',
+};
+const STUDENT = new Set(['watroba.role.central_vein', 'watroba.role.portal_triad']);
+const REPO = 'https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules';
+const ORGANS = {
+  nerka: { file: 'nerka.json', prefix: 'nerka', name: 'nerki', curriculum: 'P V.5.3' },
+  watroba: { file: 'watroba.json', prefix: 'watroba', name: 'wątroby', curriculum: 'P V.2.7' },
+  mozg: { file: 'mozg.json', prefix: 'mozg_gablota', name: 'mózgu i rdzenia kręgowego', curriculum: 'P V.7.5' },
+};
+
+let poprawki = 0;
+const byOrgan = { nerka: [], watroba: [], mozg: [] };
+for (const [id, , textW, quoteCell, module, section] of found) {
+  const v = verdict.get(id);
+  if (!v) throw new Error(`brak werdyktu kontroli dla ${id}`);
+  const kind = v[1].replace(/\*/g, '');
+  if (!/^(OK|POPRAWKA)$/.test(kind)) throw new Error(`${id}: werdykt ${kind}`);
+  let textPl = textW;
+  if (kind === 'POPRAWKA') {
+    const m = v[2].match(/„([^”]+)”/);
+    if (!m) throw new Error(`${id}: POPRAWKA bez brzmienia w „…”`);
+    textPl = m[1];
+    poprawki++;
+  }
+  const quote = quoteCell.replace(/^"/, '').replace(/"$/, '').replace(/" \[…\] "/g, ' […] ');
+  const organKey = id.startsWith('mozg_gablota.') ? 'mozg' : id.split('.')[0];
+  const [, kindPart, name] = id.split('.');
+  const sec = SECTION_FIX[id] ?? section;
+  byOrgan[organKey].push({
+    id,
+    kind: kindPart === 'role' ? 'organ_role' : 'organ_function',
+    plate: null,
+    organ: organKey,
+    ...(kindPart === 'role' ? { part: name } : {}),
+    textPl,
+    status: 'checked_agent',
+    provenance: 'textbook_consensus',
+    accessMode: 'full_text',
+    quote,
+    locator: `OS 2e (b0058a7), ${module}, ${sec}`,
+    url: `${REPO}/${module}/index.cnxml`,
+    referenceIds: ['openstax_ap2e_b0058a7'],
+    tier: STUDENT.has(id) ? 'student' : 'primary',
+    checkedBy: {
+      report: 'side-session-notes/dyrygent/E1K3_partia3b_kontrola.md',
+      rows: [id],
+      note: `E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); ${kind === 'POPRAWKA' ? 'brzmienie sprawdzającego (POPRAWKA), zatwierdzone w trzeciej kontroli Dyrygenta' : 'brzmienie wyszukującego, OK w kontroli'} (2026-11-27)`,
+    },
+  });
+}
+for (const [key, o] of Object.entries(ORGANS)) {
+  const data = {
+    schemaVersion: 1,
+    plate: null,
+    organ: key,
+    description: `Gablota ${o.name} (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres ${o.curriculum}). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”.${key === 'mozg' ? ' ID z prefiksem mozg_gablota., żeby nie mylić z faktami planszy mozg.' : ''}`,
+    facts: byOrgan[key],
+  };
+  writeFileSync(join(root, 'src/atlas/data/organs', o.file), JSON.stringify(data, null, 1) + '\n');
+}
+console.log(`partia 3b: nerka ${byOrgan.nerka.length}, wątroba ${byOrgan.watroba.length}, mózg ${byOrgan.mozg.length}; POPRAWKA ${poprawki}`);

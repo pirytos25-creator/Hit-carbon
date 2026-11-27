@@ -154,7 +154,7 @@
    "checkedBy": null,
    "order": 2,
    "topic": "udzial_miesni_w_rzucie_serca",
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "miesniowy.metric.udzial_miesni_w_przeplywie_krwi.rest",
@@ -181,7 +181,7 @@
     "accessMode"
    ],
    "checkedBy": null,
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "miesniowy.metric.zapotrzebowanie_miesni_na_atp",
