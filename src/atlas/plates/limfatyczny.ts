@@ -15,6 +15,28 @@ export const LIMFATYCZNY: AtlasPlateLayout = {
     { metric: "limfatyczny.metric.objetosc_sledziony", anchors: ["spleen"] },
   ],
   heroMetricId: "limfatyczny.metric.komorki_nk_we_krwi",
+  // M7: wyróżnik PATROL (docs/atlas_rezyser/M7_SPECYFIKACJE_WYROZNIKOW.md W8 i §13).
+  // Komponent 2D: src/atlas/signatures/limfatyczny.tsx; wtyczka 3D: src/biomotion/signatures/limfatyczny.ts;
+  // reguła wspólna: src/biomotion/signatures/limfatyczny_rules.ts (gęstość komórek NK 1× → 2,8×, śledziona 0,76).
+  // Tor blood_trunk (aorta w dół, żyła główna dolna w górę): flows3d.json z plate_limfatyczny.py.
+  signature: {
+    id: "PATROL",
+    namePl: "Patrol odporności",
+    variable: {
+      kind: "metric",
+      factIds: ["limfatyczny.metric.komorki_nk_we_krwi", "limfatyczny.metric.objetosc_sledziony"],
+      labelPl: "ile komórek NK krąży we krwi"
+    },
+    flows: ["blood_trunk"],
+    anchors: ["spleen", "thoracic_duct", "venous_angle", "cisterna"],
+    legend: [
+      { symbol: "particle", labelPl: "komórka odpornościowa NK (powiększona)" },
+      { symbol: "counter", labelPl: "ile razy więcej komórek NK we krwi" },
+      { symbol: "glow", labelPl: "śledziona: mniejsza po wysiłku" }
+    ],
+    chips: ["powiększone"],
+    acts: [7]
+  },
   scaleFreeViews: ["detail"],
   views: [
     "front",
