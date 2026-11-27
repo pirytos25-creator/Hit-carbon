@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useBiogenesisStore, liveSimulationRef } from './core/SimulationCore';
@@ -51,8 +51,12 @@ let debugGlRef: THREE.WebGLRenderer | null = null;
 export function App() {
   const qualityTier = useBiogenesisStore((s) => s.qualityTier);
   const preset = QUALITY_PRESETS[qualityTier];
+  const playerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // ML5: skróty klawiszowe działają, gdy odtwarzacz ma fokus (WCAG 2.1.4); na starcie fokus jest w odtwarzaczu.
+    playerRef.current?.focus({ preventScroll: true });
+    performanceMonitor.setActiveQuality(useBiogenesisStore.getState().qualityTier);
     void narrationEngine.loadManifest();
     assetManager.preloadForAct(1);
 
@@ -114,7 +118,13 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#04070d]">
+    <div
+      ref={playerRef}
+      id="film-player"
+      tabIndex={-1}
+      aria-label="Odtwarzacz filmu BIOGENESIS. Skróty: Spacja, strzałki, H, M, F."
+      className="relative w-screen h-screen overflow-hidden bg-[#04070d] outline-none"
+    >
       <Canvas
         shadows={preset.shadows}
         dpr={preset.dpr}

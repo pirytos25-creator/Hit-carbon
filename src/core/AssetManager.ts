@@ -1,6 +1,7 @@
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { ActId } from '../types/biogenesis';
+import { assetUrl } from './assetUrl';
 
 export type ModelKey =
   | 'athlete_gym'
@@ -13,14 +14,14 @@ export type ModelKey =
   | 'synapse_hero';
 
 export const MODEL_PATHS: Record<ModelKey, string> = {
-  athlete_gym: '/models/athlete_gym.glb',
-  cardiopulmonary: '/models/cardiopulmonary.glb',
-  bloodstream_tunnel: '/models/bloodstream_tunnel.glb',
-  muscle_sarcomere: '/models/muscle_sarcomere.glb',
-  mitochondrion: '/models/mitochondrion.glb',
-  brain_macro: '/models/brain_macro.glb',
-  neural_forest: '/models/neural_forest.glb',
-  synapse_hero: '/models/synapse_hero.glb',
+  athlete_gym: assetUrl('/models/athlete_gym.glb'),
+  cardiopulmonary: assetUrl('/models/cardiopulmonary.glb'),
+  bloodstream_tunnel: assetUrl('/models/bloodstream_tunnel.glb'),
+  muscle_sarcomere: assetUrl('/models/muscle_sarcomere.glb'),
+  mitochondrion: assetUrl('/models/mitochondrion.glb'),
+  brain_macro: assetUrl('/models/brain_macro.glb'),
+  neural_forest: assetUrl('/models/neural_forest.glb'),
+  synapse_hero: assetUrl('/models/synapse_hero.glb'),
 };
 
 // Zgodne z modelami, które sceny faktycznie wczytują (useGLTF / AthleteGymRig); poprawka M4 (przegląd filmu):
