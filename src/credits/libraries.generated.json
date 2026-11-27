@@ -2,6 +2,24 @@
  "generatedBy": "scripts/gen_credits.mjs",
  "libraries": [
   {
+   "name": "@fontsource/figtree",
+   "version": "5.3.0",
+   "license": "OFL-1.1",
+   "url": "https://fontsource.org/fonts/figtree"
+  },
+  {
+   "name": "@fontsource/jetbrains-mono",
+   "version": "5.3.0",
+   "license": "OFL-1.1",
+   "url": "https://fontsource.org/fonts/jetbrains-mono"
+  },
+  {
+   "name": "@fontsource/noto-sans",
+   "version": "5.3.0",
+   "license": "OFL-1.1",
+   "url": "https://fontsource.org/fonts/noto-sans"
+  },
+  {
    "name": "@react-three/drei",
    "version": "9.121.4",
    "license": "MIT",
@@ -18,12 +36,6 @@
    "version": "2.16.3",
    "license": "MIT",
    "url": "https://github.com/pmndrs/react-postprocessing"
-  },
-  {
-   "name": "gsap",
-   "version": "3.12.5",
-   "license": "Standard 'no charge' license: https://gsap.com/standard-license. Club GSAP members get more: https://gsap.com/licensing/. Why GreenSock doesn't employ an MIT license: https://gsap.com/why-license/",
-   "url": "https://gsap.com"
   },
   {
    "name": "lucide-react",

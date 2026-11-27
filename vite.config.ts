@@ -66,8 +66,7 @@ export default defineConfig({
           if (
             id.includes('node_modules/react') ||
             id.includes('node_modules/lucide-react') ||
-            id.includes('node_modules/zustand') ||
-            id.includes('node_modules/gsap')
+            id.includes('node_modules/zustand')
           ) {
             return 'ui';
           }
