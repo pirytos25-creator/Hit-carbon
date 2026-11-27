@@ -1,6 +1,7 @@
 import { NARRATION_SEGMENTS } from '../science/NarrationScript';
 import { NarrationRegister, NarrationSegment } from '../types/biogenesis';
 import { performanceMonitor } from '../core/PerformanceMonitor';
+import { assetUrl } from '../core/assetUrl';
 
 interface ManifestEntry {
   id: string;
@@ -20,7 +21,8 @@ interface NarrationManifest {
 
 /**
  * Silnik polskiej narracji lektorskiej:
- * 1. Korzysta z wygenerowanych lokalnie nagrań neuronowych (pl-PL-MarekNeural / pl-PL-ZofiaNeural)
+ * 1. Korzysta z nagrań neuronowych pl-PL-MarekNeural / pl-PL-ZofiaNeural, wygenerowanych przez usługę Edge (edge-tts, nie
+ *    lokalnie; do wymiany na lokalny Piper, decyzja (n), docs/LICENSES_AND_ASSETS.md §5)
  *    z manifestu /audio/narration/manifest.json.
  * 2. W razie braku pliku / błędu dekodowania przełącza się płynnie na Web Speech API (pl-PL) + napisy.
  * 3. Utrzymuje pełną synchronizację z osią czasu, prędkością, pauzą, wyciszeniem i powtarzaniem segmentów.
@@ -36,7 +38,7 @@ class NarrationEngineImpl {
 
   public async loadManifest(): Promise<void> {
     try {
-      const resp = await fetch('/audio/narration/manifest.json');
+      const resp = await fetch(assetUrl('/audio/narration/manifest.json'));
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       this.manifest = (await resp.json()) as NarrationManifest;
       performanceMonitor.setNarrationManifestLoaded(true);
@@ -93,7 +95,7 @@ class NarrationEngineImpl {
 
     if (audioUrl) {
       const el = this.ensureAudioEl();
-      el.src = audioUrl;
+      el.src = assetUrl(audioUrl);
       el.volume = Math.max(0, Math.min(1, volume));
       el.playbackRate = Math.max(0.5, Math.min(2.0, playbackSpeed));
       const seekOffset = Math.max(0, offsetWithinSegSec);

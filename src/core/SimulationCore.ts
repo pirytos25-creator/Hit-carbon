@@ -25,6 +25,7 @@ import {
   TOTAL_TIMELINE_DURATION_SEC,
 } from './TimelineEngine';
 import { assetManager } from './AssetManager';
+import { detectInitialQualityTier } from './QualityManager';
 import { performanceMonitor } from './PerformanceMonitor';
 
 export interface LiveSimulationFrame {
@@ -200,7 +201,8 @@ export const useBiogenesisStore = create<BiogenesisState>((set, get) => ({
 
   hudHidden: false,
   academicDrawerOpen: false,
-  qualityTier: 'High',
+  // ML5: słaby sprzęt startuje od 'Low' (QualityManager.detectInitialQualityTier)
+  qualityTier: detectInitialQualityTier(),
   autoAdaptQuality: true,
   webglContextLost: false,
 

@@ -1,5 +1,7 @@
 """
-Generates real local Polish neural narration MP3 files for all 12 Acts (Popular & Academic registers)
+Generates Polish neural narration MP3 files (NOT local: edge-tts sends the text to the Microsoft Edge Read Aloud
+online service; no confirmed commercial-use right - to be replaced by local Piper, user decision (n), see
+docs/LICENSES_AND_ASSETS.md section 5) for all 12 Acts (Popular & Academic registers)
 using edge-tts (pl-PL-MarekNeural & pl-PL-ZofiaNeural) + FFprobe/FFmpeg duration measurement.
 Writes public/audio/narration/manifest.json consumed by NarrationEngine.ts.
 """

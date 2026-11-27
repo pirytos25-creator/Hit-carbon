@@ -392,6 +392,9 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
 
   const flowsByView = useMemo(() => {
     const out: Record<string, { key: string; kind: AtlasFlowKind; label?: string; pts: [number, number][] }[]> = {};
+    // Kontrakt wyróżnika §6: na planszy z wyróżnikiem strzałki i kreski są tylko w legendzie; tory (signature.flows)
+    // rysuje sam wyróżnik (SignatureProps2D). Bez komponentu wyróżnika strzałki zostają jak dotąd.
+    if (content.signature && signatureComponent(content.id)) return out;
     for (const f of content.flows ?? []) {
       if (f.states && !f.states.includes(state)) continue;
       (out[f.view] ??= []).push({ key: `px-${f.view}-${f.labelPl ?? ''}-${f.points[0]}`, kind: f.kind, label: f.labelPl, pts: f.points });
@@ -410,7 +413,7 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
       }
     }
     return out;
-  }, [content.flows, flows3d, views, anchors, state]);
+  }, [content.id, content.signature, content.flows, flows3d, views, anchors, state]);
 
   // Tekst na kolorze układu (numery pinezek): kontrast ≥ 4,5:1 (palette.json onColor).
   const onColor = systemOfPlate(content.id)?.onColor ?? '#0b1020';
