@@ -76,12 +76,37 @@ for (const [id, , textW, quoteCell, module, section] of found) {
     },
   });
 }
+// M8c: lekcja gabloty mózgu, zatwierdzona (dyrygent/M8c_lesson_kontrola.md, wersja AKTUALIZACJA z 3 poprawkami).
+const cbL = (row) => ({ report: 'side-session-notes/dyrygent/M8c_lesson_kontrola.md', rows: [row], note: `M8c_lesson_kontrola.md ${row}: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)` });
+const R = (s) => `mozg_gablota.role.${s}`;
+const step = (id, titlePl, parts) => ({ id, titlePl, status: 'checked_agent', derivedFrom: parts.map(R), checkedBy: cbL(id) });
+const LESSONS = {
+  mozg_gablota: {
+    goal: { id: 'mozg_gablota.lesson.goal', textPl: 'Jak mózg wysyła polecenie ruchu do mięśni?', status: 'checked_agent', derivedFrom: [R('precentral_gyrus'), R('spinal_cord')], checkedBy: cbL('mozg_gablota.lesson.goal') },
+    steps: [
+      step('kresomozgowie', 'Kresomózgowie i półkule', ['hemispheres', 'cerebrum']),
+      step('platy', 'Płaty', ['frontal_lobe', 'parietal_lobe', 'temporal_lobe', 'occipital_lobe']),
+      step('kora_ruchowa', 'Kora ruchowa i czuciowa', ['precentral_gyrus', 'postcentral_gyrus']),
+      step('droga_w_dol', 'Droga w dół', ['brainstem', 'midbrain', 'pons', 'medulla']),
+      step('mozdzek', 'Móżdżek może poprawiać polecenia ruchowe', ['cerebellum']),
+      step('do_nogi', 'Wyjście: do nogi', ['spinal_cord']),
+    ],
+    quiz: [
+      { id: 'mozg_gablota.quiz.kora_ruchowa', kind: 'pick_part', questionPl: 'Wskaż zakręt, który jest pierwszorzędową korą ruchową.', answerPart: 'precentral_gyrus', factId: R('precentral_gyrus'), status: 'checked_agent', derivedFrom: [R('precentral_gyrus')], checkedBy: cbL('quiz 1 (POPRAWKA)') },
+      { id: 'mozg_gablota.quiz.mozdzek', kind: 'pick_part', questionPl: 'Wskaż móżdżek.', answerPart: 'cerebellum', factId: R('cerebellum'), status: 'checked_agent', derivedFrom: [R('cerebellum')], checkedBy: cbL('quiz 2') },
+      // Warunek kontroli: zakręt przedśrodkowy jest w scenie osobną częścią, a anatomicznie leży w płacie czołowym –
+      // klik w niego też jest poprawny (answerPartsAlso; obsługa w src/organs po stronie Wizualizatora).
+      { id: 'mozg_gablota.quiz.plat_ruchowy', kind: 'pick_part', questionPl: 'Wskaż płat, który wiąże się głównie z czynnościami ruchowymi.', answerPart: 'frontal_lobe', answerPartsAlso: ['precentral_gyrus'], factId: R('frontal_lobe'), status: 'checked_agent', derivedFrom: [R('frontal_lobe')], checkedBy: cbL('quiz 3 (POPRAWKA)') },
+    ],
+  },
+};
 for (const [key, o] of Object.entries(ORGANS)) {
   const data = {
     schemaVersion: 1,
     plate: null,
     organ: key,
     description: `Gablota ${o.name} (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres ${o.curriculum}). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”.${key === 'mozg_gablota' ? ' Klucz mozg_gablota (gablota M8c Wizualizatora), żeby nie mylić z faktami planszy mozg.' : ''}`,
+    ...(LESSONS[key] ? { lesson: LESSONS[key] } : {}),
     facts: byOrgan[key],
   };
   writeFileSync(join(root, 'src/atlas/data/organs', o.file), JSON.stringify(data, null, 1) + '\n');
