@@ -26,6 +26,8 @@ Zmienne:
   ATLAS_PART=front|detail|all  które widoki liczyć (domyślnie all); anchors.json jest scalany przez atlas_lib
   ATLAS_OUT=<folder>         zapis renderów i anchors.json poza repozytorium (podglądy, kontrola kotwic)
   ATLAS_FIT=<folder>         render kontrolny dopasowania HuBMAP (jelita, wątroba) do Z-Anatomy i szkieletu
+  ATLAS_SIGMASK=1            maski wyróżnika MAGAZYN (M7): widoczne piksele żył wątrobowych + ż. głównej dolnej i żył
+                             wrotnych w widoku front → public/atlas/pokarmowy/signature/mask_front_{hepatic,portal}.webp
   ATLAS_ANCHORS_ONLY=1       tylko kotwice i strzałki
   ATLAS_DRY=1                tylko wypisuje dopasowania, tory i kotwice, bez renderu
 """
@@ -426,6 +428,66 @@ for k, a in anchors_all.items():
 
 if DRY:
     print("DIG_DRY", json.dumps(flow_report, ensure_ascii=False))
+    raise SystemExit(0)
+
+
+# ============================================================ maski wyróżnika MAGAZYN (M7)
+def render_sig_masks():
+    """Maski widocznych pikseli naczyń w widoku front (ta sama kamera i rozdzielczość co plansza): cel = biała emisja,
+    pozostałe nieprzezroczyste obiekty widoku = holdout (zasłaniają), półprzezroczyste (żebra, sylwetka) ukryte.
+    Wynik: szarość na czarnym tle, poszerzona o 4 px (kropla 2D ma promień ok. 4 px), webp."""
+    import subprocess
+    out = os.path.join(al.OUT_ROOT, "pokarmowy", "signature")
+    os.makedirs(out, exist_ok=True)
+
+    def mat_emit():
+        m = bpy.data.materials.get("DIG_mask_emit") or bpy.data.materials.new("DIG_mask_emit")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs[0].default_value = (1, 1, 1, 1)
+        em.inputs[1].default_value = 1.0
+        o = nt.nodes.new("ShaderNodeOutputMaterial")
+        nt.links.new(em.outputs[0], o.inputs[0])
+        return m
+
+    def mat_hold():
+        m = bpy.data.materials.get("DIG_mask_hold") or bpy.data.materials.new("DIG_mask_hold")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        h = nt.nodes.new("ShaderNodeHoldout")
+        o = nt.nodes.new("ShaderNodeOutputMaterial")
+        nt.links.new(h.outputs[0], o.inputs[0])
+        return m
+
+    emit, hold = mat_emit(), mat_hold()
+    targets = {
+        "hepatic": hepatic_veins + [ivc_abd, ivc_th],
+        "portal": portal_veins,
+    }
+    plate._camera("front")
+    skip = set(bones_ghost) | {hull}
+    for key, tg in targets.items():
+        tset = set(tg)
+        for o, *_ in plate.items:
+            front_only = (plate.extra.get(o.name, {}).get("views") or ("front",))[0] == "front"
+            o.hide_render = (not front_only) or (o in skip)
+            if not o.hide_render:
+                al.assign(o, emit if o in tset else hold)
+        png = os.path.join(out, f"mask_front_{key}.png")
+        plate.scene.render.filepath = png
+        bpy.ops.render.render(write_still=True, scene=plate.scene.name)
+        webp = png[:-4] + ".webp"
+        subprocess.run(["magick", png, "-background", "black", "-alpha", "remove", "-colorspace", "gray",
+                        "-morphology", "Dilate", "Disk:4", "-quality", "90", webp], check=True)
+        os.remove(png)
+        print("DIG_SIGMASK", webp)
+
+
+if os.environ.get("ATLAS_SIGMASK"):
+    render_sig_masks()
     raise SystemExit(0)
 
 views = {"front": ("front",), "detail": ("detail",)}.get(PART, ("front", "detail"))
