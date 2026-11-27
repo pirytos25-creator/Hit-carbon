@@ -200,6 +200,9 @@ def sweat_level(region, p):
     return 0.5
 
 
+VERT_REGION = []  # region (najbliższa kość) każdego wierzchołka sylwetki; używa go też rozmieszczenie kropli
+
+
 def build_sweat_attribute(obj):
     kd_pts, labels = [], []
     for b in all_bones:
@@ -222,6 +225,7 @@ def build_sweat_attribute(obj):
         reg = labels[idx]
         regs[reg] = regs.get(reg, 0) + 1
         vals[v.index] = sweat_level(reg, p)
+        VERT_REGION.append(reg)
     # łagodne przejścia między stopniami: kilka iteracji uśredniania po krawędziach
     ev = np.empty(len(me.edges) * 2, np.int32)
     me.edges.foreach_get("vertices", ev)
@@ -239,6 +243,82 @@ def build_sweat_attribute(obj):
 
 
 sweat_vals = build_sweat_attribute(hull)
+
+
+# ---------------------------------------------------------------- wyróżnik CIEPŁO: krople potu (dane dla 2D i 3D)
+# Gęstość kropli na m² skóry. Proporcja czoło : dłoń = 14 : 1 z faktu powlokowy.metric.pot_czolo_i_dlon
+# (Smith i Havenith 2011: czoło 1710, dłoń 119 g/m²/h; 1710/119 ≈ 14). Pozostałe obszary: 3 stopnie umowne
+# (ilustracja, chip na scenie) według tej samej mapy co jasność skóry: wysoki = środek pleców (fakt opisowy
+# role.skin_back.sprint „najmocniej pocąca się część tułowia”), średni = tułów, szyja, głowa, ramię, przedramię, udo,
+# niski = twarz poniżej czoła, goleń, stopa. Dłoń ma własną gęstość z faktu (najniższą).
+DROP_DENSITY = {"forehead": 14.0, "hand": 1.0, "high": 9.0, "medium": 4.0, "low": 1.5}
+
+
+def drop_class(region, p):
+    if region == "hand":
+        return "hand"
+    lvl = sweat_level(region, p)
+    if lvl >= 1.0:
+        return "forehead" if p.z > 1.5 else "high"
+    return "medium" if lvl >= 0.5 else "low"
+
+
+def sweat_drops(obj, n=400, seed=11, lift=0.0015):
+    """Krople potu na sylwetce: losowanie trójkątów z wagą pole × gęstość, punkt losowy w trójkącie, normalna ściany.
+    Kolejność losowa, więc pierwsze N kropli (poziom Low) ma ten sam rozkład co całość (High)."""
+    rng = np.random.default_rng(seed)
+    me = obj.data
+    M = obj.matrix_world
+    V = np.array([tuple(M @ v.co) for v in me.vertices])
+    tris, cls = [], []
+    for poly in me.polygons:
+        vs = list(poly.vertices)
+        c = Vector(V[vs].mean(0).tolist())
+        k = drop_class(VERT_REGION[vs[0]], c)
+        for i in range(1, len(vs) - 1):
+            tris.append((vs[0], vs[i], vs[i + 1]))
+            cls.append(k)
+    T = np.array(tris)
+    a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
+    cr = np.cross(b - a, c - a)
+    area = 0.5 * np.linalg.norm(cr, axis=1)
+    nrm = cr / np.maximum(2 * area[:, None], 1e-12)
+    w = area * np.array([DROP_DENSITY[k] for k in cls])
+    pick = rng.choice(len(T), size=n, replace=True, p=w / w.sum())
+    r1, r2 = rng.random(n), rng.random(n)
+    s1 = np.sqrt(r1)
+    P = a[pick] * (1 - s1)[:, None] + b[pick] * (s1 * (1 - r2))[:, None] + c[pick] * (s1 * r2)[:, None]
+    N = nrm[pick]
+    P = P + N * lift
+    areas = {}
+    for k, ar in zip(cls, area):
+        areas[k] = areas.get(k, 0.0) + float(ar)
+    counts = {}
+    for i in pick:
+        counts[cls[i]] = counts.get(cls[i], 0) + 1
+    print("PWL_DROPS pole m²", {k: round(v, 3) for k, v in areas.items()}, "kropli", counts)
+    return [{"p": [round(float(x), 4) for x in P[i]], "n": [round(float(x), 3) for x in N[i]], "c": cls[pick[i]]}
+            for i in range(n)], areas, counts
+
+
+if os.environ.get("ATLAS_SIGNATURE"):
+    import json as _json
+    drops, d_areas, d_counts = sweat_drops(hull)
+    sig_dir = os.path.join(al.OUT_ROOT, "powlokowy", "signature")
+    os.makedirs(sig_dir, exist_ok=True)
+    with open(os.path.join(sig_dir, "drops.json"), "w", encoding="utf-8") as f:
+        _json.dump({
+            "schemaVersion": 1, "units": "m", "frame": "Z-Anatomy (przód −Y, prawa strona ciała −X, stopy Z≈0)",
+            "source": "blender/atlas/plate_powlokowy.py (ATLAS_SIGNATURE=1): sylwetka build_silhouette(), mapa pocenia",
+            "density": DROP_DENSITY,
+            "densityNote": "czoło : dłoń = 14 : 1 z faktu powlokowy.metric.pot_czolo_i_dlon; pozostałe stopnie umowne (ilustracja)",
+            "areaM2": {k: round(v, 4) for k, v in d_areas.items()},
+            "lowCount": 150,
+            "drops": drops,
+        }, f, ensure_ascii=False, separators=(",", ":"))
+    print("PWL_SIGNATURE drops.json", len(drops))
+    if not os.environ.get("ATLAS_ANCHORS_ONLY"):
+        raise SystemExit(0)
 
 
 def front_point(x, z, obj_bvh=HULL_BVH, inset=0.0):
