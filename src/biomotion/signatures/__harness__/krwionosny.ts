@@ -85,7 +85,7 @@ const handle: Signature3DHandle = create!({
 
 const chips = document.getElementById('chips')!;
 function hudText() {
-  hud.textContent = `ROZDZIAŁ 3D · ${quality} · ${st.s >= 0.5 ? 'Koniec 45 s pracy' : 'Spoczynek'}${st.change ? ' · Co się zmieniło' : ''}${st.close ? ' · zbliżenie uda' : ''}${reduced ? ' · stopklatka' : ''}`;
+  hud.textContent = `ROZDZIAŁ 3D · ${quality} · ${st.target >= 0.5 ? 'Koniec 45 s pracy' : 'Spoczynek'}${st.change ? ' · Co się zmieniło' : ''}${st.close ? ' · zbliżenie uda' : ''}${reduced ? ' · stopklatka' : ''}`;
   chips.innerHTML = sig.chips.filter((c) => c !== 'powiększone' || st.close).map((c) => `<span>${c}</span>`).join('');
 }
 hudText();

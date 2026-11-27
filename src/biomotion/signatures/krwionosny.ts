@@ -7,7 +7,7 @@
  *   High: ten sam wzór z prawdziwą przezroczystością (miękkie zbocza).
  * Zbliżenie (kamera bliżej niż CLOSE_M od toru): strumień na tym torze gaśnie, a w jego miejscu płyną KRWINKI 3D
  *   (profil Evansa–Funga, średnica ok. 6,6 mm: powiększone ok. 900×, chip „powiększone”), na odcinku ±0,25 m wokół
- *   kamery. Low: pula 500, High: 4000 (na wszystkie tory w kadrze); gęstość widocznych 1× / 2× / 4× wg stopnia; prędkość z przekroju (v ~ 1/r²).
+ *   kamery. Low: pula 500, High: 4000, w torze najbliższym kamerze; gęstość widocznych 1× / 2× / 4× wg stopnia; prędkość z przekroju (v ~ 1/r²).
  *   Ścianę naczynia w zbliżeniu dithernuje odbiorca (stan struktury: alfa < 1); siatki do tego: ROZDZIAL_WALLS.
  * Zmienna (test zmiennej): stopień przepływu na torze → tempo i jasność wzoru (i gęstość krwinek). Nic więcej się
  * nie zmienia. Pauza / prefers-reduced-motion: stopklatka (faza stoi, stopień widać po jasności i długości pasa).
@@ -139,9 +139,8 @@ interface Track {
 
 export const createSignature3D: CreateSignature3D = (ctx) => {
   const low = ctx.quality === 'Low' || ctx.tier.vesselTransparency === 'dither';
-  // pula krwinek na całe zbliżenie (spec.: Low ok. 500, High 3–5 tys.); dzielona między tory w kadrze (tętnica i żyła)
-  const poolTotal = low ? 500 : 4000;
-  const pool = poolTotal / 2;
+  // pula krwinek na zbliżenie (spec.: Low ok. 500, High 3–5 tys.), w jednym torze najbliższym kamerze
+  const pool = low ? 500 : 4000;
   const group = new THREE.Group();
   group.name = 'signature:ROZDZIAL';
   ctx.scene.add(group);
@@ -220,26 +219,35 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
       const still = frame.paused || ctx.reducedMotion;
       lastState = curState = frame.state01;
       const cam = ctx.camera.position;
+      // Zbliżenie: krwinki tylko w JEDNYM torze, najbliższym kamerze. T. i ż. udowa w Z-Anatomy biegną na udzie prawie
+      // w tym samym miejscu (żyła za tętnicą), więc krwinki obu torów mieszałyby się w jednej rurze. Inne tory w
+      // promieniu zbliżenia gasną (bez strumienia i bez krwinek), żeby nie zasłaniały krwinek.
+      let nearest: Track | null = null, nearestD = Infinity;
+      const near = new Map<Track, number>();
+      for (const t of tracks) {
+        let best = Infinity, bi = 0;
+        for (let i = 0; i < t.probe.length; i++) {
+          const d = t.probe[i].distanceToSquared(cam);
+          if (d < best) { best = d; bi = i; }
+        }
+        if (Math.sqrt(best) < CLOSE_M) near.set(t, bi);
+        if (best < nearestD) { nearestD = best; nearest = t; }
+      }
       for (const t of tracks) {
         const deg = degreeAt(t.id, frame.state01);
         // faza: całkowana (płynna zmiana tempa w przejściu 0,9 s); przewinięcie = deterministycznie z czasu
         if (frame.seeked) t.phase = (frame.timeSec / byDegree(PERIOD_S, deg)) % 1;
         else if (!still) t.phase = (t.phase + frame.dtSec / byDegree(PERIOD_S, deg)) % 1;
         const on = frame.changeView && !changedTrack(t.id) ? 0.2 : 1;
-        // zbliżenie: najbliższa kamerze próbka toru
-        let best = Infinity, bi = 0;
-        for (let i = 0; i < t.probe.length; i++) {
-          const d = t.probe[i].distanceToSquared(cam);
-          if (d < best) { best = d; bi = i; }
-        }
-        const close = Math.sqrt(best) < CLOSE_M;
+        const close = near.has(t);
+        const withCells = close && t === nearest;
         t.mesh.visible = !close;
         t.mat.uniforms.uPhase.value = t.phase;
         t.mat.uniforms.uDuty.value = byDegree(DUTY, deg);
         t.mat.uniforms.uOn.value = on;
         (t.mat.uniforms.uColor.value as THREE.Color).copy(t.base).lerp(new THREE.Color(1, 1, 1), byDegree(WHITE_MIX, deg));
-        if (close && !t.cells) makeCells(t, bi / (t.probe.length - 1));
-        if (!close && t.cells) dropCells(t);
+        if (withCells && !t.cells) makeCells(t, near.get(t)! / (t.probe.length - 1));
+        if (!withCells && t.cells) dropCells(t);
         if (t.cells) {
           const fp = t.cells.fp;
           bioFrame.timeSec = frame.timeSec;
