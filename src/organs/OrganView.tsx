@@ -320,6 +320,7 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
               <div key={m.id} className="organ-metric">
                 <span>{m.labelPl}</span>
                 <b>{m.rest} → {m.sprint}{m.unit ? ` ${m.unit}` : ''}</b>
+                {m.notePl && <span className="organ-small">{m.notePl}</span>}
                 {m.protocolMismatch && <i>W badaniu: {m.protocolMismatch}</i>}
               </div>
             ))}
@@ -363,6 +364,7 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
                     <div className={`organ-answer ${quizResult.ok ? 'ok' : 'bad'}`}>
                       <b>{quizResult.ok ? 'Dobrze.' : 'Nie tym razem.'}</b>
                       <p>{m.labelPl}: {m.rest} → {m.sprint}{m.unit ? ` ${m.unit}` : ''}.</p>
+                      {m.notePl && <p className="organ-small">{m.notePl}</p>}
                       {m.protocolMismatch && <i className="organ-small">W badaniu: {m.protocolMismatch}</i>}
                       <button type="button" className="organ-btn" onClick={nextQuiz}>{quizIdx + 1 < QUIZ.length ? 'Następne pytanie' : 'Od początku'}</button>
                     </div>
