@@ -461,6 +461,17 @@ Wszyscy trzej badacze niezależnie wskazali te same decyzje:
   4. Audyt licencji całego projektu pod użytek komercyjny prowadzi koordynator: zasoby, npm, czcionki, narracja, źródła faktów, RODO, dostępność.
 - (m) 2026-11-26, decyzja użytkownika „Przebuduj z Brainder”: **mózg filmu** (`brain_macro.glb`, dziś Allen v1.2 bez prawa do komercji) zostanie przebudowany z kory Brainder z Z-Anatomy (CC BY-SA). Bez pobierania. Wynik jest osobnym plikiem BY-SA z atrybucją Winklera i Z-Anatomy w napisach filmu. Usuwamy rendery z mózgiem v1.2 (`v2_brain_macro.png`, `act-08-brain.png`) i pobieranie Allen v1.2 z `scripts/fetch_open_assets.py`. Lektor filmu nadal czeka na decyzję.
 - (n) 2026-11-26, decyzja użytkownika „Piper lokalnie”: **lektor filmu** zostanie wygenerowany od nowa lokalnym syntezatorem Piper (kod MIT). Najpierw ustalamy licencję polskiego głosu (model głosu i zbiór nagrań muszą dopuszczać komercję). Potem użytkownik zgadza się na pobranie konkretnych plików. W filmie pojawi się informacja „głos syntetyczny”. Obecne 68 plików MP3 z Edge „Czytaj na głos” wypadają z produktu.
+- (o) 2026-11-27: Wizualizator wypchnął swoją gałąź i `atlas-uklady` na publiczne repozytorium `pirytos25-creator/Hit-carbon` i otworzył PR #1 (M5 WIP). Decyzja użytkownika: „Zostaw publiczne”.
+  - Skutek: w historii publicznej są `brain_macro.glb` (Allen v1.2), 68 MP3 z Edge i krótkie cytaty NC-ND (`1832819`, `6453b2c`). Użytkownik o tym wie.
+  - Przebudowa mózgu filmu (m) i lektor Piper (n) mają **pierwszeństwo w ML zaraz po M5**. Stare pliki znikają z bieżącego drzewa, a w historii zostają.
+  - Do repo nie trafia nic o niepewnej licencji.
+  - **Zasada „bez push” obowiązuje dalej.** Push i PR tylko na wyraźną prośbę użytkownika. PR #1 zostaje otwarty jako WIP, a scalanie odbywa się lokalnie.
+- (p) 2026-11-27, **priorytet: pokaz z efektem „wow”** (słowa użytkownika: „test możesz odpuścić, to na razie ma być pokazane, żeby zrobić efekt wow. Licencje również, wrócimy do tego, jeśli będą zainteresowani”):
+  - test z licealistami (bramka B) odłożony;
+  - **kamień ML wstrzymany** w obecnym stanie: nie robimy przebudowy mózgu filmu, lektora Piper, dalszych dokumentów prawnych ani WCAG; to, co już zrobione i sprawdzone, zostaje scalone, a niczego nie cofamy;
+  - zasady stałe zostają: żadnych nowych zasobów NC/ND, każdy plik z jedną licencją, cytaty NC/ND poza danymi;
+  - kolejność: (a) M6 do końca, (b) M8 gabloty nerki, wątroby i mózgu, (c) M7 pozostałe wyróżniki i akty filmu, (d) szlif pod pokaz (ścieżka 3–5 minut);
+  - fakty sprawdzamy dalej (jakość treści).
 
 Dopóki nie ma pozostałych odpowiedzi, plan przyjmuje:
 - mężczyzna ok. 25 lat, rekreacyjnie aktywny (zgodny z modelem 3D i z `fitnessLevel: 'recreational'`)

@@ -1,9 +1,48 @@
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import type { Plugin } from 'vite';
+import { isFactsModule, publicFactsFile } from './scripts/atlas_public_facts.mjs';
+
+// ML2: aplikacja dostaje publiczną wersję faktów (bez cytatów z publikacji i metadanych kontroli).
+const atlasPublicFacts = (): Plugin => ({
+  name: 'atlas-public-facts',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!isFactsModule(id)) return null;
+    return { code: JSON.stringify(publicFactsFile(JSON.parse(code))), map: null };
+  },
+});
+
+// ML2 (RODO, audyt komercyjny): drei domyślnie wczytuje dekoder Draco z www.gstatic.com. W buildzie adres wskazuje
+// lokalny katalog draco/ z dekoderem z pakietu three (Apache-2.0, plik LICENSE.txt obok). Dziś żaden model nie używa
+// Draco (film: bez kompresji, atlas 3D: meshopt), ale gdyby użył, uczeń nie łączy się z serwerem Google.
+const DRACO_SRC = 'node_modules/three/examples/jsm/libs/draco/gltf';
+const localDraco = (): Plugin => {
+  let base = '/';
+  return {
+    name: 'local-draco-decoder',
+    apply: 'build',
+    configResolved(c) {
+      base = c.base;
+    },
+    transform(code, id) {
+      if (!/@react-three[\\/]drei[\\/]core[\\/]Gltf\.js$/.test(id)) return null;
+      const url = 'https://www.gstatic.com/draco/versioned/decoders/1.5.5/';
+      if (!code.includes(url)) this.error(`local-draco-decoder: w ${id} nie ma adresu ${url} (zmiana wersji drei?)`);
+      return { code: code.replace(`'${url}'`, JSON.stringify(`${base}draco/`)), map: null };
+    },
+    generateBundle() {
+      for (const f of ['draco_decoder.wasm', 'draco_wasm_wrapper.js', 'draco_decoder.js'])
+        this.emitFile({ type: 'asset', fileName: `draco/${f}`, source: readFileSync(`${DRACO_SRC}/${f}`) });
+      this.emitFile({ type: 'asset', fileName: 'draco/LICENSE.txt', source: readFileSync('node_modules/typescript/LICENSE.txt') });
+    },
+  };
+};
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [atlasPublicFacts(), localDraco(), react(), tailwindcss()],
   server: {
     port: 5173,
     strictPort: true,
@@ -27,8 +66,7 @@ export default defineConfig({
           if (
             id.includes('node_modules/react') ||
             id.includes('node_modules/lucide-react') ||
-            id.includes('node_modules/zustand') ||
-            id.includes('node_modules/gsap')
+            id.includes('node_modules/zustand')
           ) {
             return 'ui';
           }

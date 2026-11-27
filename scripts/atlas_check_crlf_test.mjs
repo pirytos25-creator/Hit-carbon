@@ -1,6 +1,6 @@
 /**
  * Test końców linii walidatorów atlasu (po M3): w checkoucie z core.autocrlf=true źródła mają CRLF.
- * Kopiuje src/, docs/atlas_audyt/ i public/atlas3d/ do katalogu tymczasowego, zamienia końce linii plików tekstowych
+ * Kopiuje src/, docs/atlas_audyt/, public/atlas3d/ i public/atlas/<plansza>/flows3d.json do katalogu tymczasowego, zamienia końce linii plików tekstowych
  * na CRLF i uruchamia atlas_check_facts.mjs oraz atlas_check_data.mjs z ATLAS_ROOT = kopia:
  *  1) kopia CRLF bez zmian -> 0 błędów (żadnych fałszywych alarmów);
  *  2) kopia CRLF z prawdziwymi błędami -> walidatory je wykrywają (zdanie robocze w Podstawowym, StatusNotes poza
@@ -45,6 +45,8 @@ try {
   cpSync(join(root, 'src'), join(tmp, 'src'), { recursive: true });
   cpSync(join(root, 'docs', 'atlas_audyt'), join(tmp, 'docs', 'atlas_audyt'), { recursive: true });
   cpSync(join(root, 'public', 'atlas3d'), join(tmp, 'public', 'atlas3d'), { recursive: true, filter: (s) => !/\.glb$/i.test(s) });
+  // M6: tory wyróżnika (signature) atlas_check_facts szuka w public/atlas/<plansza>/flows3d.json (zgłoszenie: nerwowy)
+  cpSync(join(root, 'public', 'atlas'), join(tmp, 'public', 'atlas'), { recursive: true, filter: (s) => statSync(s).isDirectory() || /flows3d\.json$/.test(s) });
   toCrlf(tmp);
   const crlfApp = readFileSync(join(tmp, 'src', 'atlas', 'AtlasApp.tsx'), 'utf-8');
   if (!crlfApp.includes('\r\n')) fail('kopia AtlasApp.tsx nie ma CRLF (test nic nie sprawdza)');
@@ -65,6 +67,8 @@ try {
     // E1-K3: fakt podręcznikowy gabloty bez dosłownego cytatu (pierwszy rekord serce.json traci pole quote)
     ['atlas_check_data.mjs', 'src/atlas/data/organs/serce.json', '"quote": "', '"quote_usuniety": "', /textbook_consensus bez dosłownego cytatu/],
     // decyzja (l): cytat ze źródła zastrzeżonego (Clinical Methods, „all rights reserved”) wraca do danych produktu
+    // decyzja (k′): plansza z korą Brainder traci atrybucję autora w stopce
+    ['atlas_check_data.mjs', 'src/atlas/plates/mozg.ts', 'A. M. Winkler', 'A. M. Autor', /kora mózgu Brainder bez atrybucji/],
     ['atlas_check_data.mjs', 'src/atlas/data/organs/serce.json', '"quote": null', '"quote": "Anyone who has observed a specimen of venous blood"', /cytat przy źródle clinical_methods_cyanosis/],
   ];
   for (const [script, rel, from, to, expect] of cases) {

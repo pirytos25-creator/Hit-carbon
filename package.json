@@ -6,19 +6,23 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173 --open",
+    "prebuild": "node scripts/gen_credits.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "check:atlas": "node scripts/atlas_check_palette.ts && node scripts/atlas_check_projection.ts && node scripts/atlas_check_facts.mjs && node scripts/atlas_check_data.mjs && node scripts/atlas_check_change.mjs && node scripts/atlas_check_crlf_test.mjs",
     "atlas:migrate": "node scripts/atlas_migrate_facts.mjs",
     "check:atlas3d": "node scripts/atlas3d_check.mjs --selftest && node scripts/atlas3d_check.mjs",
-    "atlas:export3d": "node scripts/atlas3d_export.mjs"
+    "atlas:export3d": "node scripts/atlas3d_export.mjs",
+    "check:licencje": "node scripts/gen_credits.mjs --check && node scripts/check_licencje.mjs"
   },
   "dependencies": {
+    "@fontsource/figtree": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/noto-sans": "5.3.0",
     "@react-three/drei": "9.121.4",
     "@react-three/fiber": "8.17.10",
     "@react-three/postprocessing": "2.16.3",
-    "gsap": "3.12.5",
     "lucide-react": "0.468.0",
     "postprocessing": "6.36.3",
     "react": "18.3.1",
