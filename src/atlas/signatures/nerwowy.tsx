@@ -112,8 +112,17 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
     const s = view === 'back'
       ? [0.02 * tr.len, near('spinal_cord', 0.2), near('sciatic', 0.55), endArc]
       : [0.04 * tr.len, near('sciatic', 0.4), endArc];
-    return s.map((x) => Math.max(0, Math.min(endArc, x)));
-  }, [tr, anchorPts, view, endArc]);
+    // etap w wolnym polu kotwicy (np. kora tuż przy podpisie) przesuwamy do najbliższego widocznego punktu toru
+    const free = (x: number) => !anchorList.some((a) => { const p = at(tr, x); return Math.hypot(a[0] - p[0], a[1] - p[1]) < keepOut; });
+    return s.map((x0) => {
+      const x = Math.max(0, Math.min(endArc, x0));
+      for (let d = 0; d < tr.len; d += 2 * u) {
+        if (x + d <= endArc && free(x + d)) return x + d;
+        if (x - d >= 0 && free(x - d)) return x - d;
+      }
+      return x;
+    });
+  }, [tr, anchorPts, view, endArc, anchorList, keepOut, u]);
 
   const pulseRefs = useRef<(SVGImageElement | null)[]>([]);
   const flashRef = useRef<SVGImageElement | null>(null);
