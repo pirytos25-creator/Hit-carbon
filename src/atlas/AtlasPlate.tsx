@@ -401,6 +401,8 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
     }
     for (const f of flows3d?.flows ?? []) {
       if (f.states && !f.states.includes(state)) continue;
+      // M6 (propozycja krwionośnego): tor wyróżnika to dane jego animacji, nigdy strzałka – także gdy komponentu 2D jeszcze nie ma
+      if (content.signature?.flows.includes(f.id)) continue;
       for (const view of views) {
         const cam = anchors.views[view]?.camera;
         if (!cam || (f.views && !f.views.includes(view))) continue;
