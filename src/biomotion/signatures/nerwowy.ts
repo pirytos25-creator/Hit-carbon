@@ -27,7 +27,7 @@ import FACTS from '../../atlas/data/facts/nerwowy.json';
 // ---------------------------------------------------------------- reguła (wspólna z 2D)
 const SPEED_M_S = 0.8;
 const SPACING_SPRINT_M = 0.24;
-const SIGMA_M = 0.022; // połowa długości pakietu na rurze
+const SIGMA_M = 0.03; // połowa długości pakietu na rurze
 const FLASH_SEC = 0.4;
 const FLASH_LEN_M = 0.06; // końcowy odcinek nerwu, który błyska
 const CHECKED = new Set(['checked_agent', 'checked_human', 'checked']);
@@ -51,16 +51,20 @@ const F_REST = firstNumber(factValue(`${F_ID}.rest`)) ?? 8.5;
 /** Odstęp pakietów (m) dla state01 (0 spoczynek, 1 sprint). */
 export const impulseSpacingM = (state01: number) => (SPACING_SPRINT_M * F_SPRINT) / (F_REST + (F_SPRINT - F_REST) * state01);
 
-/** Struktury leżące na torach IMPULSU i promień, w jakim ich wierzchołki należą do toru (m). */
-const ON_TRACK: [string, number][] = [
-  ['za:Precentral gyrus.l', 0.03],
-  ['za:Medulla oblongata.l', 0.02],
-  ['za:Medulla oblongata.r', 0.02],
-  ['za:Spinal dura', 0.025],
-  ['za:Cauda equina', 0.02],
-  ['za:Sciatic nerve.r', 0.018],
-  ['za:Common fibular nerve.r', 0.015],
-  ['za:Deep fibular nerve.r', 0.015],
+/**
+ * Struktury leżące na torach IMPULSU: [meshId, promień przynależności do toru (m), pogrubienie kopii (m)].
+ * Pogrubienie: kopia rury jest odsunięta od osi toru, więc pakiet jest „koralikiem” na nerwie, widocznym także tam,
+ * gdzie rura ma na ekranie 2–3 px (całe ciało, 1440×900). Rdzeń i kora są szerokie, więc tylko o włos.
+ */
+const ON_TRACK: [string, number, number][] = [
+  ['za:Precentral gyrus.l', 0.03, 0.001],
+  ['za:Medulla oblongata.l', 0.02, 0.001],
+  ['za:Medulla oblongata.r', 0.02, 0.001],
+  ['za:Spinal dura', 0.025, 0.0015],
+  ['za:Cauda equina', 0.02, 0.003],
+  ['za:Sciatic nerve.r', 0.018, 0.003],
+  ['za:Common fibular nerve.r', 0.015, 0.0035],
+  ['za:Deep fibular nerve.r', 0.015, 0.0035],
 ];
 
 // ---------------------------------------------------------------- rzut na tor
@@ -71,8 +75,8 @@ function poly(points: THREE.Vector3[]): Poly {
   return { p: points, cum, len: cum[cum.length - 1] };
 }
 const _ab = new THREE.Vector3(), _ap = new THREE.Vector3();
-/** Najbliższy punkt toru: [długość wzdłuż toru, odległość]. */
-function project(pl: Poly, q: THREE.Vector3): [number, number] {
+/** Najbliższy punkt toru: [długość wzdłuż toru, odległość]; `foot` dostaje najbliższy punkt na osi toru. */
+function project(pl: Poly, q: THREE.Vector3, foot?: THREE.Vector3): [number, number] {
   let bs = 0, bd = Infinity;
   for (let i = 1; i < pl.p.length; i++) {
     const a = pl.p[i - 1];
@@ -80,7 +84,7 @@ function project(pl: Poly, q: THREE.Vector3): [number, number] {
     const l2 = _ab.lengthSq() || 1e-12;
     const t = Math.max(0, Math.min(1, _ap.subVectors(q, a).dot(_ab) / l2));
     const d = _ap.sub(_ab.multiplyScalar(t)).length();
-    if (d < bd) { bd = d; bs = pl.cum[i - 1] + t * Math.sqrt(l2); }
+    if (d < bd) { bd = d; bs = pl.cum[i - 1] + t * Math.sqrt(l2); foot?.copy(a).add(_ab); }
   }
   return [bs, bd];
 }
@@ -98,7 +102,8 @@ function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry |
   const pos: number[] = [], nor: number[] = [], arc: number[] = [];
   const inv = new THREE.Matrix4().copy(ctx.scene.matrixWorld).invert();
   const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
-  for (const [meshId, maxD] of ON_TRACK) {
+  const foot = new THREE.Vector3(), radial = new THREE.Vector3();
+  for (const [meshId, maxD, inflate] of ON_TRACK) {
     for (const { mesh, id } of meshRefs(ctx, meshId)) {
       const g = mesh.geometry;
       const P = g.getAttribute('position'), N = g.getAttribute('normal'), I = g.getAttribute('_id');
@@ -113,8 +118,9 @@ function buildOnTrack(ctx: Signature3DContext, pl: Poly): THREE.BufferGeometry |
         if (c !== undefined) return c;
         if (id >= 0 && I && Math.round(I.getX(k)) !== id) { cache.set(k, null); return null; }
         v.fromBufferAttribute(P, k).applyMatrix4(m);
-        const [s, d] = project(pl, v);
+        const [s, d] = project(pl, v, foot);
         if (d > maxD) { cache.set(k, null); return null; }
+        if (d > 1e-5) v.addScaledVector(radial.subVectors(v, foot).normalize(), inflate); // od osi toru na zewnątrz
         if (N) n.fromBufferAttribute(N, k).applyMatrix3(nm).normalize(); else n.set(0, 0, 1);
         c = [v.x, v.y, v.z, n.x, n.y, n.z, s, d];
         cache.set(k, c);
@@ -170,7 +176,7 @@ function pulseMaterial(core: THREE.Color, glow: THREE.Color) {
         k = max(k, uFlash * smoothstep(uEnd - uFlashLen, uEnd - uFlashLen * .3, vArc));
         if (k < .18) discard;                       // nieprzezroczyste: poza pakietem nic nie rysujemy
         float rim = .75 + .25 * abs(vN.z);          // lekka bryła rury
-        gl_FragColor = vec4(mix(uGlow, uCore, smoothstep(.55, .95, k)) * rim, 1.);
+        gl_FragColor = vec4(mix(uGlow, uCore, smoothstep(.4, .8, k)) * rim, 1.);
       }`,
     polygonOffset: true,
     polygonOffsetFactor: -2,
