@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SignatureProps2D } from './contract';
+import { PALETTE } from '../palette';
 import { DUTY, PERIOD_S, WHITE_MIX, byDegree, changedTrack, degreeAt, isRozdzialTrack } from '../../biomotion/signatures/krwionosny_rules';
 
 /**
@@ -36,7 +37,7 @@ const loadAnchors = () =>
     .catch(() => null));
 
 export default function KrwionosnySignature(props: SignatureProps2D) {
-  const { view, paths, anchorPts, unit, colors, state01, changeView, reducedMotion, project } = props;
+  const { view, paths, anchorPts, unit, state01, changeView, reducedMotion, project } = props;
   const [anch, setAnch] = useState<AnchorsLite | null>(null);
   useEffect(() => {
     let alive = true;
@@ -108,7 +109,9 @@ export default function KrwionosnySignature(props: SignatureProps2D) {
         const deg = degreeAt(t.id, state01);
         const dim = changeView && !changedTrack(t.id); // „Co się zmieniło”: bez zmiany stopnia = wygaszony
         const core = WAVE * byDegree(DUTY, deg); // dłuższy jasny pas = więcej krwi
-        const col = mixWhite(colors.flow(t.kind), byDegree(WHITE_MIX, deg));
+        // barwa: jasny wariant układu z palety (hex; colors.flow daje zmienną CSS, której nie da się rozjaśnić)
+        const hex = PALETTE.systems.find((x) => x.key === (t.kind === 'vein' ? 'vein' : 'artery'))?.light ?? '#F07A84';
+        const col = mixWhite(hex, byDegree(WHITE_MIX, deg));
         return (
           <path
             key={t.id}

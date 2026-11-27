@@ -49,7 +49,7 @@ const paths = flows.flows.filter((f) => sig.flows.includes(f.id)).map((f) => sig
 const bodyShot = shotFor(data.manifest.views.front.camera, data.manifest.views.front.resolution as [number, number], FOV, camera.aspect, 1.04);
 const thigh = paths.find((p) => p.id === 'artery_leg')!.points.reduce((b, p) => (Math.abs(p.y - 0.68) < Math.abs(b.y - 0.68) ? p : b));
 function placeCamera() {
-  const s = st.close ? { az: 18, el: 4, target: thigh.clone().add(new THREE.Vector3(0.004, 0, 0)), dist: 0.3 } : bodyShot;
+  const s = st.close ? { az: 62, el: 4, target: thigh.clone().add(new THREE.Vector3(0.004, 0, 0)), dist: 0.3 } : bodyShot;
   const a = (s.az * Math.PI) / 180, e = (s.el * Math.PI) / 180;
   camera.position.set(s.target.x + Math.sin(a) * Math.cos(e) * s.dist, s.target.y + Math.sin(e) * s.dist, s.target.z + Math.cos(a) * Math.cos(e) * s.dist);
   camera.lookAt(s.target);
@@ -117,28 +117,38 @@ addEventListener('keydown', (ev) => {
 
 const gl = renderer.getContext();
 const px = new Uint8Array(4);
-/** Pomiar (jak __atlas3dBench): n klatek renderu z readPixels (koniec pracy GPU), z wyróżnikiem i bez. */
-async function bench(n = 200) {
-  const run = (withSig: boolean) => {
-    sigGroup.visible = withSig;
-    renderer.render(scene, camera);
+/**
+ * Pomiar (jak __atlas3dBench: render + readPixels, czyli koniec pracy GPU), odporny na szum współdzielonej karty:
+ * naprzemienne serie po `n` klatek, mediana. (1) cała klatka z wyróżnikiem i bez; (2) sam wyróżnik: scena z samą
+ * grupą wyróżnika wobec pustej sceny (górna granica kosztu, bo bez zasłaniania przez ciało).
+ */
+const median = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+async function bench(n = 30, rounds = 9) {
+  const timeIt = (fn: () => void) => {
+    fn();
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
     const t0 = performance.now();
-    for (let i = 0; i < n; i++) {
-      frame(1 / 60);
-      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
-    }
+    for (let i = 0; i < n; i++) { fn(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
     return (performance.now() - t0) / n;
   };
-  const a = [run(false), run(true), run(false), run(true)];
-  sigGroup.visible = true;
-  const without = (a[0] + a[2]) / 2, withS = (a[1] + a[3]) / 2;
-  const info = (gl.getExtension('WEBGL_debug_renderer_info') as { UNMASKED_RENDERER_WEBGL: number } | null);
+  const sigScene = new THREE.Scene(), empty = new THREE.Scene();
+  const W: number[] = [], WO: number[] = [], S: number[] = [], E: number[] = [];
+  for (let r = 0; r < rounds; r++) {
+    sigGroup.visible = false; WO.push(timeIt(() => frame(1 / 60)));
+    sigGroup.visible = true; W.push(timeIt(() => frame(1 / 60)));
+    sigScene.add(sigGroup); S.push(timeIt(() => renderer.render(sigScene, camera)));
+    scene.add(sigGroup); E.push(timeIt(() => renderer.render(empty, camera)));
+    await new Promise((res) => setTimeout(res, 30));
+  }
+  const info = gl.getExtension('WEBGL_debug_renderer_info') as { UNMASKED_RENDERER_WEBGL: number } | null;
+  renderer.render(scene, camera);
   return {
     gpu: info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'nieznany',
     size: [innerWidth, innerHeight], quality, close: st.close, state01: st.s,
-    msFrameWithout: +without.toFixed(3), msFrameWith: +withS.toFixed(3), msSignature: +(withS - without).toFixed(3),
-    fpsWith: +(1000 / withS).toFixed(1), tris: renderer.info.render.triangles, calls: renderer.info.render.calls,
+    msFrameWithout: +median(WO).toFixed(2), msFrameWith: +median(W).toFixed(2), fpsWith: +(1000 / median(W)).toFixed(1),
+    msSignatureOnly: +(median(S) - median(E)).toFixed(3), msEmpty: +median(E).toFixed(2),
+    spreadWith: [+Math.min(...W).toFixed(1), +Math.max(...W).toFixed(1)],
+    tris: renderer.info.render.triangles, calls: renderer.info.render.calls,
   };
 }
 Object.assign(window, {

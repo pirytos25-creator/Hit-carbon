@@ -7,7 +7,7 @@
  *   High: ten sam wzór z prawdziwą przezroczystością (miękkie zbocza).
  * Zbliżenie (kamera bliżej niż CLOSE_M od toru): strumień na tym torze gaśnie, a w jego miejscu płyną KRWINKI 3D
  *   (profil Evansa–Funga, średnica ok. 6,6 mm: powiększone ok. 900×, chip „powiększone”), na odcinku ±0,25 m wokół
- *   kamery. Low: pula 500, High: 4000; gęstość widocznych 1× / 2× / 4× wg stopnia; prędkość z przekroju (v ~ 1/r²).
+ *   kamery. Low: pula 500, High: 4000 (na wszystkie tory w kadrze); gęstość widocznych 1× / 2× / 4× wg stopnia; prędkość z przekroju (v ~ 1/r²).
  *   Ścianę naczynia w zbliżeniu dithernuje odbiorca (stan struktury: alfa < 1); siatki do tego: ROZDZIAL_WALLS.
  * Zmienna (test zmiennej): stopień przepływu na torze → tempo i jasność wzoru (i gęstość krwinek). Nic więcej się
  * nie zmienia. Pauza / prefers-reduced-motion: stopklatka (faza stoi, stopień widać po jasności i długości pasa).
@@ -139,7 +139,9 @@ interface Track {
 
 export const createSignature3D: CreateSignature3D = (ctx) => {
   const low = ctx.quality === 'Low' || ctx.tier.vesselTransparency === 'dither';
-  const pool = low ? 500 : 4000;
+  // pula krwinek na całe zbliżenie (spec.: Low ok. 500, High 3–5 tys.); dzielona między tory w kadrze (tętnica i żyła)
+  const poolTotal = low ? 500 : 4000;
+  const pool = poolTotal / 2;
   const group = new THREE.Group();
   group.name = 'signature:ROZDZIAL';
   ctx.scene.add(group);
@@ -211,7 +213,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   let curState = 0;
   // Gęstość 1×/2×/4×: instancja i jest widoczna, gdy keep[i] < gęstość (rozproszenie złotym podziałem, bez skupisk).
   const keep = Float32Array.from({ length: pool }, (_, i) => (i * 0.6180339887) % 1);
-  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  const tmpM = new THREE.Matrix4();
 
   const handle: Signature3DHandle = {
     update(frame: Signature3DFrame) {
@@ -246,8 +248,15 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
           bioFrame.beatPhase = frame.beatPhase;
           fp.advance(bioFrame);
           fp.write(ctx.camera);
+          // gęstość 1×/2×/4×: widoczne instancje przesunięte na początek, rysowane tylko one (mesh.count)
           const density = byDegree(CELL_DENSITY, deg) * on;
-          for (let i = 0; i < t.cells.pool; i++) if (keep[i] >= density) fp.mesh.setMatrixAt(i, zero);
+          let k = 0;
+          for (let i = 0; i < t.cells.pool; i++) {
+            if (keep[i] >= density) continue;
+            if (k !== i) { fp.mesh.getMatrixAt(i, tmpM); fp.mesh.setMatrixAt(k, tmpM); }
+            k++;
+          }
+          fp.mesh.count = Math.max(1, k);
         }
       }
     },
