@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PATROL 3D: stanowisko testowe</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #070b14; overflow: hidden; font: 14px system-ui, sans-serif; color: #e6ecf5; }
+    canvas { display: block; }
+    #hud { position: fixed; left: 12px; top: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(13, 21, 38, 0.9); }
+    #chips { position: fixed; right: 12px; top: 12px; display: flex; gap: 6px; }
+    #chips span { padding: 3px 9px; border-radius: 999px; background: rgba(13, 21, 38, 0.9); color: #e6ecf5; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div id="hud">ładowanie…</div>
+  <div id="chips"></div>
+  <script type="module" src="./limfatyczny.ts"></script>
+</body>
+</html>
