@@ -4,7 +4,7 @@
  *
  * Jeden ruch w pętli: KOMÓRKI NK krążą z krwią po torze blood_trunk (aorta w dół, żyła główna dolna w górę).
  *  - Kształt: kulka z ciemniejszym jądrem (cieniowanie w shaderze: jądro tam, gdzie powierzchnia patrzy na kamerę),
- *    promień 6,5 mm, czyli powiększona ok. 1300× (komórka NK ma ok. 10 µm): chip „powiększone”.
+ *    promień 8 mm, czyli powiększona ok. 1600× (komórka NK ma ok. 10 µm): chip „powiększone”.
  *  - „Koralik przy ścianie” (wniosek M6 pkt 4): komórka jedzie po stronie naczynia zwróconej do kamery, o promień
  *    naczynia od osi toru, więc nie znika w nieprzezroczystej ścianie aorty ani żyły głównej.
  *  - Test zmiennej: zmienia się tylko liczba widocznych komórek, 1× → ok. 2,8× (pula Low 100, High 400; widocznych
@@ -22,7 +22,7 @@ import type { CreateSignature3D, Signature3DContext, Signature3DFrame, Signature
 import { cellU, cellVisibility, keepThreshold, nkDensity } from './limfatyczny_rules';
 
 const TRACK = 'blood_trunk';
-const CELL_R = 0.0065;
+const CELL_R = 0.008;
 /** Promień dużych naczyń tułowia (aorta, żyła główna dolna; krzywe Z-Anatomy ok. 10–12 mm). */
 const VESSEL_R = 0.011;
 
@@ -46,11 +46,12 @@ const FS = /* glsl */ `
     vec3 n = normalize(vN);
     float facing = max(0.0, dot(n, vV));
     // jądro: ciemniejsza plama na środku tarczy widzianej z kamery (komórka półprzejrzysta w atlasie, tu bez blendingu)
-    float nuc = smoothstep(0.72, 0.86, facing);
+    // jądro mniejsze niż połowa tarczy (w ujęciu całego ciała komórka ma kilka pikseli: ciało musi dominować)
+    float nuc = 0.8 * smoothstep(0.88, 0.96, facing);
     vec3 L = normalize(vec3(-0.35, 0.55, 0.75));
-    float lam = 0.45 + 0.55 * max(0.0, dot(n, L));
-    vec3 body = mix(uBody, uLight, 0.35 * pow(1.0 - facing, 2.0)); // jaśniejszy brzeg (objętość)
-    vec3 c = mix(body * lam, uNucleus * (0.7 + 0.3 * lam), nuc);
+    float lam = 0.6 + 0.4 * max(0.0, dot(n, L));
+    vec3 body = mix(uBody, uLight, 0.25 + 0.45 * pow(1.0 - facing, 2.0)); // jaśniejszy brzeg (objętość)
+    vec3 c = mix(body * lam, uNucleus * (0.75 + 0.25 * lam), nuc);
     float spec = uSpec * pow(max(0.0, dot(reflect(-L, n), vV)), 24.0);
     gl_FragColor = vec4(c + spec, 1.0);
   }`;
