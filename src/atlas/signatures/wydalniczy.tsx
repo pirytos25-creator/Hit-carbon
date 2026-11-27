@@ -93,7 +93,8 @@ export default function WydalniczyFiltr({ paths, anchorPts, unit, state01, reduc
   }, [byId]);
 
   const anchorList = useMemo(() => Object.values(anchorPts), [anchorPts]);
-  const R = { rbc: 5 * u, drop: 3.6 * u };
+  // kropla wyraźnie większa od kropek akwaporyn na kanaliku zbiorczym (render), żeby ich nie mylić
+  const R = { rbc: 5 * u, drop: 5.2 * u };
   const keepOut = 14 * u;
   const hidden = (p: Pt, r: number) => anchorList.some((a) => Math.hypot(a[0] - p[0], a[1] - p[1]) < keepOut + r * 0.6);
 

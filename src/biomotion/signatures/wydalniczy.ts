@@ -13,7 +13,7 @@
  * więc nie giną w nieprzezroczystej ścianie tętnicy, żyły nerkowej ani kanalika i nie prześwitują od tyłu.
  * Przesunięcie liczy się co klatkę z kierunku kamery (pozycja siatki instancji), bez przebudowy torów.
  *
- * Budżet: Low ≤ 200 krwinek w ciele i ≤ 100 cząstek w zbliżeniu (Lambert, nieprzezroczyste, LOD krwinki z tierParams),
+ * Budżet: Low 160 krwinek w ciele (≤ 200) i ≤ 100 cząstek w zbliżeniu (Lambert, nieprzezroczyste, LOD krwinki z tierParams),
  * High ≤ 800 / ≤ 400 (Standard). Bez półprzezroczystości na żadnym poziomie.
  * Test zmiennej: przy zmianie state01 zmienia się tylko liczba widocznych krwinek (mesh.count). Pauza / reduced motion:
  * stopklatka (krwinki stoją, krople zatrzymane w drodze powrotnej).
@@ -86,12 +86,14 @@ function dense(points: THREE.Vector3[], step: number) {
 
 export const createSignature3D: CreateSignature3D = (ctx) => {
   const low = ctx.quality === 'Low' || ctx.tier.vesselTransparency === 'dither';
-  const POOL = { body: low ? 100 : 400, nephronCells: low ? 40 : 160, drops: low ? 60 : 240 };
+  // Low: pula 80 na tor (160 krwinek w ciele) i krwinka uproszczona (6 × 10 = 120 trójkątów; w ujęciu ciała ma kilka pikseli),
+  // bo pomiar M7 (Intel UHD) z LOD tierParams [10,14] i pulą 100 dawał ok. 1,4 ms GPU (budżet 1 ms)
+  const POOL = { body: low ? 80 : 400, nephronCells: low ? 40 : 160, drops: low ? 60 : 240 };
   const group = new THREE.Group();
   group.name = 'signature:FILTR';
   ctx.scene.add(group);
   const bioFrame = createBioFrame();
-  const geoBody = createErythrocyteGeometry(RBC_R_BODY, ...ctx.tier.erythrocyteLod);
+  const geoBody = low ? createErythrocyteGeometry(RBC_R_BODY, 6, 10) : createErythrocyteGeometry(RBC_R_BODY, ...ctx.tier.erythrocyteLod);
   const geoNephron = createErythrocyteGeometry(RBC_R_NEPHRON, ...ctx.tier.erythrocyteLod);
   const geoDrop = createDropletGeometry(DROP_R, low ? 1 : 2);
   const rbcColor = ctx.color('#D93240');
