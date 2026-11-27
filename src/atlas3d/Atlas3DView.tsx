@@ -14,6 +14,7 @@ import { usePrefersReducedMotion } from '../atlas/AtlasPlate';
 import { disposeFiles, loadAtlasData, loadFiles, MissingDataError } from './engine';
 import { Controller, FOV, KEY_VIEWS, type Mode } from './controller';
 import './atlas3d.css';
+import { entriesFor } from '../organs/entries';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -186,10 +187,10 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
               ))}
             </div>
           )}
-          {system === 'krwionosny' && onOpenOrgan && mode.kind === 'main' && (
-            <button type="button" className={`${btn} bg-slate-800 text-slate-100 hover:bg-slate-700`} disabled={diving}
-              onClick={() => openOrgan('serce')} title="Wejdź do gabloty serca (albo kliknij serce na modelu)">Gablota: serce ›</button>
-          )}
+          {onOpenOrgan && mode.kind === 'main' && entriesFor(system).map((en) => (
+            <button key={en.organ} type="button" className={`${btn} bg-slate-800 text-slate-100 hover:bg-slate-700`} disabled={diving}
+              onClick={() => openOrgan(en.organ)} title={`Wejdź do gabloty (albo kliknij narząd na modelu): ${en.labelPl}`}>Gablota: {en.labelPl} ›</button>
+          ))}
           <span className="atlas3d-hint">
             {mode.kind === 'detail' && hiddenN > 0
               ? `Część tego zbliżenia (${hiddenN} ${hiddenN === 1 ? 'podpis' : hiddenN < 5 ? 'podpisy' : 'podpisów'}, np. włókna i cząsteczki) jest tylko na planszy 2D.`
@@ -215,6 +216,7 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
       {ctrl && (
         <p className="atlas3d-lic">
           Modele: Z-Anatomy (CC BY-SA 4.0){ctrl.data.manifest.files.some((f) => f.path.includes('hra_')) ? ', HuBMAP / NIH Visible Human (CC BY 4.0)' : ''}; zmienione (uproszczenie siatek, scalenie).
+          {[...new Set(ctrl.data.manifest.files.flatMap((f) => f.credits ?? []))].map((c) => <span key={c}> {c}.</span>)}
         </p>
       )}
     </div>

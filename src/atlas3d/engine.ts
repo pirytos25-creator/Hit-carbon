@@ -18,7 +18,7 @@ export type { Shot };
 // ---------------------------------------------------------------- typy kontraktu
 export type Vec3 = [number, number, number];
 export interface Cam3 { direction: string | number[]; center: number[]; right: number[]; up: number[]; orthoScale: number }
-export interface ManifestFile { path: string; license: string; attribution: string; frame: 'body' | 'staging'; bytes: number; tris: number; shared?: boolean }
+export interface ManifestFile { path: string; license: string; attribution: string; /** dodatkowe atrybucje (np. kora Brainder) */ credits?: string[]; frame: 'body' | 'staging'; bytes: number; tris: number; shared?: boolean }
 export interface Manifest {
   plate: string;
   /** Karta bez stanów (anchors.json planszy: "card": true), jak AtlasApp.isCard. */

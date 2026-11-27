@@ -12,6 +12,7 @@ import {
   type AtlasData, type LoadedFile, type Flow3,
 } from './engine';
 import { SignatureHost } from './signatureHost';
+import { entriesFor } from '../organs/entries';
 
 export const FOV = 16;
 const PENDING = 'opis czeka na sprawdzenie źródła';
@@ -306,7 +307,7 @@ export class Controller {
   }
 
   // ------------------------------------------------ gabloty narządów (M5)
-  /** Narząd pod pikselem (kliknięcie): promień na siatki, ID struktury z wierzchołka. Na razie: serce. */
+  /** Narząd pod pikselem (kliknięcie): promień na siatki, ID struktury z wierzchołka; narządy z src/organs/entries.ts. */
   organAt(x: number, y: number): string | null {
     const el = this.host;
     const ndc = new THREE.Vector2((x / el.clientWidth) * 2 - 1, -(y / el.clientHeight) * 2 + 1);
@@ -321,14 +322,15 @@ export class Controller {
       const id = Math.round(idAttr.getX(h.face.a));
       if (f.state.getAlpha(id) < 0.5) continue; // struktury przygaszone (np. sylwetka) nie zasłaniają
       const meshId = f.ids[id - 1] ?? '';
-      return meshId.startsWith('hra:VH_M_Heart.glb/') ? 'serce' : null;
+      return entriesFor(this.content.id).find((en) => en.meshMatch(meshId))?.organ ?? null;
     }
     return null;
   }
 
   /** Punkt narządu w scenie: środek jego siatek (z wierzchołków, raz). */
   private organCenter(organ: string): THREE.Vector3 | null {
-    if (organ !== 'serce') return null;
+    const entry = entriesFor(this.content.id).find((en) => en.organ === organ);
+    if (!entry) return null;
     const box = new THREE.Box3(), v = new THREE.Vector3();
     for (const f of this.files) for (const m of f.meshes) {
       const idAttr = m.geometry.getAttribute('_id'), pos = m.geometry.getAttribute('position');
@@ -336,7 +338,7 @@ export class Controller {
       m.updateWorldMatrix(true, false);
       for (let i = 0; i < pos.count; i += 7) {
         const meshId = f.ids[Math.round(idAttr.getX(i)) - 1] ?? '';
-        if (meshId.startsWith('hra:VH_M_Heart.glb/')) box.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
+        if (entry.meshMatch(meshId)) box.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
       }
     }
     return box.isEmpty() ? null : box.getCenter(new THREE.Vector3());
@@ -348,12 +350,14 @@ export class Controller {
    * Serce w widoku krwionośnym to ten sam plik HuBMAP co w gablocie, więc nie ma podmiany modelu.
    */
   startDive(organ: string, onDone: (organ: string) => void) {
+    if (!this.rail) return false; // scena jeszcze niepodpięta (przycisk kliknięty przed pierwszą klatką)
     const c = this.organCenter(organ);
     if (!c || this.dive) return false;
     const alpha0 = new Map<LoadedFile, Float32Array>();
     for (const f of this.files) alpha0.set(f, Float32Array.from({ length: f.ids.length + 1 }, (_, id) => f.state.getAlpha(id)));
     this.dive = { organ, t: 0, dir: 1, alpha0, onDone };
-    this.rail.go({ az: 0, el: 0, target: c, dist: 0.62 }, this.reduced ? 0 : 1.2);
+    const en = entriesFor(this.content.id).find((x) => x.organ === organ);
+    this.rail.go({ az: en?.diveAz ?? 0, el: 0, target: c, dist: en?.diveDist ?? 0.62 }, this.reduced ? 0 : 1.2);
     return true;
   }
 
@@ -381,10 +385,11 @@ export class Controller {
     if (!d) return;
     d.t = Math.min(1, Math.max(0, d.t + d.dir * (this.reduced ? 1 : dt / 1.2)));
     const e = d.t * d.t * (3 - 2 * d.t);
+    const entry = entriesFor(this.content.id).find((en) => en.organ === d.organ);
     for (const [f, a] of d.alpha0) {
       for (let id = 1; id < a.length; id++) {
-        const heart = (f.ids[id - 1] ?? '').startsWith('hra:VH_M_Heart.glb/');
-        f.state.setAlpha(id, heart ? a[id] : a[id] * (1 - e));
+        const keep = !!entry?.meshMatch(f.ids[id - 1] ?? '');
+        f.state.setAlpha(id, keep ? a[id] : a[id] * (1 - e));
       }
       f.state.commit();
     }
