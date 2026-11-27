@@ -456,6 +456,11 @@ A = {
     "femoral_head": {"point": femoral_head("r"), "views": ["side"]},
     "calcaneus": {"objects": ["Calcaneus.r"], "views": ["side"]},
     "talus": {"objects": ["Talus.r"], "views": ["side"]},
+    # M6 (wyróżnik KONSTRUKCJA): osie stawów nogi podporowej. Bez podpisów: to węzły fali obciążenia
+    # (stopa → staw skokowy → kolano → biodro → kość krzyżowa), te same punkty co tor load_path_r.
+    "ankle_axis": {"point": center("Talus.r"), "views": ["front", "side"]},
+    "knee_axis": {"point": knee_center("r"), "views": ["front", "side"]},
+    "hip_axis": {"point": femoral_head("r"), "views": ["front", "side"]},
 }
 missing = [k for k, a in A.items() for n in a.get("objects", []) if n not in bpy.data.objects]
 if missing:
