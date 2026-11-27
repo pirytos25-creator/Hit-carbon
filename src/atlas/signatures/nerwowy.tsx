@@ -181,7 +181,8 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
   const sprintOn = state01 >= 0.5;
   const lines = changeView ? [...counterLines(REST), '→', ...counterLines(SPRINT)] : counterLines(sprintOn ? SPRINT : REST);
   const fs = 13 * u;
-  const boxW = 128 * u;
+  // tło licznika na całą długość tekstu (czcionka mono: ok. 0,62 em na znak) + marginesy (§5a: własne tło ≥ 85%)
+  const boxW = Math.max(...lines.map((t) => t.length), 4) * fs * 0.62 + 20 * u;
   const boxH = (lines.length * 1.25 + 1.6) * fs;
   const bx = side > 0 ? end[0] + 22 * u : end[0] - 22 * u - boxW;
   const by = end[1] - boxH - 18 * u;
