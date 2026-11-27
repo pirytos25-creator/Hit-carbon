@@ -2,8 +2,9 @@
  * Gablota narządu (M5): serce. Montaż w AtlasApp (integrator): OrganViewProps {organ, system, state, level, onClose}.
  * Rama wg karty Reżysera i decyzji Dyrygenta: pasek „Atlas › układ › narząd” + cel lekcji, przełącznik momentu pod sceną,
  * „Jak czytać” w lewym dolnym rogu, zakładki panelu Zwiedzaj · Jak to działa · Sprawdź się.
- * Treść WYŁĄCZNIE z danych: organPanel('serce', level) (fakty sprawdzone, „Wiedza podręcznikowa”) i metryki planszy
- * krwionośnej z bramką isShown. Brak faktu = puste pole, nie tekst w kodzie.
+ * Treść WYŁĄCZNIE z danych: organPanel('serce', level) (fakty sprawdzone, „Wiedza podręcznikowa”), metryki planszy
+ * krwionośnej z bramką isShown oraz organLesson (cel, tytuły kroków, pytania; pole `lesson` w danych narządu).
+ * Brak sprawdzonego wpisu = puste pole, nie tekst w kodzie (także bez zdań roboczych typu „czeka na fakt”).
  */
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { OrganViewProps } from '../atlas/AtlasApp';
@@ -14,6 +15,7 @@ import type { AtlasMetric, AtlasState } from '../atlas/types';
 import { usePrefersReducedMotion } from '../atlas/AtlasPlate';
 import { stepDurationSec } from '../biomotion';
 import { OrganScene } from './OrganScene';
+import { organLesson, type LessonQuiz } from './lesson';
 import { HEART_PARTS, PART_NAME_PL, SCHEMATIC_PARTS, sceneKeyOfPanelPart, type HeartPart } from './heartParts';
 import './organs.css';
 
@@ -27,7 +29,8 @@ function metric(id: string): AtlasMetric | null {
 const firstNumber = (s: string | undefined) => { const m = s?.replace(',', '.').match(/(\d+(\.\d+)?)/); return m ? parseFloat(m[1]) : null; };
 
 interface Step {
-  title: string;
+  /** ID kroku; tytuł z danych: lesson.steps[id].titlePl */
+  id: string;
   /** ID faktów (organ_function) z danych; podpis = ich tekst */
   facts: string[];
   /** metryki planszy krwionośnej (liczba-bohater) */
@@ -40,24 +43,20 @@ interface Step {
 
 /** Scenariusz Reżysera (M5_SCENARIUSZ_SERCA.md): 1 nowy ruch na krok, najwyżej 3 naraz, kamera tylko między krokami. */
 const STEPS: Step[] = [
-  { title: 'Dwie połowy, dwie drogi', facts: ['serce.funkcja.prawa_pluca_lewa_cialo'], shot: 'przekroj',
+  { id: 'dwie_drogi', facts: ['serce.funkcja.prawa_pluca_lewa_cialo'], shot: 'przekroj',
     flags: { flow: true, flowFrozen: false, valves: false, contraction: false, impulse: false } },
-  { title: 'Zastawki: tylko w jedną stronę', facts: ['serce.funkcja.zastawki_kierunek'], shot: 'przekroj',
+  { id: 'zastawki', facts: ['serce.funkcja.zastawki_kierunek'], shot: 'przekroj',
     flags: { flow: true, flowFrozen: false, valves: true, contraction: false, impulse: false } },
-  { title: 'Skurcz: przedsionki, potem komory', facts: ['serce.funkcja.kolejnosc_cyklu'], shot: 'przekroj',
+  { id: 'kolejnosc_skurczu', facts: ['serce.funkcja.kolejnosc_cyklu'], shot: 'przekroj',
     flags: { flow: true, flowFrozen: false, valves: true, contraction: true, impulse: false } },
-  { title: 'Automatyzm serca', facts: ['serce.funkcja.automatyzm', 'serce.funkcja.wezel_sa_rozrusznik'], shot: 'przedsionek',
+  { id: 'automatyzm', facts: ['serce.funkcja.automatyzm', 'serce.funkcja.wezel_sa_rozrusznik'], shot: 'przedsionek',
     flags: { flow: true, flowFrozen: true, valves: true, contraction: true, impulse: true } },
-  { title: 'Sprint: szybciej i mocniej', facts: ['serce.funkcja.automatyzm_regulacja'], metrics: ['krwionosny.metric.tetno_hr', 'krwionosny.metric.objetosc_wyrzutowa', 'krwionosny.metric.rzut_serca'],
+  { id: 'sprint', facts: ['serce.funkcja.automatyzm_regulacja'], metrics: ['krwionosny.metric.tetno_hr', 'krwionosny.metric.objetosc_wyrzutowa', 'krwionosny.metric.rzut_serca'],
     shot: 'przekroj', sprint: true, flags: { flow: true, flowFrozen: false, valves: true, contraction: true, impulse: false } },
-  { title: 'Dokąd płynie ta krew', facts: [], metrics: ['krwionosny.metric.udzial_miesni_w_przeplywie_krwi'], shot: 'przekroj', sprint: true, exit: true,
+  { id: 'dokad_plynie', facts: [], metrics: ['krwionosny.metric.udzial_miesni_w_przeplywie_krwi'], shot: 'przekroj', sprint: true, exit: true,
     flags: { flow: true, flowFrozen: false, valves: true, contraction: true, impulse: false } },
 ];
 
-const QUIZ = [
-  { q: 'Wskaż komorę, która pompuje krew do całego ciała.', answer: 'left_ventricle' as HeartPart, fact: 'serce.role.left_ventricle' },
-  { q: 'Wskaż zastawkę, przez którą krew wypływa do aorty.', answer: 'aortic_valve' as HeartPart, fact: 'serce.role.aortic_valve' },
-];
 
 type Tab = 'zwiedzaj' | 'film' | 'quiz';
 
@@ -81,6 +80,9 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
 
   const panel = useMemo(() => organPanel(organ, level), [organ, level]);
+  const lesson = useMemo(() => organLesson(organ), [organ]);
+  // pytania: tylko sprawdzone i takie, które da się zadać (część jest w scenie, metryka jest pokazywana)
+  const QUIZ = useMemo(() => lesson.quiz.filter((q) => q.kind === 'pick_part' ? (HEART_PARTS as readonly string[]).includes(q.answerPart) : !!metric(q.metricId)), [lesson]);
   const factById = useMemo(() => new Map<string, OrganPanelItem>([...panel.parts, ...panel.functions].map((f) => [f.id, f])), [panel]);
   const partsByKey = useMemo(() => {
     const m = new Map<HeartPart, OrganPanelItem[]>();
@@ -149,12 +151,14 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
   }, [tab, step, cut, status]);
 
   // automatyczne kroki filmu (pauza ręczna; przy reduced-motion bez automatu)
-  const caption = useMemo(() => STEPS[step].facts.map((id) => factById.get(id)?.text).filter(Boolean).join(' '), [step, factById]);
+  const captionFacts = useMemo(() => STEPS[step].facts.map((id) => factById.get(id)).filter((f): f is OrganPanelItem => !!f), [step, factById]);
+  const caption = captionFacts.map((f) => f.text).join(' ');
+  const captionBadge = captionFacts.find((f) => f.badge)?.badge ?? null;
   useEffect(() => {
     if (tab !== 'film' || !stepPlaying || reduced || paused || step >= STEPS.length - 1) return;
-    const t = setTimeout(() => setStep((s) => Math.min(STEPS.length - 1, s + 1)), stepDurationSec(caption || STEPS[step].title) * 1000);
+    const t = setTimeout(() => setStep((s) => Math.min(STEPS.length - 1, s + 1)), stepDurationSec(caption || lesson.stepTitle(STEPS[step].id) || '') * 1000);
     return () => clearTimeout(t);
-  }, [tab, step, stepPlaying, reduced, paused, caption]);
+  }, [tab, step, stepPlaying, reduced, paused, caption, lesson]);
 
   // ------------------------------------------------------------------ wskaźnik
   const pickAt = (e: React.PointerEvent) => {
@@ -179,9 +183,11 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
   const onClickScene = (e: React.PointerEvent) => {
     const h = pickAt(e);
     if (!h?.part) return;
-    if (tab === 'quiz' && quizIdx < QUIZ.length) {
-      setQuizResult({ ok: h.part === QUIZ[quizIdx].answer, picked: h.part });
-      setSelected(QUIZ[quizIdx].answer);
+    const q = QUIZ[quizIdx];
+    if (tab === 'quiz' && q?.kind === 'pick_part') {
+      if (quizResult) return;
+      setQuizResult({ ok: h.part === q.answerPart, picked: h.part });
+      setSelected(q.answerPart as HeartPart);
       return;
     }
     setSelected(h.part);
@@ -225,14 +231,15 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
   const shownMetrics = (tab === 'film' ? st.metrics ?? [] : []).map((id) => metric(id)).filter((m): m is AtlasMetric => !!m);
   const chips = ['krwinki powiększone', 'schemat · bez skali', ...((tab !== 'film' || st.flags.contraction) ? ['ruch poglądowy'] : [])];
   const selTexts = selected ? partsByKey.get(selected) ?? [] : [];
-  const quiz = QUIZ[quizIdx];
+  const quiz: LessonQuiz | undefined = QUIZ[quizIdx];
+  const nextQuiz = () => { setQuizResult(null); setSelected(null); setQuizIdx((i) => (i + 1 < QUIZ.length ? i + 1 : 0)); };
 
   return (
     <div ref={rootRef} className="organ-root" role="application" tabIndex={0} onKeyDown={onKey}
       aria-label="Gablota: serce. Przeciągnij, aby obrócić; strzałki obracają, + i − przybliżają, 1–4 ujęcia, Tab wybiera części, Esc wraca do widoku 3D.">
       <div className="organ-top">
         <span className="organ-crumb">Atlas › Krwionośny › <b>Serce</b></span>
-        <span className="organ-goal">Jak serce pompuje krew?</span>
+        {lesson.goal && <span className="organ-goal">{lesson.goal}</span>}
         <span className="organ-chip">Podstawowy</span>
         <button type="button" className="organ-btn organ-back" onClick={onClose}>← Wróć do widoku 3D</button>
       </div>
@@ -279,7 +286,7 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
 
       <aside className="organ-panel" aria-label="Panel gabloty">
         <div className="organ-tabs" role="tablist">
-          {([['zwiedzaj', 'Zwiedzaj'], ['film', 'Jak to działa'], ['quiz', 'Sprawdź się']] as const).map(([k, l]) => (
+          {([['zwiedzaj', 'Zwiedzaj'], ['film', 'Jak to działa'], ['quiz', 'Sprawdź się']] as const).filter(([k]) => k !== 'quiz' || QUIZ.length > 0).map(([k, l]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); if (k === 'film') { setStep(0); setStepPlaying(!reduced); } }}>{l}</button>
           ))}
         </div>
@@ -292,7 +299,7 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
                 {SCHEMATIC_PARTS.has(selected) && <p className="organ-chip">schemat · bez skali</p>}
                 {selTexts.length ? selTexts.map((f) => (
                   <p key={f.id}>{f.text} {f.badge && <span className="organ-badge">{f.badge}</span>}</p>
-                )) : <p className="organ-small">Opis tej części jeszcze czeka na sprawdzony fakt.</p>}
+                )) : null}
                 <button type="button" className="organ-btn" onClick={() => setSelected(null)}>Odznacz</button>
               </>
             ) : <p className="organ-small">Najedź na część serca albo ją kliknij. Tab przechodzi po częściach.</p>}
@@ -307,8 +314,8 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
         {tab === 'film' && (
           <div className="organ-body" aria-live="polite">
             <p className="organ-small">Krok {step + 1} z {STEPS.length}</p>
-            <h3>{st.title}</h3>
-            {caption && <p>{caption} <span className="organ-badge">Wiedza podręcznikowa</span></p>}
+            {lesson.stepTitle(st.id) && <h3>{lesson.stepTitle(st.id)}</h3>}
+            {caption && <p>{caption} {captionBadge && <span className="organ-badge">{captionBadge}</span>}</p>}
             {shownMetrics.map((m) => (
               <div key={m.id} className="organ-metric">
                 <span>{m.labelPl}</span>
@@ -326,38 +333,38 @@ export default function OrganView({ organ, state, level, onClose, onReady }: Org
           </div>
         )}
 
-        {tab === 'quiz' && (
+        {tab === 'quiz' && quiz && (
           <div className="organ-body" aria-live="polite">
-            {quizIdx < QUIZ.length ? (
+            <p className="organ-small">Pytanie {quizIdx + 1} z {QUIZ.length}</p>
+            <h3>{quiz.questionPl}</h3>
+            {quiz.kind === 'pick_part' ? (
               <>
-                <h3>{quiz.q}</h3>
                 <p className="organ-small">Kliknij część na modelu.</p>
                 {quizResult && (
                   <div className={`organ-answer ${quizResult.ok ? 'ok' : 'bad'}`}>
                     <b>{quizResult.ok ? 'Dobrze.' : `To jest: ${PART_NAME_PL[quizResult.picked as HeartPart]}.`}</b>
-                    {factById.get(quiz.fact) && <p>{factById.get(quiz.fact)!.text}</p>}
-                    <button type="button" className="organ-btn" onClick={() => { setQuizResult(null); setSelected(null); setQuizIdx((i) => i + 1); }}>Następne pytanie</button>
+                    {quiz.factId && factById.get(quiz.factId) && <p>{factById.get(quiz.factId)!.text}</p>}
+                    <button type="button" className="organ-btn" onClick={nextQuiz}>{quizIdx + 1 < QUIZ.length ? 'Następne pytanie' : 'Od początku'}</button>
                   </div>
                 )}
               </>
             ) : (() => {
-              const m = metric('krwionosny.metric.objetosc_wyrzutowa');
-              const up = m ? (firstNumber(m.sprint) ?? 0) > (firstNumber(m.rest) ?? 0) : null;
+              const m = metric(quiz.metricId)!;
+              const up = (firstNumber(m.sprint) ?? 0) > (firstNumber(m.rest) ?? 0);
               return (
                 <>
-                  <h3>W sprincie objętość krwi wyrzucanej przy jednym uderzeniu: rośnie czy maleje?</h3>
-                  {m ? (
+                  {!quizResult && (
                     <div className="organ-seg">
-                      <button type="button" onClick={() => setQuizResult({ ok: up === true, picked: 'up' })}>↑ rośnie</button>
-                      <button type="button" onClick={() => setQuizResult({ ok: up === false, picked: 'down' })}>↓ maleje</button>
+                      <button type="button" onClick={() => setQuizResult({ ok: up, picked: 'up' })}>↑ rośnie</button>
+                      <button type="button" onClick={() => setQuizResult({ ok: !up, picked: 'down' })}>↓ maleje</button>
                     </div>
-                  ) : <p className="organ-small">To pytanie czeka na sprawdzony fakt.</p>}
-                  {quizResult && m && (
+                  )}
+                  {quizResult && (
                     <div className={`organ-answer ${quizResult.ok ? 'ok' : 'bad'}`}>
                       <b>{quizResult.ok ? 'Dobrze.' : 'Nie tym razem.'}</b>
                       <p>{m.labelPl}: {m.rest} → {m.sprint}{m.unit ? ` ${m.unit}` : ''}.</p>
                       {m.protocolMismatch && <i className="organ-small">W badaniu: {m.protocolMismatch}</i>}
-                      <button type="button" className="organ-btn" onClick={() => { setQuizResult(null); setQuizIdx(0); }}>Od początku</button>
+                      <button type="button" className="organ-btn" onClick={nextQuiz}>{quizIdx + 1 < QUIZ.length ? 'Następne pytanie' : 'Od początku'}</button>
                     </div>
                   )}
                 </>
