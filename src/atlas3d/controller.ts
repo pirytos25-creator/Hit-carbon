@@ -11,6 +11,7 @@ import {
   Rail, applyViews, attachLights, dirToAngles, disposeFiles, highlight, makeFlow, setUniform, shotFor, za,
   type AtlasData, type LoadedFile, type Flow3,
 } from './engine';
+import { SignatureHost } from './signatureHost';
 
 export const FOV = 16;
 const PENDING = 'opis czeka na sprawdzenie źródła';
@@ -47,6 +48,13 @@ export class Controller {
   private stats = { frames: 0, t0: performance.now(), bytes: 0 };
   onKeyView?: (kv: string | null) => void;
   private lastKv: string | null = null;
+  /** Wejście diegetyczne do gabloty (OrganDive): wjazd kamery, ciało gaśnie ditheringiem, na końcu onDone. */
+  private dive: { organ: string; t: number; dir: 1 | -1; alpha0: Map<LoadedFile, Float32Array>; onDone: (organ: string) => void } | null = null;
+  /** tryb „Co się zmieniło” (rama AtlasApp) dla wtyczek wyróżników */
+  changeView = false;
+  /** wtyczka 3D wyróżnika planszy (M6); bez wtyczki nic nie robi */
+  private sig: SignatureHost;
+  get diving() { return this.dive !== null; }
 
   constructor(
     readonly data: AtlasData, readonly files: LoadedFile[], readonly content: AtlasPlateContent,
@@ -56,6 +64,7 @@ export class Controller {
     this.mainViews = new Set(Object.keys(v).filter((k) => v[k].frame === 'body' && !k.startsWith('detail')));
     this.mainView = ['front', 'side', 'body_front', 'back'].find((k) => this.mainViews.has(k)) ?? [...this.mainViews][0] ?? Object.keys(v)[0];
     this.stats.bytes = bytes;
+    this.sig = new SignatureHost(files, data.flows, content);
   }
 
   get details(): { view: string; title: string }[] {
@@ -73,7 +82,9 @@ export class Controller {
     for (const { mesh } of this.flows) scene.add(mesh);
     this.rail = new Rail(camera, this.mainShot());
     this.applyMode();
+    void this.sig.start(scene, camera, this.reduced, (f) => this.inMode(f));
     this.detach = () => {
+      this.sig.dispose();
       offLights();
       for (const f of this.files) scene.remove(f.root);
       for (const { mesh } of this.flows) { scene.remove(mesh); mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); }
@@ -294,25 +305,125 @@ export class Controller {
     for (const p of proj) if (!p.ok) { const e = this.els.get(p.it.key)!; e.d.style.display = 'none'; e.line.style.display = e.dot.style.display = 'none'; }
   }
 
+  // ------------------------------------------------ gabloty narządów (M5)
+  /** Narząd pod pikselem (kliknięcie): promień na siatki, ID struktury z wierzchołka. Na razie: serce. */
+  organAt(x: number, y: number): string | null {
+    const el = this.host;
+    const ndc = new THREE.Vector2((x / el.clientWidth) * 2 - 1, -(y / el.clientHeight) * 2 + 1);
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, this.camera);
+    const meshes = this.files.flatMap((f) => f.meshes.filter((m) => m.visible).map((m) => ({ m, f })));
+    const hits = ray.intersectObjects(meshes.map((x) => x.m), false);
+    for (const h of hits) {
+      const f = meshes.find((x) => x.m === h.object)?.f;
+      const idAttr = (h.object as THREE.Mesh).geometry.getAttribute('_id');
+      if (!f || !idAttr || !h.face) continue;
+      const id = Math.round(idAttr.getX(h.face.a));
+      if (f.state.getAlpha(id) < 0.5) continue; // struktury przygaszone (np. sylwetka) nie zasłaniają
+      const meshId = f.ids[id - 1] ?? '';
+      return meshId.startsWith('hra:VH_M_Heart.glb/') ? 'serce' : null;
+    }
+    return null;
+  }
+
+  /** Punkt narządu w scenie: środek jego siatek (z wierzchołków, raz). */
+  private organCenter(organ: string): THREE.Vector3 | null {
+    if (organ !== 'serce') return null;
+    const box = new THREE.Box3(), v = new THREE.Vector3();
+    for (const f of this.files) for (const m of f.meshes) {
+      const idAttr = m.geometry.getAttribute('_id'), pos = m.geometry.getAttribute('position');
+      if (!idAttr) continue;
+      m.updateWorldMatrix(true, false);
+      for (let i = 0; i < pos.count; i += 7) {
+        const meshId = f.ids[Math.round(idAttr.getX(i)) - 1] ?? '';
+        if (meshId.startsWith('hra:VH_M_Heart.glb/')) box.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
+      }
+    }
+    return box.isEmpty() ? null : box.getCenter(new THREE.Vector3());
+  }
+
+  /**
+   * OrganDive (BIOMOTION_ARCHITEKTURA §4): wjazd 1,2 s do narządu, reszta ciała gaśnie ditheringiem do 0
+   * (bez półprzezroczystych nakładek; w kadrze końcowym ciało 0% krycia, warunek Dyrygenta ≤ 5%).
+   * Serce w widoku krwionośnym to ten sam plik HuBMAP co w gablocie, więc nie ma podmiany modelu.
+   */
+  startDive(organ: string, onDone: (organ: string) => void) {
+    const c = this.organCenter(organ);
+    if (!c || this.dive) return false;
+    const alpha0 = new Map<LoadedFile, Float32Array>();
+    for (const f of this.files) alpha0.set(f, Float32Array.from({ length: f.ids.length + 1 }, (_, id) => f.state.getAlpha(id)));
+    this.dive = { organ, t: 0, dir: 1, alpha0, onDone };
+    this.rail.go({ az: 0, el: 0, target: c, dist: 0.62 }, this.reduced ? 0 : 1.2);
+    return true;
+  }
+
+  /** Wyjazd wstecz z gabloty (returnFromOrgan): kamera wraca do ujęcia głównego, ciało pojawia się ditheringiem. */
+  reverseDive(onDone: () => void) {
+    const d = this.dive;
+    if (!d) { onDone(); return; }
+    d.dir = -1; d.t = 1;
+    d.onDone = () => { this.endDive(); onDone(); };
+    const ms = this.mainShot();
+    this.rail.go({ ...ms, dist: this.fitWidth(ms.az, ms.dist) }, this.reduced ? 0 : 1.2);
+  }
+
+  /** Przywraca widok układu natychmiast. */
+  endDive() {
+    const d = this.dive;
+    if (!d) return;
+    for (const [f, a] of d.alpha0) { for (let id = 1; id < a.length; id++) f.state.setAlpha(id, a[id]); f.state.commit(); }
+    this.dive = null;
+    this.setMode(this.mode);
+  }
+
+  private stepDive(dt: number) {
+    const d = this.dive;
+    if (!d) return;
+    d.t = Math.min(1, Math.max(0, d.t + d.dir * (this.reduced ? 1 : dt / 1.2)));
+    const e = d.t * d.t * (3 - 2 * d.t);
+    for (const [f, a] of d.alpha0) {
+      for (let id = 1; id < a.length; id++) {
+        const heart = (f.ids[id - 1] ?? '').startsWith('hra:VH_M_Heart.glb/');
+        f.state.setAlpha(id, heart ? a[id] : a[id] * (1 - e));
+      }
+      f.state.commit();
+    }
+    const finished = d.dir === 1 ? d.t >= 1 : d.t <= 0;
+    if (finished && !this.rail.moving) {
+      const done = d.onDone, organ = d.organ;
+      d.t = d.dir === 1 ? 2 : -1; // jednorazowo; po wjeździe widok zostaje w kadrze serca pod gablotą
+      done(organ);
+    }
+  }
+
+  private inMode(f: Flow3) {
+    return this.mode.kind === 'main'
+      ? f.frame === 'body' && (!f.views?.length || f.views.some((x) => this.mainViews.has(x)))
+      : !!f.views?.includes(this.mode.view);
+  }
+
   // ------------------------------------------------ klatka
   frame(dt: number, gl: THREE.WebGLRenderer) {
     this.time += this.reduced ? 0 : dt;
     this.rail.update(dt);
+    if (this.dive && this.dive.t >= 0 && this.dive.t <= 1) this.stepDive(dt);
     const target = this.state === 'sprint' ? 1 : 0;
     this.stateMix += Math.sign(target - this.stateMix) * Math.min(Math.abs(target - this.stateMix), dt / 0.9); // przenikanie 0,9 s
     setUniform(this.files, 'uState', this.stateMix);
     setUniform(this.files, 'uTime', this.time);
-    const inMode = (f: Flow3) => this.mode.kind === 'main'
-      ? f.frame === 'body' && (!f.views?.length || f.views.some((x) => this.mainViews.has(x)))
-      : !!f.views?.includes(this.mode.view);
+    const inMode = (f: Flow3) => this.inMode(f);
+    // wyróżnik 3D aktywny: strzałki torów tylko w legendzie (decyzja UX §1), ruch pokazuje wtyczka
+    const arrows = !this.sig.active;
     for (const { mesh, f } of this.flows) {
-      const on = inMode(f) && (!f.states?.length || f.states.includes(this.state));
+      const on = arrows && inMode(f) && (!f.states?.length || f.states.includes(this.state));
       mesh.visible = on;
       const u = (mesh.material as THREE.ShaderMaterial).uniforms;
       u.uTime.value = this.time;
       u.uOn.value = 0.35 + 0.65 * this.stateMix;
       u.uSpeed.value = 0.35 + 0.65 * this.stateMix; // 2 stopnie jakościowe (ilustracja), nie liczba
     }
+    this.sig.setView(this.mode.kind === 'main' ? 'main' : this.mode.view, inMode);
+    this.sig.update(this.time, this.stateMix, this.changeView, this.reduced, !!this.dive);
     const kv = this.kvName();
     const key = `${this.mode.kind === 'main' ? 'm' : this.mode.view}|${kv.name}|${this.state}|${this.level}`;
     if (key !== this.labelKey) { this.labels = this.buildLabels(); this.rebuildLabelDom(); this.labelKey = key; }
