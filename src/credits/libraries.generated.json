@@ -1,0 +1,77 @@
+{
+ "generatedBy": "scripts/gen_credits.mjs",
+ "libraries": [
+  {
+   "name": "@fontsource/figtree",
+   "version": "5.3.0",
+   "license": "OFL-1.1",
+   "url": "https://fontsource.org/fonts/figtree"
+  },
+  {
+   "name": "@fontsource/jetbrains-mono",
+   "version": "5.3.0",
+   "license": "OFL-1.1",
+   "url": "https://fontsource.org/fonts/jetbrains-mono"
+  },
+  {
+   "name": "@fontsource/noto-sans",
+   "version": "5.3.0",
+   "license": "OFL-1.1",
+   "url": "https://fontsource.org/fonts/noto-sans"
+  },
+  {
+   "name": "@react-three/drei",
+   "version": "9.121.4",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/drei"
+  },
+  {
+   "name": "@react-three/fiber",
+   "version": "8.17.10",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/react-three-fiber#readme"
+  },
+  {
+   "name": "@react-three/postprocessing",
+   "version": "2.16.3",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/react-postprocessing"
+  },
+  {
+   "name": "lucide-react",
+   "version": "0.468.0",
+   "license": "ISC",
+   "url": "https://lucide.dev"
+  },
+  {
+   "name": "postprocessing",
+   "version": "6.36.3",
+   "license": "Zlib",
+   "url": "https://github.com/pmndrs/postprocessing"
+  },
+  {
+   "name": "react",
+   "version": "18.3.1",
+   "license": "MIT",
+   "url": "https://reactjs.org/"
+  },
+  {
+   "name": "react-dom",
+   "version": "18.3.1",
+   "license": "MIT",
+   "url": "https://reactjs.org/"
+  },
+  {
+   "name": "three",
+   "version": "0.169.0",
+   "license": "MIT",
+   "url": "https://threejs.org/"
+  },
+  {
+   "name": "zustand",
+   "version": "5.0.3",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/zustand"
+  }
+ ]
+}

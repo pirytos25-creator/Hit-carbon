@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import SourcesLink from '../credits/SourcesLink';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
 import { computeChange } from './change';
@@ -124,6 +125,8 @@ function cite(id: string): string {
 function fullCite(id: string): string {
   const r = SCIENTIFIC_REFERENCES[id];
   if (!r) return id;
+  // ML3: źródło z pełnym podpisem wymaganym przez licencję (OpenStax: „Access for free at…”, CC BY 4.0, wersja, zmiany)
+  if (r.attributionPl) return r.attributionPl;
   const ids = [r.pmid ? `PMID ${r.pmid}` : '', r.doi ? `DOI ${r.doi}` : ''].filter(Boolean).join(', ');
   return `${r.authors} (${r.year}). ${r.title}. ${r.journal}${ids ? `. ${ids}` : ''}`;
 }
@@ -538,6 +541,11 @@ export function AtlasApp() {
   const change = isCard ? null : computeChange(content);
   const changeOn = changeMode && !!change;
   const quizShown = shownQuiz(content);
+  // ML3: źródła opisów ról widocznych w bieżącym momencie (bez źródeł już podanych przy liczbach)
+  const metricRefs = new Set(content.metrics.flatMap((m) => m.referenceIds));
+  const roleSources = [
+    ...new Set(content.labels.filter((l) => isShown(l.roleStatus?.[shownState])).flatMap((l) => l.referenceIds ?? [])),
+  ].filter((id) => !metricRefs.has(id));
   const groups = PALETTE.groups
     .map((g) => ({ ...g, systems: ATLAS_SYSTEMS.filter((s) => systemOfPlate(s.id)?.group === g.key) }))
     .filter((g) => g.systems.length);
@@ -684,6 +692,7 @@ export function AtlasApp() {
           <a href="#" className="shrink-0 self-center lg:self-auto lg:mt-auto px-2 lg:px-1 lg:pt-3 text-[14px] leading-tight text-slate-300 hover:text-white whitespace-nowrap">
             ← Podróż filmowa
           </a>
+          <SourcesLink className="shrink-0 self-center lg:self-auto px-2 lg:px-1 lg:pt-1 text-[14px] leading-tight text-slate-400 no-underline hover:underline whitespace-nowrap" />
         </nav>
         <div
           className="lg:hidden pointer-events-none absolute right-0 top-0 bottom-px w-14 flex items-center justify-end pr-2 text-xl font-bold text-slate-200"
@@ -768,6 +777,8 @@ export function AtlasApp() {
                 unavailable
               );
             })()}
+            {/* ML1: stały link do licencji także w widoku 3D (audyt komercyjny: §3(a)(1)(C) CC BY-SA); prawy dół, bo lewy dół zajmuje linia licencji Atlas3DView */}
+            <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
         {organ && (
@@ -799,6 +810,7 @@ export function AtlasApp() {
                 back
               );
             })()}
+            <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
         {anchors && !narrow && (
@@ -1016,6 +1028,17 @@ export function AtlasApp() {
                 <DraftMark on={!isShown(curriculum.status)} />
               </p>
             )}
+            {roleSources.length > 0 && (
+              // ML3: opisy ról na planszy (np. z OpenStax, CC BY 4.0) mają tu swój pełny podpis źródła.
+              <section className="flex flex-col gap-1" aria-label="Źródła opisów na planszy">
+                <h3 className="font-mono-tech text-[14px] tracking-[0.14em] uppercase text-slate-400">Źródła opisów na planszy</h3>
+                <ul className="text-[14px] text-slate-400 leading-snug list-disc pl-4">
+                  {roleSources.map((id) => (
+                    <li key={id}>{fullCite(id)}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {extended && <StatusNotes content={content} state={shownState} />}
             <p className="text-[14px] text-slate-400 leading-snug">
               {content.creditsPl}
@@ -1048,6 +1071,8 @@ export function AtlasApp() {
               )}
               . Zmiany w modelach: dopasowanie, wybór i uproszczenie struktur, kolory,
               render. Modele z licencją niekomercyjną (NC) są zablokowane. Plansze atlasu: CC BY-SA 4.0.
+              <br />
+              Pełna lista źródeł, licencji i bibliotek: <SourcesLink />.
               <br />
               Klawisz S (gdy plansza ma fokus) przełącza moment. Podpis wyróżnia najechanie, klawisz Tab albo dotknięcie.
             </p>
