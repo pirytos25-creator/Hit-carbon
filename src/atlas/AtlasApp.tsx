@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import SourcesLink from '../credits/SourcesLink';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
 import { computeChange } from './change';
@@ -684,6 +685,7 @@ export function AtlasApp() {
           <a href="#" className="shrink-0 self-center lg:self-auto lg:mt-auto px-2 lg:px-1 lg:pt-3 text-[14px] leading-tight text-slate-300 hover:text-white whitespace-nowrap">
             ← Podróż filmowa
           </a>
+          <SourcesLink className="shrink-0 self-center lg:self-auto px-2 lg:px-1 lg:pt-1 text-[14px] leading-tight text-slate-400 no-underline hover:underline whitespace-nowrap" />
         </nav>
         <div
           className="lg:hidden pointer-events-none absolute right-0 top-0 bottom-px w-14 flex items-center justify-end pr-2 text-xl font-bold text-slate-200"
@@ -768,6 +770,8 @@ export function AtlasApp() {
                 unavailable
               );
             })()}
+            {/* ML1: stały link do licencji także w widoku 3D (audyt komercyjny: §3(a)(1)(C) CC BY-SA); prawy dół, bo lewy dół zajmuje linia licencji Atlas3DView */}
+            <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
         {organ && (
@@ -799,6 +803,7 @@ export function AtlasApp() {
                 back
               );
             })()}
+            <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
         {anchors && !narrow && (
@@ -1048,6 +1053,8 @@ export function AtlasApp() {
               )}
               . Zmiany w modelach: dopasowanie, wybór i uproszczenie struktur, kolory,
               render. Modele z licencją niekomercyjną (NC) są zablokowane. Plansze atlasu: CC BY-SA 4.0.
+              <br />
+              Pełna lista źródeł, licencji i bibliotek: <SourcesLink />.
               <br />
               Klawisz S (gdy plansza ma fokus) przełącza moment. Podpis wyróżnia najechanie, klawisz Tab albo dotknięcie.
             </p>

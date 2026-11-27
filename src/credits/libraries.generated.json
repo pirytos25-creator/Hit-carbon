@@ -1,0 +1,65 @@
+{
+ "generatedBy": "scripts/gen_credits.mjs",
+ "libraries": [
+  {
+   "name": "@react-three/drei",
+   "version": "9.121.4",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/drei"
+  },
+  {
+   "name": "@react-three/fiber",
+   "version": "8.17.10",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/react-three-fiber#readme"
+  },
+  {
+   "name": "@react-three/postprocessing",
+   "version": "2.16.3",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/react-postprocessing"
+  },
+  {
+   "name": "gsap",
+   "version": "3.12.5",
+   "license": "Standard 'no charge' license: https://gsap.com/standard-license. Club GSAP members get more: https://gsap.com/licensing/. Why GreenSock doesn't employ an MIT license: https://gsap.com/why-license/",
+   "url": "https://gsap.com"
+  },
+  {
+   "name": "lucide-react",
+   "version": "0.468.0",
+   "license": "ISC",
+   "url": "https://lucide.dev"
+  },
+  {
+   "name": "postprocessing",
+   "version": "6.36.3",
+   "license": "Zlib",
+   "url": "https://github.com/pmndrs/postprocessing"
+  },
+  {
+   "name": "react",
+   "version": "18.3.1",
+   "license": "MIT",
+   "url": "https://reactjs.org/"
+  },
+  {
+   "name": "react-dom",
+   "version": "18.3.1",
+   "license": "MIT",
+   "url": "https://reactjs.org/"
+  },
+  {
+   "name": "three",
+   "version": "0.169.0",
+   "license": "MIT",
+   "url": "https://threejs.org/"
+  },
+  {
+   "name": "zustand",
+   "version": "5.0.3",
+   "license": "MIT",
+   "url": "https://github.com/pmndrs/zustand"
+  }
+ ]
+}
