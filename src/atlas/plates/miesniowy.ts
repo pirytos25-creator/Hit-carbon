@@ -15,6 +15,29 @@ export const MIESNIOWY: AtlasPlateLayout = {
     { metric: "miesniowy.metric.zapotrzebowanie_miesni_na_atp", anchors: ["rectus_femoris","vastus_lateralis","gluteus_maximus","biceps_femoris","semitendinosus","gastrocnemius","soleus","tibialis_anterior","d_vastus_lateralis","d_hamstrings"] },
   ],
   heroMetricId: "miesniowy.metric.rekrutowane_wlokna_miesniowe",
+  // M7, wyróżnik PRACA (docs/atlas_rezyser/M7_SPECYFIKACJE_WYROZNIKOW.md W10 i §13); 2D: signatures/miesniowy.tsx,
+  // 3D: src/biomotion/signatures/miesniowy.ts; mozaika włókien: public/atlas/miesniowy/signature/fibers.json.
+  signature: {
+    id: 'PRACA',
+    namePl: 'Praca włókien',
+    variable: {
+      kind: 'metric',
+      labelPl: 'które typy włókien pracują',
+      factIds: [
+        'miesniowy.metric.rekrutowane_wlokna_miesniowe',
+        'miesniowy.metric.sklad_wlokien_m_obszernego_bocznego_i_iia_iix',
+        'miesniowy.metric.zapotrzebowanie_miesni_na_atp',
+      ],
+    },
+    flows: [],
+    anchors: ['d_fiber_I', 'd_fiber_IIa', 'd_fiber_IIx', 'd_vastus_lateralis', 'rectus_femoris'],
+    legend: [
+      { symbol: 'glow', labelPl: 'włókno, które pracuje' },
+      { symbol: 'counter', labelPl: 'ile razy więcej energii potrzebują mięśnie' },
+    ],
+    chips: ['ilustracja'],
+    acts: [4, 1],
+  },
   views: [
     "front",
     "back",

@@ -146,6 +146,13 @@ FIBER_SHARE = {"I": 0.42, "IIa": 0.35, "IIx": 0.23}
 # Średnie pole przekroju włókien u mężczyzn [µm²] (Staron 2000, tab. 3): skala wielkości komórek mozaiki.
 FIBER_CSA = {"I": 4844, "IIa": 6174, "IIx": 5160}
 REST_RECRUITED_I = 0.3           # w spoczynku pracują tylko nieliczne, małe jednostki typu I (ilustracja, nie pomiar)
+# Sprint: I + IIa + część IIx. Przy 91% VO₂max glikogen tracą wszystkie włókna I i IIA i ok. 50% IIAB/IIB
+# (Vøllestad i Blom 1985; fakt miesniowy.metric.rekrutowane_wlokna_miesniowe). Na planszy chip „ilustracja”.
+SPRINT_RECRUITED_IIX = 0.5
+# Jednostki ruchowe (wyróżnik PRACA, M7): włókna jednej jednostki są rozproszone i migoczą razem; jednostki szybszych
+# typów są większe (zasada rozmiaru). Liczby włókien na jednostkę są poglądowe (ilustracja, prawdziwe to setki).
+UNIT_SIZE = {"I": 3, "IIa": 5, "IIx": 7}
+FIBERS_JSON = os.path.join(al.OUT_ROOT, "miesniowy", "signature", "fibers.json")
 
 PATELLA = "Patella.r"
 SLAB_PRIMARY = [
@@ -394,7 +401,11 @@ def build_mosaic(dp, rng):
     cells = fiber_cells(MOSAIC_R, 190, rng)
     n_i = [k for k, (_, t) in enumerate(cells) if t == "I"]
     rest_on = set(rng.sample(n_i, round(REST_RECRUITED_I * len(n_i))))
-    # sloty materiałów: 0 = typ I pracujący w spoczynku, 1 = pozostałe typu I, 2 = IIa, 3 = IIx
+    # osobne ziarna: rest_on i układ mozaiki zostają takie jak w fazie 1
+    n_x = [k for k, (_, t) in enumerate(cells) if t == "IIx"]
+    sprint_x = set(random.Random(11).sample(n_x, round(SPRINT_RECRUITED_IIX * len(n_x))))
+    # sloty materiałów: 0 = typ I pracujący w spoczynku, 1 = pozostałe typu I, 2 = IIa, 3 = IIx włączane w sprincie,
+    # 4 = IIx, które nie pracują nawet w sprincie
     verts, faces, slots, info = [], [], [], []
     for k, (poly, t) in enumerate(cells):
         c, area = poly_centroid(poly)
@@ -405,14 +416,16 @@ def build_mosaic(dp, rng):
         for x, y in ring:
             verts.append(Vector((x, 0.0, MOSAIC_Z + y)))
         m = len(ring)
-        slot = (0 if k in rest_on else 1) if t == "I" else (2 if t == "IIa" else 3)
+        slot = (0 if k in rest_on else 1) if t == "I" else (2 if t == "IIa" else (3 if k in sprint_x else 4))
         for i in range(m):
             faces.append((base, base + 1 + i, base + 1 + (i + 1) % m))
             slots.append(slot)
-        info.append({"c": Vector((c[0], 0.0, MOSAIC_Z + c[1])), "type": t, "rest_on": k in rest_on, "r": r})
+        info.append({"c": Vector((c[0], 0.0, MOSAIC_Z + c[1])), "type": t, "rest_on": k in rest_on,
+                     "sprint_on": t != "IIx" or k in sprint_x, "r": r, "ring": ring, "k": k})
+    write_fibers_json(info)
     obj = new_mesh_object("MIES_fibers", verts, faces, smooth=True)
     link(dp, obj)
-    for _ in range(4):
+    for _ in range(5):
         obj.data.materials.append(None)
     obj.data.polygons.foreach_set("material_index", slots)
     obj.data.update()
@@ -429,12 +442,50 @@ def build_mosaic(dp, rng):
         sprint = state == "sprint"
         for m in (I_on, IIa_on, IIx_on):
             next(nd for nd in m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = 0.15 if sprint else 0.0
-        mats = [I_on, I_on, IIa_on, IIx_on] if sprint else [I_on, I_off, IIa_off, IIx_off]
+        mats = [I_on, I_on, IIa_on, IIx_on, IIx_off] if sprint else [I_on, I_off, IIa_off, IIx_off, IIx_off]
         for i, m in enumerate(mats):
             obj.data.materials[i] = m
 
     dp.state_hooks.append(on_state)
     return info
+
+
+def write_fibers_json(info):
+    """Mozaika dla wyróżnika 2D PRACA (src/atlas/signatures/miesniowy.tsx): obrysy włókien w układzie sceny zbliżenia
+    (x, z w metrach; kamera widoku detail z anchors.json rzutuje je na planszę), typ, stan i jednostka ruchowa."""
+    urng = random.Random(23)
+    units = []
+    for cls in ("I_rest", "I", "IIa", "IIx"):
+        if cls == "I_rest":
+            ks = [f["k"] for f in info if f["type"] == "I" and f["rest_on"]]
+        elif cls == "I":
+            ks = [f["k"] for f in info if f["type"] == "I" and not f["rest_on"]]
+        else:
+            ks = [f["k"] for f in info if f["type"] == cls and f["sprint_on"]]
+        urng.shuffle(ks)
+        size = UNIT_SIZE["I" if cls == "I_rest" else cls]
+        for i in range(0, len(ks), size):
+            units.append({"type": cls.split("_")[0], "rest": cls == "I_rest", "phase": round(urng.random(), 3), "fibers": ks[i:i + size]})
+    unit_of = {k: u for u, unit in enumerate(units) for k in unit["fibers"]}
+    data = {
+        "schemaVersion": 1,
+        "view": "detail",
+        "note": "Generowane przez blender/atlas/plate_miesniowy.py. Współrzędne sceny zbliżenia [x, y, z] (y = 0), metry. "
+                "Skład 42/35/23 (Staron 2000); sprint: I + IIa + ok. połowa IIx (Vøllestad i Blom 1985); "
+                "spoczynek: część włókien I i wielkość jednostek ruchowych to ilustracja.",
+        "share": FIBER_SHARE,
+        "units": [{"type": u["type"], "rest": u["rest"], "phase": u["phase"]} for u in units],
+        "fibers": [
+            {"t": f["type"], "rest": f["rest_on"], "sprint": f["sprint_on"], "unit": unit_of.get(f["k"], -1),
+             "c": [round(f["c"].x, 5), round(f["c"].z, 5)],
+             "poly": [[round(x, 5), round(MOSAIC_Z + y, 5)] for x, y in f["ring"]]}
+            for f in info
+        ],
+    }
+    os.makedirs(os.path.dirname(FIBERS_JSON), exist_ok=True)
+    with open(FIBERS_JSON, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    print("MIES_FIBERS_JSON", len(info), "units", len(units))
 
 
 # ---------------------------------------------------------------- 2c. linie „lupy”
@@ -636,7 +687,7 @@ def render_detail():
     poly_curve(dp, "MIES_lens", ring_points(Vector((0, -0.02, MOSAIC_Z)), MOSAIC_R * 1.025,
                                             (Vector((1, 0, 0)), Vector((0, 0, 1)))), True, 0.0018, line_mat)
     # lupa 2: jedno włókno IIx -> mostek poprzeczny
-    low = sorted([f for f in fibers if f["type"] == "IIx" and abs(f["c"].x) < 0.04], key=lambda f: f["c"].z)
+    low = sorted([f for f in fibers if f["type"] == "IIx" and f["sprint_on"] and abs(f["c"].x) < 0.04], key=lambda f: f["c"].z)
     src = low[0] if low else min(fibers, key=lambda f: f["c"].z)
     if mol:
         zoom_lines(dp, line_mat, src["c"] + Vector((0, -0.05, 0)), src["r"] * 0.9, Vector((0, 0, MOL_Z + 0.012)), MOL_LEN / 2 * 0.97,
@@ -646,7 +697,7 @@ def render_detail():
     picks = {}
     bands = {"I": 0.55, "IIa": 0.05, "IIx": -0.5}
     for t, zb in bands.items():
-        cand = [f for f in fibers if f["type"] == t and f["c"].x > 0.35 * MOSAIC_R and (t != "I" or f["rest_on"])]
+        cand = [f for f in fibers if f["type"] == t and f["c"].x > 0.35 * MOSAIC_R and (t != "I" or f["rest_on"]) and f["sprint_on"]]
         picks[t] = min(cand, key=lambda f: abs((f["c"].z - MOSAIC_Z) / MOSAIC_R - zb))["c"]
 
     dp.points.update({
