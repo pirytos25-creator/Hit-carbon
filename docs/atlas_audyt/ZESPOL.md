@@ -192,3 +192,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - Scalone `b45f124`: rejestr zasobów gablot (check:licencje zielony według integratora), `server.fs.allow`. **Kolejka integratora wyczerpana.** Następne zadania dla integratora: M9 (S1 rama pełnoekranowa, S4, S7, S12) oraz przełączenie układu przy wyjściu z gabloty mózgu (krok 6).
 - **M7 limfatyczny PATROL scalony** (`c1c85aa`); do usunięcia `__harness__` (agent). Prośby hosta i ramy w `ZLECENIA_otwarte.md`.
 - **M7 rozrodczy DŁUGI CZAS scalony** (`82a86b3`). Do M9: przycisk „▶ pokaż” w 3D (zdarzenie `atlas:signature-play`), opcjonalnie oś czasu w panelu.
+- **M8b-K1 gablota nerki scalona** (`de30cce`, pomocnik): przekrój domknięty wokselami, nefron jako schemat, 7 kroków, wejście z moczowego, 90–117 FPS. Dalej K2 (lekcja nerki, nagranie) i K3 (wątroba). Limfatyczny bez `__harness__`.
