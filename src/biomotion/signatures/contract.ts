@@ -32,7 +32,12 @@ export interface Signature3DContext {
   camera: THREE.Camera;
   /** tory z signature.flows (tylko istniejące w flows3d.json i w bieżącym widoku) */
   paths: SignaturePath[];
-  /** siatki struktury po meshId z bindings.json (np. kości dla KONSTRUKCJI, skóra dla CIEPŁA); null = brak w tym widoku */
+  /**
+   * Siatki struktury po meshId z bindings.json (np. kości dla KONSTRUKCJI, skóra dla CIEPŁA); null = brak w tym widoku.
+   * Każda siatka zawiera TYLKO trójkąty tej struktury (odbiorca wycina je ze scalonych plików po atrybucie `_id`
+   * i przechowuje w pamięci podręcznej), a `matrixWorld` jest ustawione na układ świata odbiorcy. Siatki nie są w scenie:
+   * wtyczka czyta z nich geometrię (własna kopia, własny materiał) i ich nie modyfikuje.
+   */
   meshes: (meshId: string) => THREE.Mesh[] | null;
   /** poziom jakości z QualityManager i parametry modułu dla niego (gęstość cząstek, przezroczystość, LOD) */
   quality: QualityTier;

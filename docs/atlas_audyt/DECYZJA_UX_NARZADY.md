@@ -183,6 +183,53 @@ Kalendarzowo, przy 2–3 sesjach równolegle i sprawnych decyzjach: ok. 3–6 dn
 | Reżyser | scenariusz kroków filmu serca (M5; najwyżej 1 nowy ruch na krok) i specyfikacje 4 wyróżników (krwionośny ROZDZIAŁ, kostny KONSTRUKCJA, nerwowy IMPULS, powłokowy CIEPŁO): zmienna, Low, „Jak czytać” | `docs/atlas_rezyser/**` | teraz |
 | Agenci 4 układów | **M6 wyróżniki**: 2D `src/atlas/signatures/<uklad>.tsx` i 3D jako wtyczka do modułu według kontraktu | każdy tylko swoje pliki | po M4 i kontrakcie |
 
+### Priorytet pokazu (decyzja użytkownika (p), 2026-11-27)
+Bramka B odłożona. ML wstrzymany w stanie po ML1–ML4: ekran źródeł, publiczne fakty bez cytatów, check:licencje, podpis OpenStax, czcionki lokalne i usunięty gsap są scalone. Nie robimy: ML5–ML6, przebudowy mózgu filmu (m), lektora Piper (n) ani dokumentów prawnych.
+
+| Kamień | Wynik do obejrzenia | Kto | Szacunek (czas pracy agentów, niepewność średnia) |
+|---|---|---|---|
+| **M6 domknięcie** | 4 wyróżniki (kostny, skóra, krwionośny, nerwowy) w 2D i 3D, nagranie | agenci układów + integrator (I-1, rama) | 1–3 h |
+| **M8a rama gablot** | `OrganView` uogólniony na wiele narządów (konfiguracja per narząd), kontrakt dla pomocnika | Wizualizator | 1–2 h |
+| **M8b gabloty nerki i wątroby** | eksport HuBMAP (przekrój nerki bez labiryntu, segmenty wątroby), nefron i zrazik jako schemat-bryła, filmy działania, wejście diegetyczne | **drugi agent 3D** (pomocnik) | 3–6 h |
+| **M8c gablota mózgu** | Brainder z Z-Anatomy, płaty, droga ruchowa z falą impulsu po nerwie, wejście z widoku mózgu | Wizualizator | 2–4 h |
+| **M7 pozostałe 8 wyróżników** | wyróżniki: oddechowy, pokarmowy, moczowy, limfatyczny, hormonalny, mięśniowy, mózg, rozrodczy | agenci układów (po specyfikacjach Reżysera) | 2–3 h na agenta, równolegle |
+| **M7 akty filmu** | animacje modułu w aktach filmu (mapa §3) | Wizualizator lub pomocnik po M8 | 3–6 h |
+| **M9 szlif pod pokaz** | ścieżka pokazu 3–5 minut (scenariusz Reżysera), płynne przejścia, pierwsze wrażenie, nagranie pokazu | Reżyser + Wizualizator + integrator | 2–4 h |
+
+Treść gablot (panele, podpisy kroków, quiz) tylko z faktów sprawdzonych dwiema kontrolami (partia 3b zatwierdzona). Scenariusze filmów nerki, wątroby i mózgu pisze Reżyser.
+
+### Źródła faktów po badaniu koordynatora (2026-11-27, `ZRODLA_FAKTOW.md`), decyzja Dyrygenta
+- **OpenStax A&P 2e na openstax.org jest od 19.03.2026 na CC BY-NC-SA 4.0** i zakazuje wprowadzania tekstu do modeli językowych. Nasze fakty „OpenStax CC BY 4.0” czytane z openstax.org (41 o sercu i 60 opisów ról) mają więc **niepotwierdzoną licencję cytatu**.
+- **Natychmiast:** dosłowne cytaty OpenStax wychodzą z danych w repozytorium. Dowód zostaje w dokumentacji kontroli, tak jak przy StatPearls. W `ScientificReferences` źródło dostaje `sourceLicense` „CC BY-NC-SA 4.0 (openstax.org od 2026-03-19)”. Polskie zdania to nasze własne opracowanie faktów i zostają z podpisem „Na podstawie: Betts i in., Anatomy and Physiology 2e, OpenStax”.
+- **Po zgodzie użytkownika na pobranie:**
+  - tekstowy, rzadki klon modułów repozytorium GitHub `openstax/osbooks-anatomy-physiology` na commicie `b0058a7` (11.03.2026, LICENSE CC BY 4.0, licencja nieodwołalna), z grepem pod klauzulę AI;
+  - porównanie naszych cytatów z tą wersją. Zgodne wracają z odnośnikiem „CC BY 4.0 (wersja repozytorium b0058a7)”, niezgodne idą do przeglądu.
+- **Partia 3** (nerka, wątroba, mózg, 62 wpisy do potwierdzenia, naczynia włosowate, pole nóg kory):
+  - źródło główne: wyłącznie ten klon;
+  - drugie źródło: Open Oregon A&P 1e (CC BY-SA, oficjalny PDF);
+  - Wikipedia z permalinkiem tylko do sprawdzania krzyżowego;
+  - ZPE i BCcampus na razie nie.
+
+### Kamień ML: licencje i wdrożenie w szkołach (po audycie komercyjnym, 2026-11-26)
+Podstawa: `docs/atlas_audyt/AUDYT_KOMERCYJNY.md` (koordynator) i wymóg (l). Kamień rusza **po M5**, żeby nie blokować gabloty serca. Pozycje blokujące czekają na decyzję użytkownika.
+
+| Pozycja | Kto | Kiedy |
+|---|---|---|
+| **Mózg filmu** (`brain_macro.glb`, Allen v1.2 bez komercji): **przebudowa z kory Brainder** (decyzja użytkownika (m)); usunięcie renderów v1.2 i pobierania Allen v1.2 | Wizualizator | zaraz po M5 (pierwsza pozycja ML) |
+| **Lektor filmu** (68 MP3 z Edge „Czytaj na głos”, brak zgody na komercję): Azure płatny / Piper lokalny / lektor-człowiek | integrator | **decyzja użytkownika** |
+| Ekran „Źródła i licencje” z manifestów i `creditsPl`, stały link w atlasie, 3D, filmie i gablotach | integrator | po M5 |
+| Krok prebuild: publiczne fakty bez `quote`, `checkedBy`, `auto` (152 cytaty poza bundlem); `check:licencje` z błędem, gdy w dist są te pola lub zewnętrzne CDN | integrator | po M5 |
+| Cytaty ze źródeł NC-ND i zastrzeżonych (StatPearls, Clinical Methods) w ogóle poza repozytorium produktu, tylko w dokumentacji kontroli | integrator | teraz (partia 2) |
+| Pole `license` w `ScientificReferences`; pełny podpis OpenStax („Access for free at…”) | integrator | po M5 |
+| **Wstrzymanie automatycznego pobierania OpenStax przez agentów** (zastrzeżenie OpenStax wobec AI); partia 3 E1-K3 czeka na nowe zasady źródeł | Dyrygent | od teraz |
+| Atrybucje z URI licencji: DBCLS CC BY-SA 2.1 JP, Brainder, Dundee, HuBMAP z cytowaniem Browne 2020 i opisem zmian | Wizualizator | po M5 |
+| Sprawdzenie nerwu VIII, gałęzi tętnicy nerkowej i kosteczek słuchowych pod `NC_BLOCKLIST` | Wizualizator | po M5 |
+| Czcionki u siebie (@fontsource, OFL), usunięcie nieużywanego gsap; zgłoszenie zmian `package.json` koordynatorowi | integrator | po M5 |
+| Film: skróty klawiszowe tylko przy fokusie, wersja tekstowa aktów, `BASE_URL` w `AssetManager`, start na Low na słabym GPU, ekran dla telefonu | integrator | po M5 |
+| Poprawki `docs/LICENSES_AND_ASSETS.md` (Allen, „lokalny” lektor, GSAP, lucide ISC, postprocessing Zlib, BodyParts3D CC BY 4.0) i pliki LICENSE/NOTICE | integrator | razem z atrybucją Brainder |
+| Rejestr zasobów `docs/ASSET_REGISTRY.json` | integrator + Wizualizator | po M5 |
+| Projekty regulaminu, polityki prywatności, deklaracji dostępności i raportu WCAG; tabela zgodności z podstawą 2024/2027 | Dyrygent (projekty) → prawnik i nauczyciel | po M6 |
+
 ## 3. Mapa „element → akt filmu” (propozycja; weryfikacja w `FILM_PRZEGLAD.md`)
 
 | Element (atlas lub gablota) | Akt filmu |

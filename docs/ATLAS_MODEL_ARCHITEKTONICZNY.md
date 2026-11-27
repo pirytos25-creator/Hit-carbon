@@ -449,6 +449,29 @@ Wszyscy trzej badacze niezależnie wskazali te same decyzje:
   - Z AtlasClaude przenosimy wyłącznie koncepcje: fala impulsu po rurze nerwu, kamera za impulsem, przekrój mózgu na GPU.
   - Kod kopiujemy dopiero wtedy, gdy tamto repozytorium dostanie plik LICENSE.
   - Do sprawdzenia: pochodzenie i licencja mózgu Brainder w Z-Anatomy (nazwy obszarów Destrieux z FreeSurfera), zanim stanie się bazą gabloty mózgu (M8).
+- (k′) 2026-11-26, doprecyzowanie (k), decyzja użytkownika „A, zostaw”:
+  - zakaz dotyczy **plików danych dystrybuowanych z FreeSurferem** (fsaverage, aseg, brain.mgz itp.), a nie siatek wygenerowanych tym programem i udostępnionych przez autora na własnej licencji;
+  - **kora Brainder zostaje** (A. M. Winkler, „Brain for Blender”, brainder.org, CC BY-SA 3.0, wydana w utworze zależnym na CC BY-SA 4.0);
+  - pełna atrybucja wszędzie, gdzie jest model: stopka 3D, plansza mózgu, ekran licencji, `docs/ATLAS_ASSETS.md`, `docs/LICENSES_AND_ASSETS.md`;
+  - gablota mózgu (M8) może zostać na tym modelu, bez podmiany.
+- (l) 2026-11-26, **użytek komercyjny w szkołach** (słowa użytkownika: „ogarnij to tak, żeby jak się uda, można to było używać komercyjnie w szkołach”). Obowiązuje cały projekt: atlas, gabloty i film.
+  1. Każdy nowy zasób (model, tekstura, dźwięk, czcionka, biblioteka, źródło tekstu) musi dopuszczać użytek komercyjny: CC0, CC BY, CC BY-SA, MIT, BSD, Apache, OFL albo domena publiczna. **Zakazane: NC, ND oraz licencje „tylko do nauki i badań”.**
+  2. Fakty mogą **powoływać się** na źródła NC-ND (np. StatPearls/NCBI Bookshelf, CC BY-NC-ND 4.0) albo na źródła z zastrzeżonymi prawami. W danych produktu nie przechowujemy jednak ich dłuższych dosłownych fragmentów. Cytat dowodowy trafia do dokumentacji kontroli poza produktem, a w produkcie zostaje odnośnik i lokalizacja. Tam, gdzie się da, opieramy się na OpenStax (CC BY 4.0).
+  3. CC BY-SA (Z-Anatomy, Brainder) dopuszcza użytek komercyjny, ale modele pochodne i rendery zostają na CC BY-SA. Kod aplikacji i nasze teksty mogą mieć osobną licencję, więc pilnujemy rozdziału plików.
+  4. Audyt licencji całego projektu pod użytek komercyjny prowadzi koordynator: zasoby, npm, czcionki, narracja, źródła faktów, RODO, dostępność.
+- (m) 2026-11-26, decyzja użytkownika „Przebuduj z Brainder”: **mózg filmu** (`brain_macro.glb`, dziś Allen v1.2 bez prawa do komercji) zostanie przebudowany z kory Brainder z Z-Anatomy (CC BY-SA). Bez pobierania. Wynik jest osobnym plikiem BY-SA z atrybucją Winklera i Z-Anatomy w napisach filmu. Usuwamy rendery z mózgiem v1.2 (`v2_brain_macro.png`, `act-08-brain.png`) i pobieranie Allen v1.2 z `scripts/fetch_open_assets.py`. Lektor filmu nadal czeka na decyzję.
+- (n) 2026-11-26, decyzja użytkownika „Piper lokalnie”: **lektor filmu** zostanie wygenerowany od nowa lokalnym syntezatorem Piper (kod MIT). Najpierw ustalamy licencję polskiego głosu (model głosu i zbiór nagrań muszą dopuszczać komercję). Potem użytkownik zgadza się na pobranie konkretnych plików. W filmie pojawi się informacja „głos syntetyczny”. Obecne 68 plików MP3 z Edge „Czytaj na głos” wypadają z produktu.
+- (o) 2026-11-27: Wizualizator wypchnął swoją gałąź i `atlas-uklady` na publiczne repozytorium `pirytos25-creator/Hit-carbon` i otworzył PR #1 (M5 WIP). Decyzja użytkownika: „Zostaw publiczne”.
+  - Skutek: w historii publicznej są `brain_macro.glb` (Allen v1.2), 68 MP3 z Edge i krótkie cytaty NC-ND (`1832819`, `6453b2c`). Użytkownik o tym wie.
+  - Przebudowa mózgu filmu (m) i lektor Piper (n) mają **pierwszeństwo w ML zaraz po M5**. Stare pliki znikają z bieżącego drzewa, a w historii zostają.
+  - Do repo nie trafia nic o niepewnej licencji.
+  - **Zasada „bez push” obowiązuje dalej.** Push i PR tylko na wyraźną prośbę użytkownika. PR #1 zostaje otwarty jako WIP, a scalanie odbywa się lokalnie.
+- (p) 2026-11-27, **priorytet: pokaz z efektem „wow”** (słowa użytkownika: „test możesz odpuścić, to na razie ma być pokazane, żeby zrobić efekt wow. Licencje również, wrócimy do tego, jeśli będą zainteresowani”):
+  - test z licealistami (bramka B) odłożony;
+  - **kamień ML wstrzymany** w obecnym stanie: nie robimy przebudowy mózgu filmu, lektora Piper, dalszych dokumentów prawnych ani WCAG; to, co już zrobione i sprawdzone, zostaje scalone, a niczego nie cofamy;
+  - zasady stałe zostają: żadnych nowych zasobów NC/ND, każdy plik z jedną licencją, cytaty NC/ND poza danymi;
+  - kolejność: (a) M6 do końca, (b) M8 gabloty nerki, wątroby i mózgu, (c) M7 pozostałe wyróżniki i akty filmu, (d) szlif pod pokaz (ścieżka 3–5 minut);
+  - fakty sprawdzamy dalej (jakość treści).
 
 Dopóki nie ma pozostałych odpowiedzi, plan przyjmuje:
 - mężczyzna ok. 25 lat, rekreacyjnie aktywny (zgodny z modelem 3D i z `fitnessLevel: 'recreational'`)

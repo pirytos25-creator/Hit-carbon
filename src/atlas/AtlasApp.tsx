@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import SourcesLink from '../credits/SourcesLink';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
 import { computeChange } from './change';
@@ -33,9 +34,14 @@ export interface Atlas3DViewProps {
   onClose: () => void;
   /**
    * M6 (punkt wejścia gabloty): widok 3D wywołuje to na końcu wejścia diegetycznego (OrganDive, wizualizator)
-   * z ID narządu, np. 'heart'. AtlasApp montuje wtedy OrganView; zamknięcie gabloty wraca do widoku 3D.
+   * z ID narządu, np. 'serce' (jak src/atlas/data/organs/serce.json i organPanel('serce')). AtlasApp montuje wtedy
+   * OrganView; zamknięcie gabloty wraca do widoku 3D.
    */
   onOpenOrgan?: (organ: string) => void;
+  /** Tryb „Co się zmieniło” (trzeci przycisk momentu); widok 3D podaje go wtyczce wyróżnika (frame.changeView). */
+  changeView?: boolean;
+  /** ID narządu, z którego gabloty właśnie wrócono; widok 3D odgrywa wtedy wyjazd wstecz (OrganDive). */
+  returnFromOrgan?: string;
 }
 
 /** Kontrakt gabloty narządu: src/organs/OrganView (wizualizator: scena; integrator: rama i montaż w AtlasApp). */
@@ -45,6 +51,11 @@ export interface OrganViewProps {
   state: AtlasState;
   level: AtlasLevel;
   onClose: () => void;
+  /**
+   * Gablota gotowa (pierwsza klatka narysowana). AtlasApp montuje OrganView nad widokiem 3D z kryciem 0 i odsłania go
+   * dopiero po onReady, więc kadr końcowy wjazdu i kadr startowy gabloty są identyczne (bez pustej klatki).
+   */
+  onReady?: () => void;
 }
 const organLoaders = import.meta.glob<{ default?: ComponentType<OrganViewProps>; OrganView?: ComponentType<OrganViewProps> }>(
   '../organs/OrganView.{tsx,ts,jsx,js}',
@@ -86,6 +97,8 @@ class View3DBoundary extends Component<{ children: ReactNode; fallback: ReactNod
 
 const BASE = import.meta.env.BASE_URL;
 const LEVEL_KEY = 'atlas.level';
+/** Plansza z korą mózgu Brainder (siatki Destrieux w Z-Anatomy) ma w creditsPl ten znacznik; stopka dodaje link (decyzja k′). */
+const BRAINDER_MARK = 'Brain for Blender';
 const BASIC_MAX_METRICS = 4; // model §3.5: najwyżej 4 liczby w poziomie podstawowym
 const STUDIO_BG = 'radial-gradient(120% 95% at 50% 36%, #13203A 0%, #070B14 74%)'; // S11 (Reżyser)
 
@@ -112,6 +125,8 @@ function cite(id: string): string {
 function fullCite(id: string): string {
   const r = SCIENTIFIC_REFERENCES[id];
   if (!r) return id;
+  // ML3: źródło z pełnym podpisem wymaganym przez licencję (OpenStax: „Access for free at…”, CC BY 4.0, wersja, zmiany)
+  if (r.attributionPl) return r.attributionPl;
   const ids = [r.pmid ? `PMID ${r.pmid}` : '', r.doi ? `DOI ${r.doi}` : ''].filter(Boolean).join(', ');
   return `${r.authors} (${r.year}). ${r.title}. ${r.journal}${ids ? `. ${ids}` : ''}`;
 }
@@ -333,6 +348,27 @@ export function AtlasApp() {
   const [picking, setPicking] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [organ, setOrgan] = useState<string | null>(null);
+  const [organReady, setOrganReady] = useState(false);
+  const [returnFromOrgan, setReturnFromOrgan] = useState<string | undefined>(undefined);
+  // Gablota odsłaniana po onReady; zapas 5 s, gdyby moduł nie zgłosił gotowości (nie zostaje niewidoczna na zawsze).
+  useEffect(() => {
+    setOrganReady(false);
+    if (!organ) return;
+    if (!OrganView) {
+      setOrganReady(true);
+      return;
+    }
+    const t = window.setTimeout(() => setOrganReady(true), 5000);
+    return () => window.clearTimeout(t);
+  }, [organ]);
+  const closeOrgan = () => {
+    setReturnFromOrgan(organ ?? undefined);
+    setOrgan(null);
+  };
+  const openOrgan = (o: string) => {
+    setReturnFromOrgan(undefined);
+    setOrgan(o);
+  };
   const [level, setLevel] = useState<AtlasLevel>(readLevel);
   const [anchors, setAnchors] = useState<AtlasAnchorsFile | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -505,6 +541,11 @@ export function AtlasApp() {
   const change = isCard ? null : computeChange(content);
   const changeOn = changeMode && !!change;
   const quizShown = shownQuiz(content);
+  // ML3: źródła opisów ról widocznych w bieżącym momencie (bez źródeł już podanych przy liczbach)
+  const metricRefs = new Set(content.metrics.flatMap((m) => m.referenceIds));
+  const roleSources = [
+    ...new Set(content.labels.filter((l) => isShown(l.roleStatus?.[shownState])).flatMap((l) => l.referenceIds ?? [])),
+  ].filter((id) => !metricRefs.has(id));
   const groups = PALETTE.groups
     .map((g) => ({ ...g, systems: ATLAS_SYSTEMS.filter((s) => systemOfPlate(s.id)?.group === g.key) }))
     .filter((g) => g.systems.length);
@@ -651,6 +692,7 @@ export function AtlasApp() {
           <a href="#" className="shrink-0 self-center lg:self-auto lg:mt-auto px-2 lg:px-1 lg:pt-3 text-[14px] leading-tight text-slate-300 hover:text-white whitespace-nowrap">
             ← Podróż filmowa
           </a>
+          <SourcesLink className="shrink-0 self-center lg:self-auto px-2 lg:px-1 lg:pt-1 text-[14px] leading-tight text-slate-400 no-underline hover:underline whitespace-nowrap" />
         </nav>
         <div
           className="lg:hidden pointer-events-none absolute right-0 top-0 bottom-px w-14 flex items-center justify-end pr-2 text-xl font-bold text-slate-200"
@@ -720,23 +762,40 @@ export function AtlasApp() {
               return Atlas3DView ? (
                 <View3DBoundary fallback={unavailable}>
                   <Suspense fallback={<p className="h-full flex items-center justify-center text-slate-400">Wczytywanie widoku 3D…</p>}>
-                    <Atlas3DView system={systemId} state={shownState} level={level} onClose={() => setShow3d(false)} onOpenOrgan={setOrgan} />
+                    <Atlas3DView
+                      system={systemId}
+                      state={shownState}
+                      level={level}
+                      onClose={() => setShow3d(false)}
+                      onOpenOrgan={openOrgan}
+                      changeView={changeOn}
+                      returnFromOrgan={returnFromOrgan}
+                    />
                   </Suspense>
                 </View3DBoundary>
               ) : (
                 unavailable
               );
             })()}
+            {/* ML1: stały link do licencji także w widoku 3D (audyt komercyjny: §3(a)(1)(C) CC BY-SA); prawy dół, bo lewy dół zajmuje linia licencji Atlas3DView */}
+            <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
         {organ && (
           // Gablota narządu (M5, wizualizator) nad widokiem 3D; zamknięcie wraca do widoku 3D (setOrgan(null)).
-          <div className="absolute inset-x-0 top-0 bottom-0 z-[35] bg-[var(--atlas-bg)]" role="dialog" aria-label={`Gablota: ${organ}`}>
+          <div
+            className="absolute inset-x-0 top-0 bottom-0 z-[35] bg-[var(--atlas-bg)] transition-opacity duration-200"
+            style={{ opacity: organReady ? 1 : 0, pointerEvents: organReady ? undefined : 'none' }}
+            role="dialog"
+            aria-label={`Gablota: ${organ}`}
+            aria-hidden={!organReady}
+          >
             {(() => {
+              // Błąd modułu albo brak gabloty: komunikat od razu widoczny.
               const back = (
                 <div className="h-full flex flex-col items-center justify-center gap-3 text-slate-300">
                   <p>Gablota tego narządu nie jest jeszcze dostępna w tej wersji.</p>
-                  <button type="button" onClick={() => setOrgan(null)} className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm hover:bg-slate-700">
+                  <button type="button" onClick={closeOrgan} className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm hover:bg-slate-700">
                     Wróć do widoku 3D
                   </button>
                 </div>
@@ -744,13 +803,14 @@ export function AtlasApp() {
               return OrganView ? (
                 <View3DBoundary fallback={back}>
                   <Suspense fallback={<p className="h-full flex items-center justify-center text-slate-400">Wczytywanie gabloty…</p>}>
-                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={() => setOrgan(null)} />
+                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={closeOrgan} onReady={() => setOrganReady(true)} />
                   </Suspense>
                 </View3DBoundary>
               ) : (
                 back
               );
             })()}
+            <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
         {anchors && !narrow && (
@@ -968,6 +1028,17 @@ export function AtlasApp() {
                 <DraftMark on={!isShown(curriculum.status)} />
               </p>
             )}
+            {roleSources.length > 0 && (
+              // ML3: opisy ról na planszy (np. z OpenStax, CC BY 4.0) mają tu swój pełny podpis źródła.
+              <section className="flex flex-col gap-1" aria-label="Źródła opisów na planszy">
+                <h3 className="font-mono-tech text-[14px] tracking-[0.14em] uppercase text-slate-400">Źródła opisów na planszy</h3>
+                <ul className="text-[14px] text-slate-400 leading-snug list-disc pl-4">
+                  {roleSources.map((id) => (
+                    <li key={id}>{fullCite(id)}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {extended && <StatusNotes content={content} state={shownState} />}
             <p className="text-[14px] text-slate-400 leading-snug">
               {content.creditsPl}
@@ -984,8 +1055,24 @@ export function AtlasApp() {
               <a className="underline underline-offset-2 hover:text-slate-200" href="https://creativecommons.org/licenses/by/4.0/deed.pl" target="_blank" rel="noreferrer">
                 HuBMAP Human Reference Atlas – CC BY 4.0
               </a>{' '}
-              (NIH Visible Human / Indiana University). Zmiany w modelach: dopasowanie, wybór i uproszczenie struktur, kolory,
+              (NIH Visible Human / Indiana University)
+              {content.creditsPl.includes(BRAINDER_MARK) && (
+                <>
+                  ;{' '}
+                  <a className="underline underline-offset-2 hover:text-slate-200" href="https://brainder.org/brain-for-blender" target="_blank" rel="noreferrer">
+                    kora mózgu: Brain for Blender
+                  </a>{' '}
+                  (A. M. Winkler,{' '}
+                  <a className="underline underline-offset-2 hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/3.0/deed.pl" target="_blank" rel="noreferrer">
+                    CC BY-SA 3.0
+                  </a>
+                  ; w utworze zależnym CC BY-SA 4.0)
+                </>
+              )}
+              . Zmiany w modelach: dopasowanie, wybór i uproszczenie struktur, kolory,
               render. Modele z licencją niekomercyjną (NC) są zablokowane. Plansze atlasu: CC BY-SA 4.0.
+              <br />
+              Pełna lista źródeł, licencji i bibliotek: <SourcesLink />.
               <br />
               Klawisz S (gdy plansza ma fokus) przełącza moment. Podpis wyróżnia najechanie, klawisz Tab albo dotknięcie.
             </p>

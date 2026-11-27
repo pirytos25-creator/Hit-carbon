@@ -123,7 +123,11 @@ export function buildPlate(layout: AtlasPlateLayout, file: AtlasFactsFile): Atla
       role: { rest: r.textPl ?? '', sprint: s.textPl ?? '' },
       roleStatus: { rest: r.status, sprint: s.status },
     };
-    if (r.referenceIds.length) label.referenceIds = r.referenceIds;
+    if (r.provenance === 'textbook_consensus' || s.provenance === 'textbook_consensus')
+      label.roleTextbook = { rest: r.provenance === 'textbook_consensus', sprint: s.provenance === 'textbook_consensus' };
+    // źródła podpisu: oba stany (np. spoczynek to opis budowy bez źródła, a moment to opis z podręcznika – E1-K3)
+    const refs = [...new Set([...r.referenceIds, ...s.referenceIds])];
+    if (refs.length) label.referenceIds = refs;
     if (ev.rest || ev.sprint) label.evidence = ev.rest && ev.sprint && ev.rest === ev.sprint ? ev.rest : ev;
     if (s.conversionNote ?? r.conversionNote) label.conversionNote = u(s.conversionNote ?? r.conversionNote);
     return label;
@@ -160,7 +164,7 @@ export function buildPlate(layout: AtlasPlateLayout, file: AtlasFactsFile): Atla
   const summaryVerified: Partial<Record<AtlasState, AtlasVerifiedSummary>> = {};
   for (const st of ['rest', 'sprint'] as AtlasState[]) {
     const v = byId.get(`${layout.id}.summaryVerified.${st}`);
-    if (v) summaryVerified[st] = { text: v.textPl ?? '', referenceIds: v.referenceIds, source: v.checkedBy?.note ?? '' };
+    if (v) summaryVerified[st] = { text: v.textPl ?? '', referenceIds: v.referenceIds, source: v.notePl ?? '' };
   }
   const note = byId.get(`${layout.id}.protocolNote`);
   const refs = (st: AtlasState) => sum(st).referenceIds;

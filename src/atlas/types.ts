@@ -55,6 +55,8 @@ export interface AtlasLabel {
    * a opis roli tylko wtedy, gdy ma status 'checked_agent' (albo 'checked_human').
    */
   roleStatus?: Partial<Record<AtlasState, AtlasFactStatus>>;
+  /** Opis roli z provenance 'textbook_consensus' (E1-K3): dopisek „Wiedza podręcznikowa” tylko w Rozszerzonym. */
+  roleTextbook?: Partial<Record<AtlasState, boolean>>;
   /** Wymuszona strona podpisu; domyślnie strona bliższa kotwicy (linia nie przecina struktury). */
   side?: 'left' | 'right';
   /**

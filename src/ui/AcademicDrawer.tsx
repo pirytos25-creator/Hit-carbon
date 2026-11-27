@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import SourcesLink from '../credits/SourcesLink';
 import { BookOpen, ExternalLink, ShieldAlert, X, FlaskConical } from 'lucide-react';
 import { useBiogenesisStore } from '../core/SimulationCore';
 import { EVIDENCE_LEVEL_META, getClaimsForAct } from '../science/EducationalContent';
@@ -54,6 +55,8 @@ export function AcademicDrawer() {
           <div>
             <div className="font-display text-sm font-bold text-slate-100">Warstwa Akademicka i Źródła</div>
             <div className="text-[11px] text-slate-400">Akt {act.roman}: {act.title}</div>
+            {/* ML1: stały link do ekranu źródeł i licencji (modele, lektor, biblioteki) */}
+            <SourcesLink className="text-[11px] text-emerald-200" />
           </div>
         </div>
         <button

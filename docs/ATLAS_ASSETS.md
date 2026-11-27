@@ -12,6 +12,7 @@ Wszystko pobrano 2026-11-25 z oficjalnych źródeł i za darmo.
   - szkielet: 1244, trzewia: 254 (przepona, oskrzela)
   - układ krążenia: tylko 60. Jest słaby, dlatego dobrane zostało naczyniowe drzewo z HuBMAP (pkt 2).
 - Licencja: **CC BY-SA 4.0**. Trzeba podać autorów (Z-Anatomy, Gauthier Kervyn, Marcin Zieliński; BodyParts3D, DBCLS, CC BY-SA 2.1 JP). Modele pochodne trzeba udostępniać na tej samej licencji.
+- **Mózg: kora z Brain for Blender (Brainder).** Kora mózgu w Z-Anatomy (obiekty z podziałem Destrieux, np. `Precentral gyrus`, `Lat_Fis-ant-Vertical`) to siatki **Brain for Blender** autorstwa Andersona M. Winklera: https://brainder.org/brain-for-blender. Zostały wygenerowane w FreeSurfer 5.2.0 z MRI jednej osoby (12 wolumenów, Research Imaging Institute, UT Health San Antonio) i udostępnione przez autora na **CC BY-SA 3.0**. To **nie** są dane fsaverage ani inne pliki z dystrybucji FreeSurfera. W utworze zależnym (plansze, `public/atlas3d/mozg/za_body.glb`) licencja CC BY-SA 4.0 (BY-SA 3.0 §4(b) pozwala na późniejszą wersję). Atrybucja: „Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0”. `Readme.md` Z-Anatomy przypisuje „Brainder” University of Washington, co jest błędem. Decyzja użytkownika (k′): kora zostaje.
 - Uwaga: model ucha wewnętrznego (CC BY-NC-SA) i nerki (CC BY-NC) mają licencje „NC”. Nie używać ich w projekcie komercyjnym; do tego projektu nie są potrzebne.
 - Dołączono także `License.txt`, `Readme.md`, `TA2.csv` (terminologia anatomiczna) i `CheatSheet.png`.
 

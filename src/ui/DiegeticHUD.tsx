@@ -10,6 +10,7 @@ import { CinematicTimeline } from './CinematicTimeline';
 import { AcademicDrawer } from './AcademicDrawer';
 import { ContextLossBanner } from './ContextLossBanner';
 import { EphemeralBioCallout } from './EphemeralBioCallout';
+import SourcesLink from '../credits/SourcesLink';
 import { ExperienceMode } from '../types/biogenesis';
 
 export function DiegeticHUD() {
@@ -165,6 +166,10 @@ export function DiegeticHUD() {
               <span className="font-mono-tech text-slate-300">[← / →]</span> Zmiana Aktu ·{' '}
               <span className="font-mono-tech text-slate-300">[H]</span> Ukryj interfejs ·{' '}
               <span className="font-mono-tech text-slate-300">[F]</span> Pełny ekran
+            </div>
+            {/* ML1: stały link do ekranu źródeł i licencji (modele, lektor, biblioteki) */}
+            <div className="text-[11px] text-slate-400">
+              <SourcesLink />
             </div>
           </div>
         </div>
