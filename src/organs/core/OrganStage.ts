@@ -23,6 +23,9 @@ export interface TissueShaderExt { key: string; uniforms: Record<string, THREE.I
 /** Część do scalenia w grupę: siatka z glTF + klucz części (albo null = bez wyboru) + barwa tokenu. */
 export interface GroupPart { mesh: THREE.Mesh; part: string | null; color: string }
 
+/** S9 pokazu: jakość „Pokaz” (adres z ?pokaz) na mocnym komputerze; domyślnie Low (sprzęt szkolny, Intel UHD). */
+export const SHOW_QUALITY = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('pokaz');
+
 export class OrganStage {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
@@ -32,6 +35,8 @@ export class OrganStage {
   /** płaszczyzna przekroju (moduł ustawia normalną i położenie przez setCut) */
   readonly plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);
   content: OrganContent | null = null;
+  /** jakość „Pokaz”: MSAA, płótno w rozdzielczości ekranu (do 2×), moduły mogą zagęścić cząstki */
+  readonly high = SHOW_QUALITY;
   paused = false;
   reducedMotion = false;
   onFrame?: () => void;
@@ -46,9 +51,9 @@ export class OrganStage {
   private mainDist = 0.6;
 
   constructor(private host: HTMLElement, readonly config: OrganConfig, highlightLight: string) {
-    const t = tierParams('Low');
+    const t = tierParams(SHOW_QUALITY ? 'High' : 'Low');
     this.renderer = new THREE.WebGLRenderer({ antialias: t.msaa, alpha: true, stencil: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(1);
+    this.renderer.setPixelRatio(SHOW_QUALITY ? Math.min(2, window.devicePixelRatio || 1) : 1);
     this.renderer.localClippingEnabled = true;
     this.renderer.toneMapping = THREE.NoToneMapping; // profil `atlas` (zgodność barw z planszami)
     host.appendChild(this.renderer.domElement);

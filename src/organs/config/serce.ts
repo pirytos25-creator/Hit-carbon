@@ -39,6 +39,47 @@ const STEPS: OrganStep[] = [
     flags: F(true, false, true, true, false) },
 ];
 
+/**
+ * S5 pokazu: tony serca „lub-dub” z WebAudio (bez plików), w rytmie BioClock (tętno z faktu). Start dopiero po kliknięciu
+ * przełącznika (gest użytkownika: zasada autoodtwarzania przeglądarek). Ton = krótki niski sinus + przefiltrowany szum.
+ */
+class HeartSound {
+  private ctx: AudioContext | null = null;
+  private out: GainNode | null = null;
+  on = false;
+  enable(on: boolean) {
+    this.on = on;
+    if (on && !this.ctx) {
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.out = this.ctx.createGain();
+      this.out.gain.value = 0.5;
+      this.out.connect(this.ctx.destination);
+    }
+    if (this.ctx) void (on ? this.ctx.resume() : this.ctx.suspend());
+  }
+  private thump(at: number, freq: number, gain: number) {
+    const c = this.ctx!, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq * 1.6, at);
+    o.frequency.exponentialRampToValueAtTime(freq, at + 0.05);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(gain, at + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
+    o.connect(g).connect(this.out!);
+    o.start(at); o.stop(at + 0.2);
+  }
+  /** jedno uderzenie: ton I (zamknięcie zastawek przedsionkowo-komorowych), ton II po skurczu komór */
+  beat(hr: number) {
+    if (!this.on || !this.ctx || this.ctx.state !== 'running') return;
+    const t = this.ctx.currentTime + 0.02;
+    this.thump(t, 52, 0.9);
+    this.thump(t + Math.min(0.34, 0.3 * (60 / hr) + 0.05), 70, 0.55);
+  }
+  dispose() { void this.ctx?.close(); this.ctx = null; }
+}
+
 const firstNumber = (s: string | undefined) => { const m = s?.replace(',', '.').match(/(\d+(\.\d+)?)/); return m ? parseFloat(m[1]) : null; };
 
 async function load(stage: OrganStage, base: string): Promise<OrganContent> {
@@ -60,6 +101,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   const flags = { flow: true, flowFrozen: false, valves: true, contraction: true, impulse: false };
   let wallsTissue = true, heartRate = 60, density = 1, gateAV = 1, gateSL = 1, time = 0;
   const clock = new BioClock(), frame = createBioFrame(), weights = createHeartWeights();
+  const sound = new HeartSound();
+  let prevBeat = 0;
   const uImpulse = { value: 0 }, uImpT = { value: 0 }, uSA = { value: new THREE.Vector3() }, uAV = { value: new THREE.Vector3() };
   const impulse = {
     key: 'serce-impuls',
@@ -149,10 +192,10 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     const rAt = (u: number) => { let i = 1; while (i < fracs.length - 1 && fracs[i] < u) i++; const t = (u - fracs[i - 1]) / Math.max(1e-6, fracs[i] - fracs[i - 1]); return pp[i - 1].r + (pp[i].r - pp[i - 1].r) * Math.min(1, Math.max(0, t)); };
     const uAVv = fracs[pp.findIndex((q) => q.seg === 'valve_av')] ?? 0.4, uSLv = fracs[pp.findIndex((q) => q.seg === 'valve_sl')] ?? 0.6;
     const left = name.startsWith('left');
-    const count = Math.round(750 / sideCount(left)); // Low; mnożnik gęstości (sprint) zmienia widoczną liczbę
+    const count = Math.round((stage.high ? 1500 : 750) / sideCount(left)); // Low 750 na stronę, „Pokaz” 2×; mnożnik gęstości (sprint) zmienia widoczną liczbę
     const p = new FlowParticles({
       path: new FlowPath(curve, { area: (u) => Math.PI * Math.max(0.004, rAt(u)) ** 2 }), count,
-      geometry: createErythrocyteGeometry(0.0013, 10, 14),
+      geometry: stage.high ? createErythrocyteGeometry(0.0013, 26, 28) : createErythrocyteGeometry(0.0013, 10, 14),
       material: new THREE.MeshStandardMaterial({ color: left ? TOK.artery : TOK.vein, roughness: 0.5, clippingPlanes: stage.clippingPlanes }),
       radiusSpread: 0.006,
       speedScale: () => 0.16 * (heartRate / 60), // tempo przepływu rośnie z tętnem (poglądowo)
@@ -179,6 +222,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       podstawa: { az: 0, el: 35, dist: fr.dist * 0.97, target: c },
       przedsionek: { az: -18, el: 8, dist: 0.32, target: [mid.x, mid.y, mid.z] },
     },
+    dispose() { sound.dispose(); },
     applyFlags(f) {
       Object.assign(flags, f);
       for (const fl of flows) fl.p.mesh.visible = flags.flow;
@@ -186,6 +230,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     },
     setToggle(id, on) {
       if (id === 'cut') stage.setCut(on);
+      if (id === 'sound') sound.enable(on);
       if (id === 'walls' && on !== wallsTissue) {
         wallsTissue = on;
         if (L) stage.recolor(L, wall('L'));
@@ -216,6 +261,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       set(AV, 0, flags.valves ? gateAV : 1);
       set(SL, 0, flags.valves ? gateSL : 0);
       uImpT.value = clock.beatPhase;
+      if (run && clock.beatPhase < prevBeat) sound.beat(heartRate); // nowy cykl
+      prevBeat = clock.beatPhase;
       for (const fl of flows) {
         fl.p.mesh.count = Math.min(fl.base, Math.round(fl.base * Math.min(1, density / 1.4)));
         fl.p.advance(frame);
@@ -241,6 +288,7 @@ export const organ: OrganConfig = {
   toggles: [
     { id: 'cut', labelOn: 'Przekrój: włączony', labelOff: 'Przekrój: wyłączony', initial: true },
     { id: 'walls', labelOn: 'Ściany serca: mięsień', labelOff: 'Ściany serca: barwa krwi', initial: true },
+    { id: 'sound', labelOn: 'Dźwięk serca: włączony', labelOff: 'Dźwięk serca: wyłączony', initial: false },
   ],
   legend: [
     { swatch: 'dot', colors: [TOK.artery, TOK.vein], uiKey: 'legendBloodPl' },
