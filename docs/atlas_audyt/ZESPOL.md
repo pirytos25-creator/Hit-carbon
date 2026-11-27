@@ -190,3 +190,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - **Po odnowieniu limitu:** audyt M8b i M7, wpis danych gablot, szlify M9 (`ZLECENIA_otwarte.md`).
 - Scalone `0f3b75d`: partia 3b w `organs/nerka.json` (20), `watroba.json` (18), `mozg_gablota.json` (17); lekcja mózgu (10); partia 3a (47 jako Wiedza podręcznikowa). „Wiedza podręcznikowa” na ekranie: 201. Wizualizator: `answerPartsAlso` w quizie i komentarz B1 w FlowPath.
 - Scalone `b45f124`: rejestr zasobów gablot (check:licencje zielony według integratora), `server.fs.allow`. **Kolejka integratora wyczerpana.** Następne zadania dla integratora: M9 (S1 rama pełnoekranowa, S4, S7, S12) oraz przełączenie układu przy wyjściu z gabloty mózgu (krok 6).
+- **M7 limfatyczny PATROL scalony** (`c1c85aa`); do usunięcia `__harness__` (agent). Prośby hosta i ramy w `ZLECENIA_otwarte.md`.
