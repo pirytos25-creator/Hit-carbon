@@ -2,7 +2,20 @@
  "schemaVersion": 1,
  "description": "Rejestr zasobów produktu (ML6, audyt komercyjny: docs/atlas_audyt/AUDYT_KOMERCYJNY.md, zasada 2). Każdy plik w public/** (i w dist/ po buildzie) musi pasować do wpisu (pole paths: wzorce glob, pierwszy pasujący wpis wygrywa). Sprawdza: npm run check:licencje (scripts/check_licencje.mjs). Licencja wyniku spoza whitelist = błąd; status 'do_wymiany' = ostrzeżenie z numerem decyzji.",
  "checkedAt": "2026-11-27",
- "whitelist": ["CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "domena publiczna", "MIT", "ISC", "BSD", "Apache-2.0", "Zlib", "OFL-1.1", "własne"],
+ "whitelist": [
+  "CC0 1.0",
+  "CC BY 4.0",
+  "CC BY-SA 4.0",
+  "CC BY-SA 3.0",
+  "domena publiczna",
+  "MIT",
+  "ISC",
+  "BSD",
+  "Apache-2.0",
+  "Zlib",
+  "OFL-1.1",
+  "własne"
+ ],
  "licenseUrls": {
   "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
   "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
@@ -13,160 +26,408 @@
   "OFL-1.1": "https://openfontlicense.org/open-font-license-official-text/"
  },
  "sources": {
-  "z_anatomy": { "name": "Z-Anatomy, Startup.blend", "author": "Z-Anatomy (Gauthier Kervyn, Marcin Zieliński)", "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy", "version": "Z-Anatomy.zip md5 3eef9e6bf91c640421663334d55031da", "license": "CC BY-SA 4.0" },
-  "bodyparts3d": { "name": "BodyParts3D (baza modeli Z-Anatomy)", "author": "© The Database Center for Life Science (DBCLS)", "url": "https://lifesciencedb.jp/bp3d/", "version": "wersja w Z-Anatomy", "license": "CC BY-SA 2.1 JP" },
-  "brainder": { "name": "Brain for Blender (kora z podziałem Destrieux, w Z-Anatomy jako „Brainder”)", "author": "Anderson M. Winkler, brainder.org", "url": "https://brainder.org/brain-for-blender", "version": "siatki z FreeSurfer 5.2.0, MRI jednej osoby (2013)", "license": "CC BY-SA 3.0" },
-  "dundee_cranial": { "name": "Cranial Nerves and Foramina (w Z-Anatomy)", "author": "University of Dundee, CAHID", "url": null, "version": "wersja w Z-Anatomy", "license": "CC BY 4.0" },
-  "hubmap": { "name": "HuBMAP Human Reference Atlas, CCF 3D Reference Object Library", "author": "HuBMAP; NIH Visible Human / Indiana University", "url": "https://github.com/hubmapconsortium/ccf-3d-reference-object-library", "version": "VH Male / VH Female (v1.2–v1.4, wg docs/LICENSES_AND_ASSETS.md §6)", "license": "CC BY 4.0" },
-  "allen_v12": { "name": "Allen_M_Brain (HuBMAP HRA v1.2)", "author": "Allen Institute for Brain Science", "url": "https://3d.nih.gov/entries/20960", "version": "v1.2 (przed zmianą licencji 1.09.2022)", "license": "warunki Allen v1.2 (bez użytku komercyjnego)" },
-  "pdb": { "name": "RCSB Protein Data Bank / wwPDB", "author": "autorzy struktur (5H53, 8H9T, 5XTD, 3KG2, 1B8M)", "url": "https://www.rcsb.org/", "version": "pliki .cif/.pdb pobrane 2026", "license": "CC0 1.0" },
-  "makehuman": { "name": "MakeHuman / MPFB2 (siatka bazowa, targety, szkielet game_engine)", "author": "MakeHuman Community", "url": "https://static.makehumancommunity.org/mpfb.html", "version": "MPFB2 w Blenderze 5.2.1", "license": "CC0 1.0" },
-  "polyhaven": { "name": "Poly Haven, HDRI studio_small_09 (1K)", "author": "Poly Haven", "url": "https://polyhaven.com/a/studio_small_09", "version": "1k .hdr", "license": "CC0 1.0" },
-  "edge_tts": { "name": "Microsoft Edge „Czytaj na głos” przez edge-tts", "author": "Microsoft (głosy pl-PL-MarekNeural, pl-PL-ZofiaNeural)", "url": "https://github.com/rany2/edge-tts", "version": "nagrania 2026", "license": "brak potwierdzonego prawa do komercji" },
-  "biogenesis": { "name": "BIOGENESIS (opracowanie własne)", "author": "autorzy projektu BIOGENESIS", "url": null, "version": "repozytorium", "license": "własne" }
+  "z_anatomy": {
+   "name": "Z-Anatomy, Startup.blend",
+   "author": "Z-Anatomy (Gauthier Kervyn, Marcin Zieliński)",
+   "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+   "version": "Z-Anatomy.zip md5 3eef9e6bf91c640421663334d55031da",
+   "license": "CC BY-SA 4.0"
+  },
+  "bodyparts3d": {
+   "name": "BodyParts3D (baza modeli Z-Anatomy)",
+   "author": "© The Database Center for Life Science (DBCLS)",
+   "url": "https://lifesciencedb.jp/bp3d/",
+   "version": "wersja w Z-Anatomy",
+   "license": "CC BY-SA 2.1 JP"
+  },
+  "brainder": {
+   "name": "Brain for Blender (kora z podziałem Destrieux, w Z-Anatomy jako „Brainder”)",
+   "author": "Anderson M. Winkler, brainder.org",
+   "url": "https://brainder.org/brain-for-blender",
+   "version": "siatki z FreeSurfer 5.2.0, MRI jednej osoby (2013)",
+   "license": "CC BY-SA 3.0"
+  },
+  "dundee_cranial": {
+   "name": "Cranial Nerves and Foramina (w Z-Anatomy)",
+   "author": "University of Dundee, CAHID",
+   "url": null,
+   "version": "wersja w Z-Anatomy",
+   "license": "CC BY 4.0"
+  },
+  "hubmap": {
+   "name": "HuBMAP Human Reference Atlas, CCF 3D Reference Object Library",
+   "author": "HuBMAP; NIH Visible Human / Indiana University",
+   "url": "https://github.com/hubmapconsortium/ccf-3d-reference-object-library",
+   "version": "VH Male / VH Female (v1.2–v1.4, wg docs/LICENSES_AND_ASSETS.md §6)",
+   "license": "CC BY 4.0"
+  },
+  "allen_v12": {
+   "name": "Allen_M_Brain (HuBMAP HRA v1.2)",
+   "author": "Allen Institute for Brain Science",
+   "url": "https://3d.nih.gov/entries/20960",
+   "version": "v1.2 (przed zmianą licencji 1.09.2022)",
+   "license": "warunki Allen v1.2 (bez użytku komercyjnego)"
+  },
+  "pdb": {
+   "name": "RCSB Protein Data Bank / wwPDB",
+   "author": "autorzy struktur (5H53, 8H9T, 5XTD, 3KG2, 1B8M)",
+   "url": "https://www.rcsb.org/",
+   "version": "pliki .cif/.pdb pobrane 2026",
+   "license": "CC0 1.0"
+  },
+  "makehuman": {
+   "name": "MakeHuman / MPFB2 (siatka bazowa, targety, szkielet game_engine)",
+   "author": "MakeHuman Community",
+   "url": "https://static.makehumancommunity.org/mpfb.html",
+   "version": "MPFB2 w Blenderze 5.2.1",
+   "license": "CC0 1.0"
+  },
+  "polyhaven": {
+   "name": "Poly Haven, HDRI studio_small_09 (1K)",
+   "author": "Poly Haven",
+   "url": "https://polyhaven.com/a/studio_small_09",
+   "version": "1k .hdr",
+   "license": "CC0 1.0"
+  },
+  "edge_tts": {
+   "name": "Microsoft Edge „Czytaj na głos” przez edge-tts",
+   "author": "Microsoft (głosy pl-PL-MarekNeural, pl-PL-ZofiaNeural)",
+   "url": "https://github.com/rany2/edge-tts",
+   "version": "nagrania 2026",
+   "license": "brak potwierdzonego prawa do komercji"
+  },
+  "biogenesis": {
+   "name": "BIOGENESIS (opracowanie własne)",
+   "author": "autorzy projektu BIOGENESIS",
+   "url": null,
+   "version": "repozytorium",
+   "license": "własne"
+  }
  },
  "entries": [
   {
-   "paths": ["public/atlas/mozg/*.webp", "public/atlas/nerwowy/*.webp"],
+   "paths": [
+    "public/atlas/mozg/*.webp",
+    "public/atlas/nerwowy/*.webp"
+   ],
    "what": "Rendery plansz mózg i nerwowy (z korą mózgu)",
-   "sources": ["z_anatomy", "bodyparts3d", "brainder", "dundee_cranial"],
+   "sources": [
+    "z_anatomy",
+    "bodyparts3d",
+    "brainder",
+    "dundee_cranial"
+   ],
    "license": "CC BY-SA 4.0",
    "changes": "wybór i uproszczenie struktur, przekroje, kolory układów, render 2D",
    "attributionIn": "creditsPl planszy, stopka licencji, #zrodla",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/atlas/*/*.webp"],
+   "paths": [
+    "public/atlas/*/*.webp"
+   ],
    "what": "Rendery pozostałych plansz atlasu (widoki i zbliżenia)",
-   "sources": ["z_anatomy", "bodyparts3d", "hubmap", "pdb", "biogenesis"],
+   "sources": [
+    "z_anatomy",
+    "bodyparts3d",
+    "hubmap",
+    "pdb",
+    "biogenesis"
+   ],
    "license": "CC BY-SA 4.0",
    "changes": "dopasowanie HuBMAP do szkieletu Z-Anatomy, wybór i uproszczenie struktur, przekroje, kolory, render 2D; schematy wnętrza (kość, kora nadnercza, pęcherzyk, nefron, skóra, naczynia chłonne) własne",
    "note": "Źródła na planszę: docs/LICENSES_AND_ASSETS.md §6 „Układy”. Zbliżenia oddechowy, wydalniczy, powłokowy (detail) to czysta geometria własna.",
    "attributionIn": "creditsPl planszy, stopka licencji, #zrodla",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/atlas/_lokalizator/*"],
+   "paths": [
+    "public/atlas/_lokalizator/*"
+   ],
    "what": "Lokalizator: sylwetka ciała (przód, bok) i jej dane",
-   "sources": ["z_anatomy", "bodyparts3d"],
+   "sources": [
+    "z_anatomy",
+    "bodyparts3d"
+   ],
    "license": "CC BY-SA 4.0",
    "changes": "powłoka z mięśni, kości i trzewi (remesh 11 mm), render płaski",
    "attributionIn": "public/atlas/_lokalizator/ATRYBUCJA.txt",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/atlas/*/anchors.json", "public/atlas/*/flows.json", "public/atlas/*/flows3d.json", "public/atlas3d/*/bindings.json"],
+   "paths": [
+    "public/atlas/*/anchors.json",
+    "public/atlas/*/flows.json",
+    "public/atlas/*/flows3d.json",
+    "public/atlas3d/*/bindings.json"
+   ],
    "what": "Dane plansz: kotwice podpisów, tory przepływów, powiązania siatek",
-   "sources": ["biogenesis"],
+   "sources": [
+    "biogenesis"
+   ],
    "license": "własne",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/atlas/*/signature/*", "public/atlas/LICENSE-ASSETS.txt", "public/atlas3d/LICENSE-ASSETS.txt"],
+   "paths": [
+    "public/atlas/*/signature/*",
+    "public/atlas/LICENSE-ASSETS.txt",
+    "public/atlas3d/LICENSE-ASSETS.txt"
+   ],
    "what": "Grafiki wyróżników plansz (M6) i pliki licencji zasobów",
-   "sources": ["biogenesis"],
+   "sources": [
+    "biogenesis"
+   ],
    "license": "własne",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/atlas3d/mozg/*.glb", "public/atlas3d/nerwowy/*.glb"],
+   "paths": [
+    "public/atlas3d/mozg/*.glb",
+    "public/atlas3d/nerwowy/*.glb"
+   ],
    "what": "Modele 3D atlasu z korą mózgu (budowane: npm run atlas:export3d, poza Gitem)",
-   "sources": ["z_anatomy", "bodyparts3d", "brainder", "dundee_cranial"],
+   "sources": [
+    "z_anatomy",
+    "bodyparts3d",
+    "brainder",
+    "dundee_cranial"
+   ],
    "license": "CC BY-SA 4.0",
    "changes": "decymacja, scalenie siatek, rury z krzywych, kompresja meshopt",
    "note": "manifest.json mózgu nie podaje jeszcze autora kory (Winkler) – zadanie Wizualizatora; ekran #zrodla dopisuje go do czasu poprawki.",
    "attributionIn": "manifest.json (attribution), #zrodla",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/atlas3d/*/*.glb", "public/atlas3d/_shared/*.glb", "public/atlas3d/*/manifest.json", "public/atlas3d/*/anchors3d.json", "public/atlas3d/*/flows3d.json", "public/atlas3d/_shared/ids.json"],
+   "paths": [
+    "public/atlas3d/*/*.glb",
+    "public/atlas3d/_shared/*.glb",
+    "public/atlas3d/*/manifest.json",
+    "public/atlas3d/*/anchors3d.json",
+    "public/atlas3d/*/flows3d.json",
+    "public/atlas3d/_shared/ids.json"
+   ],
    "what": "Modele 3D atlasu i ich opisy (budowane: npm run atlas:export3d, poza Gitem)",
-   "sources": ["z_anatomy", "bodyparts3d", "hubmap"],
+   "sources": [
+    "z_anatomy",
+    "bodyparts3d",
+    "hubmap"
+   ],
    "license": "CC BY-SA 4.0",
    "changes": "decymacja, scalenie siatek, rury z krzywych, dopasowanie HuBMAP (atlas_lib.align_hubmap), meshopt",
    "attributionIn": "manifest.json (attribution), linia licencji widoku 3D, #zrodla",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/models/athlete_gym.glb"],
+   "paths": [
+    "public/atlas3d/_organs/mozg_gablota/*"
+   ],
+   "what": "Gablota mózgu (M8c): model 3D i dane ścieżek",
+   "sources": [
+    "z_anatomy",
+    "bodyparts3d",
+    "brainder"
+   ],
+   "license": "CC BY-SA 4.0",
+   "changes": "wybór struktur mózgu i rdzenia, decymacja, eksport GLB",
+   "attributionIn": "#zrodla, stopka gabloty",
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
+  },
+  {
+   "paths": [
+    "public/atlas3d/_organs/serce/*"
+   ],
+   "what": "Gablota serca (M5): model 3D serca i ścieżki krwinek (blender/biomotion/export_heart.py)",
+   "sources": [
+    "hubmap",
+    "biogenesis"
+   ],
+   "license": "CC BY 4.0",
+   "changes": "decymacja, podział na części, przekrój, ścieżki przepływu (własne)",
+   "attributionIn": "stopka gabloty („Model serca: HuBMAP / NIH Visible Human (CC BY 4.0)”), #zrodla",
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
+  },
+  {
+   "paths": [
+    "public/atlas3d/_organs/nerka/*",
+    "public/atlas3d/_organs/watroba/*"
+   ],
+   "what": "Gabloty nerki i wątroby (M8, wzór): modele 3D i dane; przed użyciem potwierdzić źródło (HuBMAP CC BY 4.0 albo Z-Anatomy CC BY-SA 4.0 – bez nerki NC z Z-Anatomy)",
+   "sources": [
+    "hubmap",
+    "z_anatomy",
+    "bodyparts3d"
+   ],
+   "license": "CC BY-SA 4.0",
+   "changes": "do uzupełnienia przy eksporcie",
+   "note": "Wzór: przy pierwszym eksporcie zawęzić sources i license do faktycznego źródła pliku.",
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
+  },
+  {
+   "paths": [
+    "public/models/athlete_gym.glb"
+   ],
    "what": "Film: postać sportowca z siłownią i narządami wewnątrz",
-   "sources": ["makehuman", "hubmap", "biogenesis"],
+   "sources": [
+    "makehuman",
+    "hubmap",
+    "biogenesis"
+   ],
    "license": "CC BY 4.0",
    "changes": "sylwetka, animacje biegu (NLA), szkielet i narządy uproszczone (serce i płuca z HuBMAP), sprzęt siłowni własny",
    "attributionIn": "#zrodla (film)",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["public/models/cardiopulmonary.glb"],
+   "paths": [
+    "public/models/cardiopulmonary.glb"
+   ],
    "what": "Film: serce, naczynia serca i płuca",
-   "sources": ["hubmap"],
+   "sources": [
+    "hubmap"
+   ],
    "license": "CC BY 4.0",
    "changes": "decymacja, shape keys skurczu i oddechu, przekrój, materiały",
    "attributionIn": "#zrodla (film)",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
-  },
-  {
-   "paths": ["public/models/brain_macro.glb"],
-   "what": "Film: mózg (akty 2, 8, 10)",
-   "sources": ["allen_v12"],
-   "license": "warunki Allen v1.2 (bez użytku komercyjnego)",
-   "inProduct": true, "status": "do_wymiany", "decision": "(m) przebudowa z kory Brain for Blender (Z-Anatomy, CC BY-SA), Wizualizator, pierwsza pozycja ML po M5",
+   "inProduct": true,
+   "status": "ok",
    "checked": "2026-11-27"
   },
   {
-   "paths": ["public/models/mitochondrion.glb", "public/models/synapse_hero.glb"],
+   "paths": [
+    "public/models/brain_macro.glb"
+   ],
+   "what": "Film: mózg (akty 2, 8, 10)",
+   "sources": [
+    "allen_v12"
+   ],
+   "license": "warunki Allen v1.2 (bez użytku komercyjnego)",
+   "inProduct": true,
+   "status": "do_wymiany",
+   "decision": "(m) przebudowa z kory Brain for Blender (Z-Anatomy, CC BY-SA), Wizualizator, pierwsza pozycja ML po M5",
+   "checked": "2026-11-27"
+  },
+  {
+   "paths": [
+    "public/models/mitochondrion.glb",
+    "public/models/synapse_hero.glb"
+   ],
    "what": "Film: mitochondrium (syntaza ATP, łańcuch oddechowy) i synapsa (AMPA, BDNF)",
-   "sources": ["pdb", "biogenesis"],
+   "sources": [
+    "pdb",
+    "biogenesis"
+   ],
    "license": "CC0 1.0",
    "changes": "uproszczone modele zbudowane na podstawie współrzędnych PDB 8H9T, 5XTD, 3KG2, 1B8M; reszta geometrii własna",
    "note": "Wynik zawiera geometrię własną (licencja projektu) na bazie danych CC0.",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
-  },
-  {
-   "paths": ["public/models/muscle_sarcomere.glb", "public/models/neural_forest.glb", "public/models/bloodstream_tunnel.glb"],
-   "what": "Film: sarkomer, „las neuronów”, tunel naczynia",
-   "sources": ["biogenesis"],
-   "license": "własne",
-   "changes": "modele proceduralne (blender/gen_03, gen_05, gen_06)",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
-  },
-  {
-   "paths": ["public/textures/studio_small_09_1k.hdr"],
-   "what": "Film: oświetlenie HDRI",
-   "sources": ["polyhaven"],
-   "license": "CC0 1.0",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
-  },
-  {
-   "paths": ["public/audio/narration/popular/*.mp3", "public/audio/narration/academic/*.mp3"],
-   "what": "Film: lektor (68 nagrań)",
-   "sources": ["edge_tts"],
-   "license": "brak potwierdzonego prawa do komercji",
-   "inProduct": true, "status": "do_wymiany", "decision": "(n) lokalny Piper z głosem o licencji dopuszczającej komercję (integrator, ML, po zgodzie na pobranie)",
+   "inProduct": true,
+   "status": "ok",
    "checked": "2026-11-27"
   },
   {
-   "paths": ["public/audio/narration/manifest.json"],
-   "what": "Film: manifest narracji (teksty i czasy)",
-   "sources": ["biogenesis"],
+   "paths": [
+    "public/models/muscle_sarcomere.glb",
+    "public/models/neural_forest.glb",
+    "public/models/bloodstream_tunnel.glb"
+   ],
+   "what": "Film: sarkomer, „las neuronów”, tunel naczynia",
+   "sources": [
+    "biogenesis"
+   ],
    "license": "własne",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "changes": "modele proceduralne (blender/gen_03, gen_05, gen_06)",
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["dist/draco/*"],
+   "paths": [
+    "public/textures/studio_small_09_1k.hdr"
+   ],
+   "what": "Film: oświetlenie HDRI",
+   "sources": [
+    "polyhaven"
+   ],
+   "license": "CC0 1.0",
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
+  },
+  {
+   "paths": [
+    "public/audio/narration/popular/*.mp3",
+    "public/audio/narration/academic/*.mp3"
+   ],
+   "what": "Film: lektor (68 nagrań)",
+   "sources": [
+    "edge_tts"
+   ],
+   "license": "brak potwierdzonego prawa do komercji",
+   "inProduct": true,
+   "status": "do_wymiany",
+   "decision": "(n) lokalny Piper z głosem o licencji dopuszczającej komercję (integrator, ML, po zgodzie na pobranie)",
+   "checked": "2026-11-27"
+  },
+  {
+   "paths": [
+    "public/audio/narration/manifest.json"
+   ],
+   "what": "Film: manifest narracji (teksty i czasy)",
+   "sources": [
+    "biogenesis"
+   ],
+   "license": "własne",
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
+  },
+  {
+   "paths": [
+    "dist/draco/*"
+   ],
    "what": "Dekoder Draco (kopiowany przy buildzie z pakietu three, vite.config.ts)",
    "sources": [],
    "license": "Apache-2.0",
    "attributionIn": "dist/draco/LICENSE.txt, NOTICE",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   },
   {
-   "paths": ["dist/assets/*.woff2", "dist/assets/*.woff"],
+   "paths": [
+    "dist/assets/*.woff2",
+    "dist/assets/*.woff"
+   ],
    "what": "Czcionki Figtree, JetBrains Mono, Noto Sans (@fontsource)",
    "sources": [],
    "license": "OFL-1.1",
    "attributionIn": "NOTICE, #zrodla",
-   "inProduct": true, "status": "ok", "checked": "2026-11-27"
+   "inProduct": true,
+   "status": "ok",
+   "checked": "2026-11-27"
   }
  ]
 }
