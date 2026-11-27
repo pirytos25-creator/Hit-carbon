@@ -96,16 +96,24 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
   const keepOut = 14 * u + R * 0.6; // wolne pole wokół kotwic podpisów (kontrakt §3)
   const anchorList = useMemo(() => Object.values(anchorPts), [anchorPts]);
   const hidden = (p: [number, number]) => anchorList.some((a) => Math.hypot(a[0] - p[0], a[1] - p[1]) < keepOut);
+  // Koniec ruchu: ostatni punkt toru poza wolnym polem kotwic (tor kończy się w mięśniu tuż przy podpisie
+  // n. strzałkowego głębokiego; błysk i stopklatka „mięsień” nie mogą go zasłaniać).
+  const endArc = useMemo(() => {
+    if (!tr) return 0;
+    let s = tr.len;
+    while (s > 0 && anchorList.some((a) => { const p = at(tr, s); return Math.hypot(a[0] - p[0], a[1] - p[1]) < keepOut; })) s -= 2 * u;
+    return Math.max(0, s);
+  }, [tr, anchorList, keepOut, u]);
 
   // etapy: kora (start toru z tyłu), rdzeń, nerw, mięsień (koniec); z przodu tor zaczyna się w rdzeniu
   const stages = useMemo(() => {
     if (!tr) return [];
     const near = (a: string, fallback: number) => (anchorPts[a] ? nearestArc(tr, anchorPts[a]) : fallback * tr.len);
     const s = view === 'back'
-      ? [0.02 * tr.len, near('spinal_cord', 0.2), near('sciatic', 0.55), tr.len]
-      : [0.04 * tr.len, near('sciatic', 0.4), tr.len];
-    return s.map((x) => Math.max(0, Math.min(tr.len, x)));
-  }, [tr, anchorPts, view]);
+      ? [0.02 * tr.len, near('spinal_cord', 0.2), near('sciatic', 0.55), endArc]
+      : [0.04 * tr.len, near('sciatic', 0.4), endArc];
+    return s.map((x) => Math.max(0, Math.min(endArc, x)));
+  }, [tr, anchorPts, view, endArc]);
 
   const pulseRefs = useRef<(SVGImageElement | null)[]>([]);
   const flashRef = useRef<SVGImageElement | null>(null);
@@ -121,7 +129,7 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
     const live: number[] = []; // położenia (px) biegnących pakietów
     // start w stanie ustalonym bieżącego momentu (bez pustego toru po wejściu)
     const sp0 = spacingM(stateRef.current) * pxPerM;
-    for (let s = tr.len - 1e-3; s >= 0; s -= sp0) live.push(s);
+    for (let s = endArc - 1e-3; s >= 0; s -= sp0) live.push(s);
     let phase = 0; // ułamek odstępu przebyty od ostatniego pakietu
     let flashAge = FLASH_SEC;
     let last = performance.now();
@@ -131,7 +139,7 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
       last = now;
       const step = speed * dt;
       for (let i = 0; i < live.length; i++) live[i] += step;
-      for (let i = live.length - 1; i >= 0; i--) if (live[i] >= tr.len) { live.splice(i, 1); flashAge = 0; }
+      for (let i = live.length - 1; i >= 0; i--) if (live[i] >= endArc) { live.splice(i, 1); flashAge = 0; }
       phase += step / (spacingM(stateRef.current) * pxPerM);
       while (phase >= 1) { phase -= 1; live.push((phase * spacingM(stateRef.current) * pxPerM)); }
       for (let i = 0; i < POOL; i++) {
@@ -147,7 +155,7 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
       flashAge += dt;
       const fl = flashRef.current;
       if (fl) {
-        const e = at(tr, tr.len);
+        const e = at(tr, endArc);
         const k = Math.min(1, flashAge / FLASH_SEC);
         const r = R * (1.2 + 1.6 * k);
         fl.setAttribute('x', String(e[0] - r));
@@ -162,12 +170,12 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
     return () => cancelAnimationFrame(raf);
     // hidden/R zależą od unit i kotwic, które zmieniają się razem z tr
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tr, pxPerM, reducedMotion, R]);
+  }, [tr, pxPerM, reducedMotion, R, endArc]);
 
   if (!tr || !pxPerM) return null;
 
   // licznik: na końcu toru, po stronie osi ciała (między nogami), na własnym tle (§5a)
-  const end = at(tr, tr.len);
+  const end = at(tr, endArc);
   const start = at(tr, 0);
   const side = Math.sign(start[0] - end[0]) || 1;
   const sprintOn = state01 >= 0.5;
@@ -183,7 +191,7 @@ export default function NerwowyImpuls({ view, state01, changeView, reducedMotion
     <g pointerEvents="none" aria-hidden={reducedMotion ? undefined : true}>
       {reducedMotion ? (
         (() => {
-          const p = at(tr, stages[stage] ?? tr.len);
+          const p = at(tr, stages[stage] ?? endArc);
           return (
             <>
               {!hidden(p) && <image href={SPRITE} x={p[0] - R} y={p[1] - R} width={2 * R} height={2 * R} />}
