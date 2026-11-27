@@ -141,3 +141,15 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - **(l) Użytek komercyjny w szkołach** (wymóg użytkownika): tylko licencje dopuszczające komercję. Cytaty ze źródeł NC-ND (StatPearls) i zastrzeżonych (Clinical Methods) poza danymi produktu. Audyt licencji prowadzi koordynator.
 - **(k′) Mózg Brainder zostaje** (decyzja użytkownika „A, zostaw”); pełna atrybucja Winklera wszędzie. Wykonują Wizualizator (stopka 3D, manifest, eksport) i integrator (plansza mózgu, ekran licencji, ATLAS_ASSETS, LICENSES_AND_ASSETS).
 - **Audyt komercyjny** zapisany (`AUDYT_KOMERCYJNY.md`); kamień **ML** w decyzji (po M5). Blokujące, czekają na decyzję użytkownika: mózg filmu (Allen v1.2) i lektor (Edge TTS). Wstrzymane automatyczne pobieranie OpenStax przez agentów.
+- **(m) Mózg filmu z Brainder** (decyzja użytkownika): Wizualizator, pierwsza pozycja ML zaraz po M5.
+- **(n) Lektor: Piper lokalnie** (decyzja użytkownika). Najpierw sprawdzenie licencji polskich głosów (podagent Dyrygenta, bez pobierania), potem zgoda użytkownika na pobranie konkretnych plików, potem generowanie (integrator, ML).
+- **E1-K3 partia 2 + licencje cytatów scalone** (`c52033d`): opisy ról na ekranie 164 → 224, „Wiedza podręcznikowa” 101, 21 cytatów NC-ND i zastrzeżonych usuniętych z danych (zostały w historii gita `1832819`, `6453b2c`; o czyszczeniu historii decyduje koordynator). 153 fakty mają cytaty ze źródeł bez potwierdzonej CC BY/CC0; prebuild w ML usunie je z bundla.
+- **Piper** (`dyrygent/piper_glosy_licencje.md`): rekomendacja `pl_PL-darkman-medium` (dane CC0, na liście komercyjnej Pipera), narzędzie `piper-tts` 1.8.0 (GPL, nie dotyczy audio). Czeka na zgodę użytkownika na pobranie.
+- **Piper pobrany za zgodą użytkownika („Tak, pobierz”, 2026-11-27):**
+  - `piper-tts` 1.8.0 (GPL-3.0, tylko narzędzie) w `atlas_raw/piper/venv`;
+  - głos `pl_PL-darkman-medium` (rewizja HF `5ec43b18…`, SHA-256 `cf757ee3…1530` zgodne, MODEL_CARD: dane CC0, baza rdh CC0) w `atlas_raw/piper/` (poza Gitem);
+  - dowód licencji: `docs/atlas_audyt/piper_darkman_MODEL_CARD.txt`; próbka: `docs/atlas_audyt/piper_probka_darkman.wav`.
+  - **Uwaga techniczna:** espeak w Piperze nie działa w ścieżce z „ź” („Luźny”). Dane espeak skopiowane do `C:\Users\piryt\piper-data\espeak-ng-data`; wywołanie przez API Pythona `PiperVoice.load(..., espeak_data_dir=...)` (przykład: `atlas_raw/piper/probka.py`).
+  - Generowanie 68 klipów: integrator w ML (normalizacja głośności, informacja „głos syntetyczny”).
+- **(o) Repo Hit-carbon publiczne** (decyzja użytkownika „Zostaw publiczne”). W historii publicznej: brain_macro v1.2, 68 MP3 z Edge, cytaty NC-ND z `1832819` (sprawdzone lokalnie: gałąź Wizualizatora zawiera 9868e79, 6453b2c, 1832819, 3c4afe7). Mózg z Brainder i Piper mają pierwszeństwo w ML po M5. Push i PR tylko na prośbę użytkownika. Sumy Pipera: `piper_SHA256SUMS.txt`.
+- **OpenStax na openstax.org jest od 19.03.2026 na CC BY-NC-SA** (`ZRODLA_FAKTOW.md`): cytaty OpenStax wychodzą z danych repo (integrator), a powrót jest możliwy po porównaniu z klonem b0058a7 (CC BY 4.0) za zgodą użytkownika. Partia 3 tylko z klonu i z Open Oregon.

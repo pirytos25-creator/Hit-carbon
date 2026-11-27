@@ -183,12 +183,24 @@ Kalendarzowo, przy 2–3 sesjach równolegle i sprawnych decyzjach: ok. 3–6 dn
 | Reżyser | scenariusz kroków filmu serca (M5; najwyżej 1 nowy ruch na krok) i specyfikacje 4 wyróżników (krwionośny ROZDZIAŁ, kostny KONSTRUKCJA, nerwowy IMPULS, powłokowy CIEPŁO): zmienna, Low, „Jak czytać” | `docs/atlas_rezyser/**` | teraz |
 | Agenci 4 układów | **M6 wyróżniki**: 2D `src/atlas/signatures/<uklad>.tsx` i 3D jako wtyczka do modułu według kontraktu | każdy tylko swoje pliki | po M4 i kontrakcie |
 
+### Źródła faktów po badaniu koordynatora (2026-11-27, `ZRODLA_FAKTOW.md`), decyzja Dyrygenta
+- **OpenStax A&P 2e na openstax.org jest od 19.03.2026 na CC BY-NC-SA 4.0** i zakazuje wprowadzania tekstu do modeli językowych. Nasze fakty „OpenStax CC BY 4.0” czytane z openstax.org (41 o sercu i 60 opisów ról) mają więc **niepotwierdzoną licencję cytatu**.
+- **Natychmiast:** dosłowne cytaty OpenStax wychodzą z danych w repozytorium. Dowód zostaje w dokumentacji kontroli, tak jak przy StatPearls. W `ScientificReferences` źródło dostaje `sourceLicense` „CC BY-NC-SA 4.0 (openstax.org od 2026-03-19)”. Polskie zdania to nasze własne opracowanie faktów i zostają z podpisem „Na podstawie: Betts i in., Anatomy and Physiology 2e, OpenStax”.
+- **Po zgodzie użytkownika na pobranie:**
+  - tekstowy, rzadki klon modułów repozytorium GitHub `openstax/osbooks-anatomy-physiology` na commicie `b0058a7` (11.03.2026, LICENSE CC BY 4.0, licencja nieodwołalna), z grepem pod klauzulę AI;
+  - porównanie naszych cytatów z tą wersją. Zgodne wracają z odnośnikiem „CC BY 4.0 (wersja repozytorium b0058a7)”, niezgodne idą do przeglądu.
+- **Partia 3** (nerka, wątroba, mózg, 62 wpisy do potwierdzenia, naczynia włosowate, pole nóg kory):
+  - źródło główne: wyłącznie ten klon;
+  - drugie źródło: Open Oregon A&P 1e (CC BY-SA, oficjalny PDF);
+  - Wikipedia z permalinkiem tylko do sprawdzania krzyżowego;
+  - ZPE i BCcampus na razie nie.
+
 ### Kamień ML: licencje i wdrożenie w szkołach (po audycie komercyjnym, 2026-11-26)
 Podstawa: `docs/atlas_audyt/AUDYT_KOMERCYJNY.md` (koordynator) i wymóg (l). Kamień rusza **po M5**, żeby nie blokować gabloty serca. Pozycje blokujące czekają na decyzję użytkownika.
 
 | Pozycja | Kto | Kiedy |
 |---|---|---|
-| **Mózg filmu** (`brain_macro.glb`, Allen v1.2 bez komercji): przebudowa z kory Brainder (rekomendacja) albo Allen v1.3 | Wizualizator | **decyzja użytkownika** |
+| **Mózg filmu** (`brain_macro.glb`, Allen v1.2 bez komercji): **przebudowa z kory Brainder** (decyzja użytkownika (m)); usunięcie renderów v1.2 i pobierania Allen v1.2 | Wizualizator | zaraz po M5 (pierwsza pozycja ML) |
 | **Lektor filmu** (68 MP3 z Edge „Czytaj na głos”, brak zgody na komercję): Azure płatny / Piper lokalny / lektor-człowiek | integrator | **decyzja użytkownika** |
 | Ekran „Źródła i licencje” z manifestów i `creditsPl`, stały link w atlasie, 3D, filmie i gablotach | integrator | po M5 |
 | Krok prebuild: publiczne fakty bez `quote`, `checkedBy`, `auto` (152 cytaty poza bundlem); `check:licencje` z błędem, gdy w dist są te pola lub zewnętrzne CDN | integrator | po M5 |
