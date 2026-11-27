@@ -19,6 +19,8 @@ const BRAIN_RE = /gyr|sulc|lobule|pole|cuneus|insula|cingul|lat_fis|temporal pl
 
 export const ORGAN_ENTRIES: readonly OrganEntry[] = [
   { organ: 'serce', labelPl: 'serce', systems: ['krwionosny'], meshMatch: (id) => id.startsWith('hra:VH_M_Heart.glb/') },
+  // nerka: obie nerki HuBMAP w widoku moczowym otwierają gablotę (model gabloty: nerka lewa, ten sam plik HuBMAP)
+  { organ: 'nerka', labelPl: 'nerka', systems: ['wydalniczy'], meshMatch: (id) => /^hra:VH_M_Kidney_[LR]\.glb\//.test(id) },
   {
     organ: 'mozg_gablota', labelPl: 'mózg', systems: ['mozg', 'nerwowy'], diveAz: 90, diveDist: 0.95,
     // mózgowie Z-Anatomy (kora Brainder, móżdżek, pień, międzymózgowie); nerwy i rdzeń kręgowy nie otwierają gabloty
