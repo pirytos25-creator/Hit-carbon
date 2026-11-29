@@ -9,10 +9,11 @@ import { liveSimulationRef, useBiogenesisStore } from '../../core/SimulationCore
 
 export interface FilmHud { labelPl: string; value: string; protocolNote?: string }
 
-export async function loadHeroHud(system: string): Promise<FilmHud | null> {
+/** Licznik z metryki planszy: domyślnie metryka-bohater, albo wskazana `metricId` (np. akt 12: przebudowa kości). */
+export async function loadHeroHud(system: string, metricId?: string): Promise<FilmHud | null> {
   const [{ ATLAS_SYSTEMS }, { isShown }] = await Promise.all([import('../../atlas/plates'), import('../../atlas/palette')]);
   const c = ATLAS_SYSTEMS.find((s) => s.id === system)?.content;
-  const m = c?.metrics.find((x) => x.id === c.heroMetricId);
+  const m = c?.metrics.find((x) => x.id === (metricId ?? c.heroMetricId));
   if (!m || !isShown(m.status)) return null;
   const rest = m.rest && m.rest !== '—' ? `${m.rest} → ` : '';
   return { labelPl: m.labelPl, value: `${rest}${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined };

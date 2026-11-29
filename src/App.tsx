@@ -11,6 +11,7 @@ import { SceneManager } from './scenes/SceneManager';
 import { Labels3DOverlay } from './ui/Labels3DOverlay';
 import { DiegeticHUD } from './ui/DiegeticHUD';
 import { SignatureInsetLayer } from './ui/SignatureInsetLayer';
+import { LongTimeAxis } from './ui/LongTimeAxis';
 import { parseFilmLink } from './core/filmLink';
 import { getActById } from './core/TimelineEngine';
 import { ActId, ExperienceMode, QualityTier } from './types/biogenesis';
@@ -163,6 +164,7 @@ export function App() {
       </Canvas>
 
       <SignatureInsetLayer />
+      <LongTimeAxis />
       <DiegeticHUD />
     </div>
   );
