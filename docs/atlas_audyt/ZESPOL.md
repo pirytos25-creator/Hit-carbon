@@ -204,3 +204,5 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
   - M7: oddechowy, pokarmowy, moczowy, hormonalny, mięśniowy (WIP `355d8f2`), mózg; punkty kontrolne do Dyrygenta.
 - **2026-11-29: PRACA WSTRZYMANA.** Użytkownik na pytanie o wznowienie odpowiedział: „Jeszcze nie”. Wszyscy agenci dostali polecenie wstrzymania. Ruszamy dopiero na jego własne „wznów”.
   - Niescalone: Wizualizator `b3a872d` (warunki quizu mózgu, B1, `blood_trunk`), pomocnik (barwy nerki WIP, lekcja nerki do kontroli), commity WIP agentów M7.
+- **2026-11-29, użytkownik:** „ogolnie dokoncz to co zaczeli ale nie zaczynaja nowych dzialan” oraz „szybkie dokonczenie tego co zostlao zaczete”. Agenci kończą rozpoczęte prace: M7 (oddechowy, mięśniowy, moczowy, pokarmowy, hormonalny, mózg) i pomocnik K2 nerki. **Nie zaczynamy:** K3 wątroba, M9 u integratora, S6.
+- Scalone `985ba95`: warunki quizu mózgu, B1, `blood_trunk`. Kontrola lekcji nerki w toku.
