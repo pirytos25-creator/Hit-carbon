@@ -170,3 +170,26 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
   - agenci kostny i nerwowy: wzmocnienie efektu 3D na pokaz.
 - **Następne:** M7 (8 wyróżników: oddechowy, pokarmowy, moczowy, limfatyczny, hormonalny, mięśniowy, mózg, rozrodczy) po specyfikacjach Reżysera; potem M9 szlif i ścieżka pokazu.
 - Zlecenia w pliku: `side-session-notes/…/dyrygent/ZLECENIA_otwarte.md`.
+- **M7 ruszył** (2026-11-27): 8 agentów układów według `BRIEF_M7_wyrozniki.md` i `M7_SPECYFIKACJE_WYROZNIKOW.md` (Reżyser, `b12e0d6`). Hormonalny nie potwierdził odbioru wiadomości (sprawdzić później). Scenariusze M8 przekazane pomocnikowi i Wizualizatorowi. Szlify M9 rozpisane w `ZLECENIA_otwarte.md`.
+- Scalone `203121c`: źródło OpenStax b0058a7 (84 odwołania, blokada wersji NC-SA), lekcja gabloty serca (10 sprawdzonych tekstów), gablota bez panelu planszy (S1 częściowo). Otwarte: 2 wpisy rejestru dla gabloty serca (`check:licencje`).
+- **M8c ZALICZONY** (gablota mózgu, `a97b86c`) i kostny po wzmocnieniu fali. Teksty lekcji mózgu w kontroli (`M8c_lesson_kontrola.md`). Dane mózgu: `organs/mozg_gablota.json` (integrator). GLB gablot w głównym checkoucie skopiowane z worktree Wizualizatora (poza Gitem).
+
+## STAN DO WZNOWIENIA (2026-11-27, limit tygodniowy ok. 92%, odnowienie 29.11 ok. 11:00)
+- `atlas-uklady` = `ab6f01e` (lokalnie, bez push). Scalone dodatkowo:
+  - tory krwionośnego i `setStructureAlpha` (Wizualizator `b282cc3`, `6172b74`);
+  - kroki gabloty mózgu według §C;
+  - krwionośny ściany w zbliżeniu (`5e3012e`);
+  - nerwowy wyraźniejszy impuls (`f8fa618`).
+  Testy po `469ccb1`: build, tsc, check, check3d i selftest dają 0. Po `ab6f01e`: tsc (patrz commit).
+- **Teksty lekcji mózgu zatwierdzone** (`dyrygent/M8c_lesson_kontrola.md`, 10 tekstów). Integrator wpisuje je do `organs/mozg_gablota.json` razem z partią 3b. Wizualizator: 3 warunki (bez metryki tętna w kroku pnia, ukryte etykiety w quizie, quiz 3 uznaje także `precentral_gyrus`).
+- **W toku:**
+  - pomocnik M8b (nerka, wątroba; jeszcze bez punktu kontrolnego);
+  - M7: mięśniowy WIP `355d8f2` (brak zrzutów i pomiaru), pozostali agenci bez punktu kontrolnego; hormonalny bez potwierdzenia odbioru;
+  - integrator: partia 3b + lekcja mózgu, rejestr serca, `server.fs.allow`, partia 3a.
+- **Znane:** w atlasie 3D kamera nie podjeżdża bliżej niż 0,45 m, więc zbliżenie z krwinkami (krwionośny) wymaga ujęcia „zbliżenie uda” (do M9). Krok 6 gabloty mózgu (wyjazd do widoku nerwowego) wymaga przełączenia układu w `AtlasApp` (integrator, M9).
+- **Po odnowieniu limitu:** audyt M8b i M7, wpis danych gablot, szlify M9 (`ZLECENIA_otwarte.md`).
+- Scalone `0f3b75d`: partia 3b w `organs/nerka.json` (20), `watroba.json` (18), `mozg_gablota.json` (17); lekcja mózgu (10); partia 3a (47 jako Wiedza podręcznikowa). „Wiedza podręcznikowa” na ekranie: 201. Wizualizator: `answerPartsAlso` w quizie i komentarz B1 w FlowPath.
+- Scalone `b45f124`: rejestr zasobów gablot (check:licencje zielony według integratora), `server.fs.allow`. **Kolejka integratora wyczerpana.** Następne zadania dla integratora: M9 (S1 rama pełnoekranowa, S4, S7, S12) oraz przełączenie układu przy wyjściu z gabloty mózgu (krok 6).
+- **M7 limfatyczny PATROL scalony** (`c1c85aa`); do usunięcia `__harness__` (agent). Prośby hosta i ramy w `ZLECENIA_otwarte.md`.
+- **M7 rozrodczy DŁUGI CZAS scalony** (`82a86b3`). Do M9: przycisk „▶ pokaż” w 3D (zdarzenie `atlas:signature-play`), opcjonalnie oś czasu w panelu.
+- **M8b-K1 gablota nerki scalona** (`de30cce`, pomocnik): przekrój domknięty wokselami, nefron jako schemat, 7 kroków, wejście z moczowego, 90–117 FPS. Dalej K2 (lekcja nerki, nagranie) i K3 (wątroba). Limfatyczny bez `__harness__`.

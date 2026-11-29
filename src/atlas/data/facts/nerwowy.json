@@ -394,7 +394,7 @@
    "textPl": "Łańcuch zwojów współczulnych wzdłuż kręgosłupa („walcz lub uciekaj”)",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -534,7 +534,8 @@
    "quote": null,
    "locator": "StatPearls „Anatomy, Back, Lumbar Plexus” (2023), NBK545137, Introduction; PMID 31424721",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK545137/ ; https://pubmed.ncbi.nlm.nih.gov/31424721/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.lumbar_plexus.sprint",
@@ -544,27 +545,28 @@
    "view": "front",
    "structureId": "plexus_lumbalis",
    "state": "sprint",
-   "textPl": "Rozdziela rozkaz na biodro i udo",
+   "textPl": "Unerwia okolicę miednicy i przód kończyny dolnej",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_lumbar_plexus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_nerwowy.md",
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
     "rows": [
-     "#29",
-     "#34"
+     "nerwowy.role.lumbar_plexus.sprint"
     ],
-    "note": "#29, #34",
-    "reportInferred": true
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_lumbar_plexus",
+   "quote": "The lumbar plexus arises from all the lumbar spinal nerves and gives rise to nerves innervating the pelvic region and the anterior leg.",
+   "locator": "OS 2e (b0058a7), m46553, 13.4 The Peripheral Nervous System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46553/index.cnxml"
   },
   {
    "id": "nerwowy.role.femoral.rest",
@@ -595,7 +597,8 @@
    "quote": null,
    "locator": "StatPearls „Anatomy, Bony Pelvis and Lower Limb: Thigh Femoral Nerve” (2023), NBK556065, Introduction; PMID 32310525",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK556065/ ; https://pubmed.ncbi.nlm.nih.gov/32310525/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.femoral.sprint",
@@ -605,27 +608,28 @@
    "view": "front",
    "structureId": "n_femoralis",
    "state": "sprint",
-   "textPl": "Czworogłowy prostuje kolano",
+   "textPl": "Nerw przedniej strony kończyny dolnej; wychodzi ze splotu lędźwiowego",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_femoral_nerve"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_nerwowy.md",
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
     "rows": [
-     "#30",
-     "#34"
+     "nerwowy.role.femoral.sprint"
     ],
-    "note": "#30, #34",
-    "reportInferred": true
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_femoral_nerve",
+   "quote": "systemic nerve of the anterior leg that arises from the lumbar plexus",
+   "locator": "OS 2e (b0058a7), m46553, 13.4 The Peripheral Nervous System › Key Terms (glosariusz)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46553/index.cnxml"
   },
   {
    "id": "nerwowy.role.obturator.rest",
@@ -656,7 +660,8 @@
    "quote": null,
    "locator": "StatPearls „Anatomy, Abdomen and Pelvis, Obturator Nerve” (2023), NBK551640, Introduction; PMID 31869104",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551640/ ; https://pubmed.ncbi.nlm.nih.gov/31869104/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.obturator.sprint",
@@ -685,7 +690,7 @@
     ],
     "note": "#31, #34; fakty_draft_K3_ruch.md: StatPearls Lumbar Plexus, Nerves (obturator)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.deep_fibular.rest",
@@ -716,7 +721,8 @@
    "quote": null,
    "locator": "StatPearls „Anatomy, Bony Pelvis and Lower Limb: Calf Deep Peroneal Nerve (Deep Fibular Nerve)” (2025), NBK526033, Introduction; PMID 30252289",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK526033/ ; https://pubmed.ncbi.nlm.nih.gov/30252289/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.deep_fibular.sprint",
@@ -745,7 +751,7 @@
     ],
     "note": "#32, #34; fakty_draft_K3_ruch.md: StatPearls Lower Limb Nerves, Structure and Function"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.motor_cortex.rest",
@@ -776,7 +782,8 @@
    "quote": null,
    "locator": "StatPearls „Physiology, Motor Cortex” (2026), NBK542188, Introduction; PMID 31194345",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK542188/ ; https://pubmed.ncbi.nlm.nih.gov/31194345/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.motor_cortex.sprint",
@@ -786,28 +793,28 @@
    "view": "back",
    "structureId": "gyrus_precentralis",
    "state": "sprint",
-   "textPl": "Wysyła rozkaz ruchu do nóg",
+   "textPl": "Pobudza neurony rdzenia kręgowego, by wywołać skurcz mięśni szkieletowych; ma m.in. pole dla mięśni stóp i podudzi",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_lateral_cst",
-    "statpearls_pyramidal"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_nerwowy.md",
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
     "rows": [
-     "#33",
-     "#34"
+     "nerwowy.role.motor_cortex.sprint"
     ],
-    "note": "#33, #34",
-    "reportInferred": true
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_lateral_cst, statpearls_pyramidal",
+   "quote": "its principal output stimulates spinal cord neurons to stimulate skeletal muscle contraction […] The neurons responsible for musculature in the feet and lower legs are in the medial wall of the precentral gyrus",
+   "locator": "OS 2e (b0058a7), m46574, 14.3 Motor Responses",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46574/index.cnxml"
   },
   {
    "id": "nerwowy.role.spinal_cord.rest",
@@ -817,10 +824,10 @@
    "view": "back",
    "structureId": "medulla_spinalis",
    "state": "rest",
-   "textPl": "Koordynuje odruchy, łącząc drogi czucia i ruchu",
+   "textPl": "Odruchy rdzeniowe związane z postawą i równowagą",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -829,15 +836,16 @@
    "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "side-session-notes/dyrygent/E1K3_podpisy_kontrola.md",
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
     "rows": [
      "nerwowy.role.spinal_cord.rest"
     ],
-    "note": "E1-K3 partia 2: brzmienie wyszukującego, OK w rundzie 1 (2026-11-26)"
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "quote": "The coordination of reflexes depends on the integration of sensory and motor pathways in the spinal cord.",
-   "locator": "OpenStax A&P 2e (ISBN 978-1-951693-42-8), §13.2 The Central Nervous System",
-   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+   "quote": "the spinal cord, which initiates the spinal reflexes involved with posture and balance",
+   "locator": "OS 2e (b0058a7), m46557, 14.2 Central Processing",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46557/index.cnxml",
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7)"
   },
   {
    "id": "nerwowy.role.spinal_cord.sprint",
@@ -850,24 +858,25 @@
    "textPl": "Przekazuje rozkaz motoneuronom",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_corticospinal"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_nerwowy.md",
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
     "rows": [
-     "#21",
-     "#34"
+     "nerwowy.role.spinal_cord.sprint"
     ],
-    "note": "#21, #34",
-    "reportInferred": true
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_corticospinal",
+   "quote": "The upper motor neuron has its cell body in the primary motor cortex of the frontal lobe and synapses on the lower motor neuron, which is in the ventral horn of the spinal cord and projects to the skeletal muscle in the periphery.",
+   "locator": "OS 2e (b0058a7), m46574, 14.3 Motor Responses",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46574/index.cnxml"
   },
   {
    "id": "nerwowy.role.cauda_equina.rest",
@@ -877,28 +886,29 @@
    "view": "back",
    "structureId": "cauda_equina",
    "state": "rest",
-   "textPl": "Pęczek włókien nerwowych („ogon koński”): czucie i ruch",
+   "textPl": "Pęczek korzeni nerwów rdzeniowych poniżej pierwszego kręgu lędźwiowego",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_nbk513251"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
    "provenance": "textbook_consensus",
-   "accessMode": "abstract",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "side-session-notes/dyrygent/E1K3_podpisy_kontrola.md",
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
     "rows": [
      "nerwowy.role.cauda_equina.rest"
     ],
-    "note": "E1-K3 partia 2: brzmienie rundy 2, OK w trzeciej kontroli Dyrygenta (2026-11-26)"
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "quote": null,
-   "locator": "StatPearls „Anatomy, Back, Cauda Equina” (2023), NBK513251, Introduction; PMID 30020623",
-   "url": "https://www.ncbi.nlm.nih.gov/books/NBK513251/ ; https://pubmed.ncbi.nlm.nih.gov/30020623/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quote": "bundle of spinal nerve roots that descend from the lower spinal cord below the first lumbar vertebra and lie within the vertebral cavity",
+   "locator": "OS 2e (b0058a7), m46533, 13.2 The Central Nervous System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46533/index.cnxml",
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_nbk513251"
   },
   {
    "id": "nerwowy.role.cauda_equina.sprint",
@@ -908,28 +918,28 @@
    "view": "back",
    "structureId": "cauda_equina",
    "state": "sprint",
-   "textPl": "Korzenie L2–S3 niosą salwy do nóg",
+   "textPl": "Pęczek korzeni nerwów rdzeniowych poniżej pierwszego kręgu lędźwiowego",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_lumbar_spine",
-    "statpearls_lower_limb_nerves"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_nerwowy.md",
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
     "rows": [
-     "#35",
-     "#34"
+     "nerwowy.role.cauda_equina.sprint"
     ],
-    "note": "#35, #34",
-    "reportInferred": true
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_lumbar_spine, statpearls_lower_limb_nerves",
+   "quote": "bundle of spinal nerve roots that descend from the lower spinal cord below the first lumbar vertebra and lie within the vertebral cavity",
+   "locator": "OS 2e (b0058a7), m46533, 13.2 The Central Nervous System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46533/index.cnxml"
   },
   {
    "id": "nerwowy.role.sciatic.rest",
@@ -960,7 +970,8 @@
    "quote": null,
    "locator": "StatPearls „Anatomy, Sciatic Nerve” (2023), NBK482431, Introduction; PMID 29494038",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/ ; https://pubmed.ncbi.nlm.nih.gov/29494038/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.sciatic.sprint",
@@ -990,7 +1001,7 @@
     "note": "#36, #34",
     "reportInferred": true
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.common_fibular.rest",
@@ -1021,7 +1032,8 @@
    "quote": null,
    "locator": "StatPearls „Anatomy, Bony Pelvis and Lower Limb: Calf Common Peroneal Nerve (Common Fibular Nerve)” (2022), NBK532968, Introduction; PMID 30422563",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532968/ ; https://pubmed.ncbi.nlm.nih.gov/30422563/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.common_fibular.sprint",
@@ -1050,7 +1062,7 @@
     ],
     "note": "#37, #34; fakty_draft_K3_ruch.md: StatPearls Lower Limb Nerves, Structure and Function"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.tibial.rest",
@@ -1081,7 +1093,8 @@
    "quote": null,
    "locator": "StatPearls „Anatomy, Bony Pelvis and Lower Limb: Tibial Nerve” (2026), NBK537028, Introduction; PMID 30725713",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537028/ ; https://pubmed.ncbi.nlm.nih.gov/30725713/",
-   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md"
+   "quoteNote": "Cytat dowodowy poza repozytorium produktu (licencja źródła: CC BY-NC-ND 4.0): side-session-notes/dyrygent/E1K3_podpisy_wyszukane.md",
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.tibial.sprint",
@@ -1110,7 +1123,7 @@
     ],
     "note": "#38, #34; fakty_draft_K3_ruch.md: StatPearls Lower Limb Nerves, Structure and Function"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: brak potwierdzenia w OpenStax A&P 2e (b0058a7), sprawdzone grepem całego klonu; bez etykiety „Wiedza podręcznikowa”"
   },
   {
    "id": "nerwowy.role.motor_units.rest",
@@ -1123,7 +1136,7 @@
    "textPl": "Małe jednostki ruchowe włączają się pierwsze i dają słaby skurcz",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
