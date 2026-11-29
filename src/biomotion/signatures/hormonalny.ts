@@ -180,7 +180,9 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
     });
     drops.count = n;
     drops.instanceMatrix.needsUpdate = true;
-    liverMat.uniforms.uGlow.value = glowFor(liverAge) / GLOW_PEAK;
+    const lg = glowFor(liverAge) / GLOW_PEAK;
+    liverMat.uniforms.uGlow.value = lg;
+    for (const m of liverMeshes) m.visible = lg > 0.02; // bez rozbłysku wątroba nie kosztuje nic (brak wywołania rysowania)
     const fk = Math.min(1, flashAge / GLOW_SEC);
     flashMat.uniforms.uGlow.value = 1 - fk;
     flash.visible = fk < 1;
