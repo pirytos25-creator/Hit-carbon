@@ -84,8 +84,34 @@ const step = (id, titlePl, parts) => ({ id, titlePl, status: 'checked_agent', de
 const cbN = (row) => ({ report: 'side-session-notes/dyrygent/M8b_lesson_kontrola.md', rows: [row], note: `M8b_lesson_kontrola.md ${row}: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)` });
 const N = (s) => `nerka.${s}`;
 const stepN = (id, titlePl, facts) => ({ id, titlePl, status: 'checked_agent', derivedFrom: facts, checkedBy: cbN(id) });
-const INTERFACES = { nerka: { legendBloodPl: 'Krew uboga w tlen jest tu niebieska (kolor umowny).' } };
+const INTERFACES = {
+  nerka: { legendBloodPl: 'Krew uboga w tlen jest tu niebieska (kolor umowny).' },
+  watroba: { legendBloodPl: 'Krew uboga w tlen jest tu niebieska (kolor umowny).' },
+};
+// M8b-K3: lekcja gabloty wątroby, zatwierdzona (dyrygent/M8b_lesson_watroba_kontrola.md; pytanie 3 poprawione).
+const cbW = (row) => ({ report: 'side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md', rows: [row], note: `M8b_lesson_watroba_kontrola.md ${row}: zatwierdzone (kontrola Dyrygenta, 2026-11-29)` });
+const Wf = (s) => `watroba.${s}`;
+const stepW = (id, titlePl, facts) => ({ id, titlePl, status: 'checked_agent', derivedFrom: facts, checkedBy: cbW(id) });
+const GLUKOZA = 'pokarmowy.metric.tempo_oddawania_glukozy_do_krwi';
+const LESSON_WATROBA = {
+  goal: { id: 'watroba.lesson.goal', textPl: 'Co wątroba robi z krwią z jelit?', status: 'checked_agent', derivedFrom: [Wf('funkcja.przetwarzanie_droga')], checkedBy: cbW('cel') },
+  steps: [
+    stepW('najwiekszy_gruczol', 'Największy gruczoł', [Wf('role.liver')]),
+    stepW('najpierw_do_watroby', 'Najpierw do wątroby', [Wf('role.portal_vein'), Wf('funkcja.przetwarzanie_droga')]),
+    stepW('zrazik', 'Zrazik', [Wf('role.lobule')]),
+    stepW('glikogen', 'Magazyn glikogenu', [Wf('funkcja.glikogen')]),
+    stepW('zolc', 'Żółć', [Wf('funkcja.zolc')]),
+    stepW('droga_zolci', 'Droga żółci', [Wf('role.gallbladder'), Wf('role.bile_ducts')]),
+    stepW('sprint', 'Sprint: magazyn otwiera się', [Wf('funkcja.oddawanie_skladnikow'), GLUKOZA]),
+  ],
+  quiz: [
+    { id: 'watroba.quiz.zyla_wrotna', kind: 'pick_part', questionPl: 'Wskaż żyłę wrotną.', answerPart: 'portal_vein', factId: Wf('role.portal_vein'), status: 'checked_agent', derivedFrom: [Wf('role.portal_vein')], checkedBy: cbW('quiz żyła wrotna') },
+    { id: 'watroba.quiz.pecherzyk', kind: 'pick_part', questionPl: 'Wskaż pęcherzyk żółciowy.', answerPart: 'gallbladder', factId: Wf('role.gallbladder'), status: 'checked_agent', derivedFrom: [Wf('role.gallbladder')], checkedBy: cbW('quiz pęcherzyk') },
+    { id: 'watroba.quiz.glukoza_sprint', kind: 'metric_direction', questionPl: 'W sprincie tempo, w jakim wątroba oddaje glukozę do krwi: rośnie czy maleje?', metricId: GLUKOZA, status: 'checked_agent', derivedFrom: [GLUKOZA], checkedBy: cbW('quiz glukoza (POPRAWKA)') },
+  ],
+};
 const LESSONS = {
+  watroba: LESSON_WATROBA,
   nerka: {
     goal: { id: 'nerka.lesson.goal', textPl: 'Jak nerka tworzy mocz z krwi?', status: 'checked_agent', derivedFrom: [N('funkcja.filtracja'), N('funkcja.tworzenie_moczu')], checkedBy: cbN('nerka.lesson.goal') },
     steps: [

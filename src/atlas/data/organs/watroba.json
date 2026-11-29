@@ -3,6 +3,191 @@
  "plate": null,
  "organ": "watroba",
  "description": "Gablota wątroby (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres P V.2.7). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”.",
+ "interface": {
+  "legendBloodPl": "Krew uboga w tlen jest tu niebieska (kolor umowny)."
+ },
+ "lesson": {
+  "goal": {
+   "id": "watroba.lesson.goal",
+   "textPl": "Co wątroba robi z krwią z jelit?",
+   "status": "checked_agent",
+   "derivedFrom": [
+    "watroba.funkcja.przetwarzanie_droga"
+   ],
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+    "rows": [
+     "cel"
+    ],
+    "note": "M8b_lesson_watroba_kontrola.md cel: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+   }
+  },
+  "steps": [
+   {
+    "id": "najwiekszy_gruczol",
+    "titlePl": "Największy gruczoł",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.role.liver"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "najwiekszy_gruczol"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md najwiekszy_gruczol: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "najpierw_do_watroby",
+    "titlePl": "Najpierw do wątroby",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.role.portal_vein",
+     "watroba.funkcja.przetwarzanie_droga"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "najpierw_do_watroby"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md najpierw_do_watroby: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "zrazik",
+    "titlePl": "Zrazik",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.role.lobule"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "zrazik"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md zrazik: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "glikogen",
+    "titlePl": "Magazyn glikogenu",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.funkcja.glikogen"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "glikogen"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md glikogen: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "zolc",
+    "titlePl": "Żółć",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.funkcja.zolc"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "zolc"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md zolc: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "droga_zolci",
+    "titlePl": "Droga żółci",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.role.gallbladder",
+     "watroba.role.bile_ducts"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "droga_zolci"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md droga_zolci: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "sprint",
+    "titlePl": "Sprint: magazyn otwiera się",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.funkcja.oddawanie_skladnikow",
+     "pokarmowy.metric.tempo_oddawania_glukozy_do_krwi"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "sprint"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md sprint: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "id": "watroba.quiz.zyla_wrotna",
+    "kind": "pick_part",
+    "questionPl": "Wskaż żyłę wrotną.",
+    "answerPart": "portal_vein",
+    "factId": "watroba.role.portal_vein",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.role.portal_vein"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "quiz żyła wrotna"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md quiz żyła wrotna: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "watroba.quiz.pecherzyk",
+    "kind": "pick_part",
+    "questionPl": "Wskaż pęcherzyk żółciowy.",
+    "answerPart": "gallbladder",
+    "factId": "watroba.role.gallbladder",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "watroba.role.gallbladder"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "quiz pęcherzyk"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md quiz pęcherzyk: zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "watroba.quiz.glukoza_sprint",
+    "kind": "metric_direction",
+    "questionPl": "W sprincie tempo, w jakim wątroba oddaje glukozę do krwi: rośnie czy maleje?",
+    "metricId": "pokarmowy.metric.tempo_oddawania_glukozy_do_krwi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "pokarmowy.metric.tempo_oddawania_glukozy_do_krwi"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_watroba_kontrola.md",
+     "rows": [
+      "quiz glukoza (POPRAWKA)"
+     ],
+     "note": "M8b_lesson_watroba_kontrola.md quiz glukoza (POPRAWKA): zatwierdzone (kontrola Dyrygenta, 2026-11-29)"
+    }
+   }
+  ]
+ },
  "facts": [
   {
    "id": "watroba.role.liver",
