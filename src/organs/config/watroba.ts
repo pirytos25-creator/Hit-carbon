@@ -19,6 +19,7 @@ const mix = (a: string, b: string, t: number) => '#' + new THREE.Color(a).lerp(n
 const LIVER = mix(TOK.artery, '#2a1814', 0.7);           // miąższ: ciemnobrunatny (artery + ciemny brąz), mat
 const LIVER_L = mix(LIVER, TOK.digest, 0.18);            // płat lewy odróżniony odcieniem (nazwa w podpisie, nie tylko kolor)
 const BILE = TOK.digestLight, GLUCOSE = mix(TOK.digest, '#ffffff', 0.45);
+const LACTATE = '#EE8A6E';                              // mleczan: barwa układu mięśniowego (light), jak przepływ `lactate` w palecie
 const PORTAL = mix(TOK.vein, TOK.digest, 0.25);          // żyła wrotna: krew żylna z jelit
 /** Zrazik stoi obok wątroby (poza jej kadrem); przejście skali = przejazd kamery do ujęcia „Zrazik”. */
 const LOB = new THREE.Vector3(0.5, 0, 0);
@@ -27,9 +28,10 @@ const R_HEX = 0.05, H_LOB = 0.03;
 type Pt = { p: [number, number, number]; r: number };
 interface PathsFile { size: [number, number, number]; anchors: { gallbladder: [number, number, number] | null }; paths: Record<string, Pt[]> }
 
-type FlagKey = 'xray' | 'blood' | 'nutrients' | 'lobBlood' | 'glycogen' | 'bile' | 'bileMacro' | 'glucoseOut';
+/** `cori`: tylko wstawka filmu (akt 11, ShotChoreography), nie krok lekcji: krople mleczanu z mięśni napływają tętnicą i żyłą wrotną. */
+type FlagKey = 'xray' | 'blood' | 'nutrients' | 'lobBlood' | 'glycogen' | 'bile' | 'bileMacro' | 'glucoseOut' | 'cori';
 const F = (o: Partial<Record<FlagKey, boolean>>): Record<string, boolean> =>
-  ({ xray: false, blood: false, nutrients: false, lobBlood: false, glycogen: false, bile: false, bileMacro: false, glucoseOut: false, ...o });
+  ({ xray: false, blood: false, nutrients: false, lobBlood: false, glycogen: false, bile: false, bileMacro: false, glucoseOut: false, cori: false, ...o });
 
 /** Scenariusz Reżysera §B: 1 nowy ruch na krok, najwyżej 3 naraz. Podpisy = fakty partii 3b. */
 const STEPS: OrganStep[] = [
@@ -132,6 +134,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   type Flow = { p: FlowParticles; base: number; on: () => boolean; scale?: () => number };
   const flows: Flow[] = [];
   const rbc = createErythrocyteGeometry(0.0013, 8, 12), drop = createDropletGeometry(0.0013, 1), tiny = createDropletGeometry(0.0009, 0);
+  const lacDrop = createDropletGeometry(0.0021, 1); // mleczan (wstawka filmu): większa kropla, czytelna w kadrze „Żyła wrotna”
   const mat = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 });
   const frozen = () => stage.paused || stage.reducedMotion;
   const add = (path: FlowPath, count: number, geometry: THREE.BufferGeometry, material: THREE.Material, on: () => boolean, speed: number, spread: number, scale?: () => number) => {
@@ -139,12 +142,16 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     p.mesh.renderOrder = 9; stage.scene.add(p.mesh); flows.push({ p, base: count, on, scale });
   };
   const P = pj.paths, has = (k: string) => (P[k]?.length ?? 0) >= 2;
-  const mVein = mat(TOK.vein), mArt = mat(TOK.artery), mNut = mat(TOK.digest), mGlu = mat(GLUCOSE), mBile = mat(BILE), mPort = mat(PORTAL);
+  const mVein = mat(TOK.vein), mArt = mat(TOK.artery), mNut = mat(TOK.digest), mGlu = mat(GLUCOSE), mBile = mat(BILE), mPort = mat(PORTAL), mLac = mat(LACTATE);
   for (const k of ['portal_R', 'portal_L']) if (has(k)) {
     add(pathFromJson(P[k]), 90, rbc, mPort, () => flags.blood, 0.05, 0.003);
     add(pathFromJson(P[k]), 45, drop, mNut, () => flags.nutrients, 0.05, 0.003);
+    add(pathFromJson(P[k]), 30, lacDrop, mLac, () => flags.cori, 0.05, 0.003);
   }
-  for (const k of ['artery_R', 'artery_L']) if (has(k)) add(pathFromJson(P[k]), 60, rbc, mArt, () => flags.blood, 0.07, 0.0015);
+  for (const k of ['artery_R', 'artery_L']) if (has(k)) {
+    add(pathFromJson(P[k]), 60, rbc, mArt, () => flags.blood, 0.07, 0.0015);
+    add(pathFromJson(P[k]), 24, lacDrop, mLac, () => flags.cori, 0.07, 0.0012);
+  }
   for (const k of Object.keys(P).filter((x) => x.startsWith('hv_'))) {
     add(pathFromJson(P[k]), 70, rbc, mVein, () => flags.blood, 0.05, 0.003);
     add(pathFromJson(P[k]), 40, drop, mGlu, () => flags.glucoseOut, 0.05, 0.003, () => glucoseFold / 6);

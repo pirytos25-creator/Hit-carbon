@@ -758,6 +758,15 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       educationalGoalPl: 'Reaktywacja nerwu błędnego, EPOC, klirens mleczanu i rola snu.',
       startU: 0.0,
       endU: 1.0,
+      // F4 (M7_WPIECIE_DO_FILMU, T2), moment po pracy (state01 = 0):
+      //  - FILTR, u 0,20–0,45: gablota nerki w przekroju; krwinek w tętnicy nerkowej znów przybywa (od przepływu
+      //    sprintu do spoczynku, obie wartości z metryki moczowej; flaga gabloty `recover`);
+      //  - MAGAZYN (cykl Cori), u 0,50–0,75: gablota wątroby; krople mleczanu napływają tętnicą wątrobową i żyłą
+      //    wrotną (flaga `cori`), glukoza odpływa żyłami wątrobowymi
+      signatureInset: [
+        { kind: 'signature_inset', system: 'wydalniczy', signatureId: 'FILTR', scene: { type: 'organ', organ: 'nerka', shot: 'przekroj', flags: { blood: true, urine: true, recover: true } }, state01: 0, uRange: [0.20, 0.45] },
+        { kind: 'signature_inset', system: 'pokarmowy', signatureId: 'MAGAZYN', scene: { type: 'organ', organ: 'watroba', shot: 'wrotna', flags: { xray: true, blood: true, cori: true, glucoseOut: true } }, state01: 0, uRange: [0.50, 0.75] },
+      ],
       posPoints: [[0.45, 1.68, -0.88], [2.25, 1.40, -1.25], [-2.15, 1.48, -1.08]],
       targetPoints: [[0.0, 1.52, 0.02], [0.0, 1.06, 0.02], [0.0, 1.02, 0.02]],
       fovStart: 36,

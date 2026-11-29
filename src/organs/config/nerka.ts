@@ -34,9 +34,10 @@ interface PathsFile {
   nephron: { paths: Record<string, Pt[]>; anchors: Record<string, [number, number, number]> };
 }
 
-type FlagKey = 'blood' | 'nephronBlood' | 'filter' | 'reabsorb' | 'urine' | 'peristalsis' | 'quiz';
+/** `recover`: tylko wstawka filmu (akt 11, ShotChoreography): przepływ krwi wraca od wartości sprintu do spoczynku. */
+type FlagKey = 'blood' | 'nephronBlood' | 'filter' | 'reabsorb' | 'urine' | 'peristalsis' | 'quiz' | 'recover';
 const F = (o: Partial<Record<FlagKey, boolean>>): Record<string, boolean> =>
-  ({ blood: false, nephronBlood: false, filter: false, reabsorb: false, urine: false, peristalsis: false, quiz: false, ...o });
+  ({ blood: false, nephronBlood: false, filter: false, reabsorb: false, urine: false, peristalsis: false, quiz: false, recover: false, ...o });
 
 /** Scenariusz Reżysera §A: 1 nowy ruch na krok, najwyżej 3 naraz. Podpisy = fakty partii 3b. */
 const STEPS: OrganStep[] = [
@@ -93,7 +94,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
 
   // ---- stan
   const flags = F({ blood: true, urine: true }) as Record<FlagKey, boolean>;
-  let time = 0, flowScale = 1, cutOn = true;
+  let time = 0, flowScale = 1, cutOn = true, sprintFlow = 1, recoverT = 0;
+  const RECOVER_SEC = 12; // narastanie przepływu po wysiłku (wliczone ok. 3,6 s ukrytego montażu przed wstawką) (ilustracja tempa; wartości krańcowe z faktu)
   const uCapDim = { value: 0 };
   const clock = new BioClock(), frame = createBioFrame();
   const uPeri = { value: 0 }, uPeriT = { value: 0 }, uUreterTop = { value: 0 }, uUreterLen = { value: 0.05 };
@@ -210,6 +212,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       nefron: { az: 8, el: 6, dist: 0.74, target: [NEPH_OFF.x - 0.005, -0.005, NEPH_OFF.z] },
     },
     applyFlags(f) {
+      if ((f as Record<string, boolean>).recover) recoverT = 0;
       Object.assign(flags, f);
       for (const fl of flows) fl.p.mesh.visible = fl.on();
       uPeri.value = flags.peristalsis ? 1 : 0;
@@ -222,10 +225,12 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     },
     setMoment(state, metric) {
       // przepływ krwi przez nerki w sprincie z metryki planszy moczowej (gdy sprawdzona); bez faktu bez zmiany
-      flowScale = state === 'sprint' ? relFlow(metric('wydalniczy.metric.przeplyw_krwi_przez_nerki')) : 1;
+      sprintFlow = relFlow(metric('wydalniczy.metric.przeplyw_krwi_przez_nerki'));
+      flowScale = state === 'sprint' ? sprintFlow : 1;
     },
     step(dt, run, camera) {
       if (run) time += dt;
+      if (flags.recover) { recoverT += run ? dt : 0; const k = Math.min(1, recoverT / RECOVER_SEC); flowScale = sprintFlow + (1 - sprintFlow) * k * k * (3 - 2 * k); }
       const { dt: simDt, seeked } = clock.update(time, 60, 12);
       frame.timeSec = time; frame.dtSec = run ? simDt : 0; frame.seeked = seeked; frame.playing = run; frame.beatPhase = clock.beatPhase; frame.heartRate = 60;
       uPeriT.value = run ? (time % 2.4) / 2.4 : 0.5;
