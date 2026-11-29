@@ -10,6 +10,7 @@ import { MoleculeSwarm } from './MolecularSimulation';
 import { createCutawayUniforms } from '../shaders/cutawayShader';
 import { compensateHexForAgX } from '../biomotion/look/agx';
 import { loadHeroHud } from '../biomotion/r3f/heroHud';
+import { createAct1Signatures } from './act01Signatures';
 
 interface AthleteGymSceneProps {
   modeVariant?: 'act1' | 'act6' | 'act11';
@@ -117,6 +118,10 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
     return { mixer, actions };
   }, [cloned, animations]);
 
+  // F5 (T3): KONSTRUKCJA w ujęciu 2 (zwolnione ×4) i PRACA w ujęciu 5, tylko akt 1
+  const act1Sig = useMemo(() => (modeVariant === 'act1' ? createAct1Signatures(cloned, cutawayUniforms) : null), [cloned, modeVariant, cutawayUniforms]);
+  useEffect(() => () => act1Sig?.dispose(), [act1Sig]);
+
   const cycleAccumRef = useRef(0);
   // F2: licznik CIEPŁA z danych planszy powłokowej (metryka-bohater, tylko sprawdzona), wczytany leniwie w akcie 6
   const warmHud = useRef(false);
@@ -174,9 +179,10 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
       cycleAccumRef.current = (liveSimulationRef.masterTimeSec * Math.max(0.4, speedMps / Math.max(0.8, blendedStride))) % 1;
       beltTravelRef.current = liveSimulationRef.masterTimeSec * speedMps;
     } else if (effDt > 0) {
+      const gaitDt = effDt * (act1Sig ? act1Sig.slowFactor(u) : 1); // F5: zwolnione tempo ×4 w ujęciu 2 aktu 1
       const cycleHz = org.speedKmh < 0.8 ? 0.35 : speedMps / Math.max(0.9, blendedStride);
-      cycleAccumRef.current = (cycleAccumRef.current + effDt * cycleHz) % 1;
-      beltTravelRef.current += effDt * speedMps;
+      cycleAccumRef.current = (cycleAccumRef.current + gaitDt * cycleHz) % 1;
+      beltTravelRef.current += gaitDt * speedMps;
     }
 
     // Lock all 6 gait actions to the identical normalized cycle phase so blended strides never scissor
@@ -187,6 +193,7 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
       act.time = cycleAccumRef.current * act.getClip().duration;
     });
     mixerState.mixer.update(0);
+    act1Sig?.update(u, effDt);
 
     // Move treadmill slats backward (+Z in Three.js, opposite -Z runner forward facing)
     if (beltSlats) {
