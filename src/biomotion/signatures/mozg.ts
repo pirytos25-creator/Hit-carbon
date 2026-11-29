@@ -184,8 +184,10 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
   let glowMat: THREE.ShaderMaterial | null = null;
   const buildGlow = (end: THREE.Vector3 | null) => {
     if (glow) { root.remove(glow); glow.geometry.dispose(); glow = null; }
-    const a = glowGeometry(ctx, MOTOR, end ?? 'top');
-    const b = glowGeometry(ctx, CEREBELLUM, 'top');
+    // Low: tylko lewa półkula (strona kamery widoku `side`, ta sama co tor) i robak; pomiar M7: ok. 0,8 ms z obiema półkulami
+    const pick = (ids: string[]) => (low ? ids.filter((x) => !x.endsWith('.r')) : ids);
+    const a = glowGeometry(ctx, pick(MOTOR), end ?? 'top');
+    const b = glowGeometry(ctx, pick(CEREBELLUM), 'top');
     const pos = [...a.pos, ...b.pos];
     if (!pos.length) return;
     const geo = new THREE.BufferGeometry();

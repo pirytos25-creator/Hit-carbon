@@ -95,7 +95,9 @@ export default function MozgObszar({ state01, changeView, reducedMotion, project
     const i = Math.min(n - 2, Math.floor(x)), k = x - i;
     return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
   }, [pts, n]);
-  const hidden = (p: [number, number]) => anchorList.some((a) => Math.hypot(a[0] - p[0], a[1] - p[1]) < keepOut);
+  // dolna krawędź obrazu planszy (rama kadru ok. z = 1,534 m): niżej krople wchodziłyby na tytuł widoku
+  const bottomY = useMemo(() => project([0, 0, 1.54])?.[1] ?? Infinity, [project]);
+  const hidden = (p: [number, number]) => p[1] > bottomY || anchorList.some((a) => Math.hypot(a[0] - p[0], a[1] - p[1]) < keepOut);
 
   const refs = useRef<(SVGImageElement | null)[]>([]);
   const stateRef = useRef(state01);
