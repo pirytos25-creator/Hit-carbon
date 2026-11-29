@@ -11,6 +11,8 @@ import * as THREE from 'three';
 import type { OrganStage } from '../core/OrganStage';
 import type { OrganConfig, OrganContent, OrganStep } from '../core/types';
 import { BRAIN_NAME_PL, BRAIN_PARTS, BRAIN_SCHEMATIC, brainSceneKey, type BrainPart } from './mozg_gablota.parts';
+import { buildSynapse } from './mozg_synapsa';
+import { ACETYLCHOLINE } from '../../molecules/neurotransmitters';
 
 // barwy z tokenów palety (src/atlas/data/palette.json): odcienie `brain`, impuls i kora ruchowa w `nerve`, istota biała `context.bone`
 const BRAIN = '#9B7BEA', BRAIN_L = '#C3AEF5', NERVE = '#E8B23A', NERVE_L = '#F6D27A', WHITE = '#D8D1C4', STEM = '#9AA4B5';
@@ -47,9 +49,11 @@ const STEPS: OrganStep[] = [
 ];
 
 async function load(stage: OrganStage, base: string): Promise<OrganContent> {
-  const [gltf, pj] = await Promise.all([
+  const [gltf, pj, synGltf] = await Promise.all([
     stage.loader.loadAsync(`${base}mozg_gablota.glb`),
     fetch(`${base}paths.json`).then((r) => { if (!r.ok) throw new Error(`brak ${base}paths.json`); return r.json() as Promise<PathsFile>; }),
+    // synapsa z aktu 9 filmu (CC0, geometria własna); brak pliku = gablota bez synapsy
+    stage.loader.loadAsync(`${import.meta.env.BASE_URL}models/synapse_hero.glb`).catch(() => null),
   ]);
   gltf.scene.updateMatrixWorld(true);
   const byPart = new Map<string, THREE.Mesh[]>();
@@ -136,6 +140,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   const ty = fr.target[1];
   void R;
   const stem = c.pons ?? [0, 0, 0];
+  // synapsa z przejściem acetylocholiny przez szczelinę (ujęcie „Synapsa”, schemat obok mózgu)
+  const synapse = synGltf ? buildSynapse(stage, synGltf.scene, ACETYLCHOLINE, { pre: mix(NERVE_L, TISSUE, 0.45), post: mix(BRAIN, TISSUE, 0.35), nt: '#f4f6ff', ntGlow: '#cfe6ff' }) : null;
 
   return {
     shots: {
@@ -144,6 +150,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       przod: { az: 0, el: 6, dist: d, target: [0, ty, 0] },
       tyl: { az: 160, el: 14, dist: d, target: [0, ty, 0] },
       przekroj: { az: 90, el: 4, dist: d * 0.85, target: [stem[0], stem[1] + 0.025, stem[2]] },
+      ...(synapse ? { synapsa: synapse.shot } : {}),
     },
     applyFlags(f) {
       Object.assign(flags, f);
@@ -166,8 +173,9 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       if (id === 'pathway') { togglePath = on; motor.mesh.visible = flags.pathway || on; motor.uOn.value = flags.wave || on ? 1 : 0; }
     },
     setMoment() { /* tempo ruchów nie zależy od momentu (fala jest poglądowa); moment pokazuje rama i metryki */ },
-    step(dt, run) {
+    step(dt, run, camera) {
       if (run) { time += dt; stepT += dt; }
+      synapse?.step(dt, run, camera);
       // 1: obrót na szynie ok. 60° (jedyny ruch kroku), po dojechaniu do ujęcia
       if (flags.orbit && run && !stage.rail.moving && orbitDone < 60) { const a = Math.min(60 - orbitDone, dt * 15); stage.orbit(a, 0); orbitDone += a; }
       // 2: płaty zapalają się kolejno co 1,3 s (porządek opisu, nie fizjologia); błysk przy zapaleniu
@@ -184,6 +192,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       const lp = ((time + 0.8) % 1.6) / 1.1;
       loop.uWave.value = run ? (lp <= 1 ? lp : -1) : 0.5;
     },
+    dispose() { synapse?.dispose(); },
   };
 }
 
@@ -199,6 +208,7 @@ export const organ: OrganConfig = {
   sceneKeyOfPanelPart: brainSceneKey,
   shotButtons: [
     { id: 'bok', labelPl: 'Bok' }, { id: 'gora', labelPl: 'Z góry' }, { id: 'tyl', labelPl: 'Tył' }, { id: 'przekroj', labelPl: 'Przekrój' },
+    { id: 'synapsa', labelPl: 'Synapsa' },
   ],
   toggles: [
     { id: 'lobes', labelOn: 'Płaty: w kolorach', labelOff: 'Płaty: jednolite', initial: true },
@@ -209,11 +219,13 @@ export const organ: OrganConfig = {
     { swatch: 'glow', textPl: 'jasny punkt z bursztynową poświatą: rozkaz w drodze' },
     { swatch: 'dot', colors: [NERVE], textPl: 'rozjaśniony obszar kory: tu powstaje rozkaz ruchu' },
     { swatch: 'schema', textPl: 'bryła w jednym kolorze: droga jako schemat, bez skali' },
+    { swatch: 'dot', colors: ['#f4f6ff'], textPl: 'jasna kropka w szczelinie synapsy: cząsteczka neuroprzekaźnika (powiększona)' },
+    { swatch: 'dot', colors: ['#909090', '#FFFFFF', '#3050F8', '#FF0D0D'], textPl: 'kulki i pręciki: cząsteczka (C szary, H biały, N niebieski, O czerwony)' },
   ],
   chips: (f) => ['schemat · bez skali', ...(!f || f.wave ? ['ruch poglądowy · zwolnione'] : [])],
   steps: STEPS,
   exploreFlags: F({ lobes: true }),
   quizFlags: F({ lobes: true }),
-  creditsPl: 'Model mózgu: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0. Droga ruchowa: schemat własny.',
+  creditsPl: 'Model mózgu: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0. Droga ruchowa: schemat własny. Synapsa: model z filmu (CC0 1.0, na danych PDB), pęcherzyki i cząsteczka: schemat własny.',
   load,
 };
