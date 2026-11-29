@@ -71,6 +71,9 @@ export interface Signature3DContext {
    * F0 (zasada 3.2 planu): licznik wyróżnika dla chipu HUD filmu w czasie wstawki (etykieta i wartość z metryki
    * checked_agent, z dopiskiem „W badaniu: …”). Odbiorca bez HUD (atlas, gablota) nie podaje tej funkcji.
    */
+  /** F3: widok z WNĘTRZA naczynia (tunel filmu): promień światła naczynia w ramie ciała (m); wtyczki krążące z krwią
+   *  rozkładają wtedy elementy po przekroju zamiast „koralika przy ścianie” od strony kamery. Brak = widok z zewnątrz. */
+  vesselRadius?: number;
   filmHud?: (hud: { labelPl: string; value: string; protocolNote?: string } | null) => void; // = useBiogenesisStore.setSignatureHud (SimulationCore.SignatureHud, integrator 935aed0)
 }
 

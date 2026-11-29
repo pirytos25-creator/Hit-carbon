@@ -26,11 +26,15 @@ interface Props {
   uRange: [number, number];
   /** „prześwietlenie”: ruch wyróżnika rysowany na wierzchu (gdy w kadrze zasłania go bohater ujęcia, np. serce) */
   xray?: boolean;
+  /** tory w ramie SCENY aktu zamiast flows3d atlasu (np. linia środkowa tunelu w akcie 7 jako blood_trunk); id jak w planszy */
+  tracks?: { id: string; kind: string; points: THREE.Vector3[] }[];
+  /** widok z wnętrza naczynia: promień światła w ramie SCENY (przeliczany na ramę ciała); patrz contract.vesselRadius */
+  vesselRadius?: number;
 }
 
 const za = (p: readonly number[]) => new THREE.Vector3(p[0], p[2], -p[1]);
 
-export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
+export function FilmSignature({ system, frame, state01, uRange, xray, tracks, vesselRadius }: Props) {
   const { camera } = useThree();
   const group = useRef<THREE.Group>(null);
   const handle = useRef<Signature3DHandle | null>(null);
@@ -61,14 +65,17 @@ export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
       const { systemOfPlate } = await import('../../atlas/palette');
       const pal = systemOfPlate(sys!.id);
       const list = (flows.flows ?? []) as { id: string; kind: string; points: number[][] }[];
-      const paths = sig.flows.map((id) => list.find((f) => f.id === id)).filter((f): f is (typeof list)[number] => !!f && f.points.length > 1)
-        .map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map(za)));
+      const inv = new THREE.Matrix4().copy(frame).invert(); // tory sceny → rama ciała (grupa ma macierz frame)
+      const paths = tracks
+        ? tracks.filter((f) => sig.flows.includes(f.id) && f.points.length > 1).map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map((p) => p.clone().applyMatrix4(inv))))
+        : sig.flows.map((id) => list.find((f) => f.id === id)).filter((f): f is (typeof list)[number] => !!f && f.points.length > 1)
+          .map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map(za)));
       handle.current = create({
         signature: sig, scene: g, camera, paths, meshes: () => null, quality, tier: tierParams(quality),
         look: 'film', color: (hex) => compensateHexForAgX(hex),
         colors: { system: pal?.color ?? '#e2e8f0', light: pal?.light ?? '#e2e8f0' },
         reducedMotion: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        frame, filmHud: (v) => useBiogenesisStore.getState().setSignatureHud(v),
+        frame, vesselRadius: vesselRadius ? vesselRadius / new THREE.Vector3().setFromMatrixScale(frame).x : undefined, filmHud: (v) => useBiogenesisStore.getState().setSignatureHud(v),
       });
       if (xray) g.traverse((o) => {
         const m = o as THREE.Mesh;
@@ -83,7 +90,7 @@ export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
       handle.current = null;
       useBiogenesisStore.getState().setSignatureHud(null);
     };
-  }, [system, quality, camera, frame]);
+  }, [system, quality, camera, frame, tracks, vesselRadius]);
 
   useFrame((_, dt) => {
     const g = group.current, h = handle.current;

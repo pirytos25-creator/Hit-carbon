@@ -9,6 +9,15 @@ import { createMembraneProtonMaterial } from '../shaders/membraneProtonShader';
 import { applyBioPbrSurface } from '../shaders/bioPbrTextures';
 import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { sampleBloodstreamCenterline, BLOODSTREAM_STAGE_OFFSET } from './Act03Cardiopulmonary';
+import { FilmSignature } from '../biomotion/r3f/FilmSignature';
+
+/**
+ * F3 (M7_WPIECIE_DO_FILMU, T1): PATROL w ujęciu act07-s1-carotid-approach (u 0–0,45). Wtyczka limfatycznego działa w
+ * tunelu: tor blood_trunk = linia środkowa tunelu (ta sama co krwinek), rama ×6, więc komórka NK (8 mm w ramie ciała,
+ * powiększona) ma w tunelu ok. 4,8 cm, jak krwinka. Komórki po przekroju tunelu (vesselRadius = rozrzut krwinek). Moment wysiłku (×2,8).
+ */
+const NK_FRAME = new THREE.Matrix4().makeScale(6, 6, 6);
+const NK_U: [number, number] = [0.0, 0.45];
 
 /**
  * Akt VII — Ciało rozmawia z mózgiem:
@@ -47,6 +56,8 @@ export function Act07BodyBrainCrosstalk() {
     }
     return new THREE.CatmullRomCurve3(pts, false);
   }, []);
+
+  const nkTracks = useMemo(() => [{ id: 'blood_trunk', kind: 'artery', points: carotidCurve.getPoints(60) }], [carotidCurve]);
 
   const bbbMat = useMemo(
     () => createMembraneProtonMaterial({ primaryColor: '#0d9488', secondaryColor: '#38bdf8', opacity: 0.42 }),
@@ -104,6 +115,8 @@ export function Act07BodyBrainCrosstalk() {
       <pointLight position={[0.2, 0.2, -0.5]} intensity={2.8} color="#38bdf8" distance={7} />
 
       <primitive object={clonedTunnel} />
+
+      <FilmSignature system="limfatyczny" frame={NK_FRAME} state01={1} uRange={NK_U} tracks={nkTracks} vesselRadius={0.38} />
 
       <InstancedErythrocytes
         curve={carotidCurve}
