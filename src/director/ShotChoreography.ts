@@ -43,7 +43,7 @@ export interface SignatureInset {
   /** id wyróżnika (signature.id), np. 'CIEPLO' – kontrola zgodności z danymi planszy */
   signatureId: string;
   /** scena wstawki: widok 3D układu ('atlas3d') albo gablota narządu ('organ', klucz w organ) */
-  scene: { type: 'atlas3d'; view?: string } | { type: 'organ'; organ: string };
+  scene: { type: 'atlas3d'; view?: string; focus?: { structures: string; dist: number; az?: number } } | { type: 'organ'; organ: string };
   /** moment 0 = spoczynek, 1 = sprint (stały w ujęciu; nie z PhysiologyEngine, zasada 3.1) */
   state01: number;
   /** część ujęcia (0..1 lokalnego u), w której trwa wstawka; przejścia ok. 1,2 s wliczone */
@@ -522,7 +522,7 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       endU: 0.55,
       // F2 (M7_WPIECIE_DO_FILMU, T2): sprint → wstawka ROZDZIAŁ (widok 3D krwionośnego atlasu, moment wysiłku) w u aktu
       // ok. 0,03–0,30 → powrót do sportowca; poświata CIEPŁO na skórze dalej w ujęciu (T3)
-      signatureInset: { kind: 'signature_inset', system: 'krwionosny', signatureId: 'ROZDZIAL', scene: { type: 'atlas3d' }, state01: 1, uRange: [0.06, 0.545] },
+      signatureInset: { kind: 'signature_inset', system: 'krwionosny', signatureId: 'ROZDZIAL', scene: { type: 'atlas3d', focus: { structures: '^za:(Common iliac|External iliac|Femoral|Popliteal|Anterior tibial) (artery|vein)\\.[lr]$', dist: 2.7 } }, state01: 1, uRange: [0.06, 0.545] },
       posPoints: [[2.25, 1.44, -0.65], [1.92, 1.56, 0.35], [-1.95, 1.48, -0.58]],
       targetPoints: [[0.0, 1.08, 0.02], [0.0, 1.12, 0.02]],
       fovStart: 44,
