@@ -49,9 +49,9 @@ const STEPS: OrganStep[] = [
   // acetylocholina (NEURO 3): fakty o złączu nerwowo-mięśniowym tylko tam, gdzie w 3D widać wyłącznie acetylocholinę
   { id: 'acetylocholina', facts: ['mozg_gablota.role.acetylcholine', 'mozg_gablota.role.acetylcholinesterase'],
     shot: 'synapsa', flags: F({ lobes: true, ach: true }) },
-  // dopamina i serotonina (drobiazgi 2): w 3D tylko te dwie cząsteczki; fakty po zatwierdzeniu (draft u integratora),
-  // do tego czasu same nazwy; nie wiążemy ich ze sprintem bez badań u ludzi
-  { id: 'dopamina_serotonina', facts: [], shot: 'synapsa', flags: F({ lobes: true, monoamines: true }) },
+  // dopamina i serotonina (drobiazgi 2): w 3D tylko te dwie cząsteczki; oba fakty w belce kroku (belka pokazuje fakty kroku,
+  // nie bieżącej cząsteczki: to wymagałoby zmiany OrganView); nie wiążemy ich ze sprintem bez badań u ludzi
+  { id: 'dopamina_serotonina', facts: ['mozg_gablota.role.dopamine', 'mozg_gablota.role.serotonin'], shot: 'synapsa', flags: F({ lobes: true, monoamines: true }) },
   // neuroprzekaźniki (etap 2): synapsa i cząsteczki noradrenaliny i adrenaliny; liczby to stężenia WE KRWI (osocze)
   // z planszy nerwowej (etykieta metryki mówi „w osoczu”), z dopiskiem badania; tytuł kroku z danych lekcji (integrator)
   { id: 'neuroprzekazniki', facts: [], metrics: ['nerwowy.metric.noradrenalina_w_osoczu', 'nerwowy.metric.adrenalina_w_osoczu'],
