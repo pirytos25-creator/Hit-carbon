@@ -30,9 +30,9 @@ const OTHER_COLOR: Partial<Record<BrainPart, string>> = {
 
 interface PathsFile { size: [number, number, number]; motorPath: [number, number, number][]; centers: Record<string, [number, number, number]> }
 
-type Flag = 'lobes' | 'lobeSeq' | 'orbit' | 'motorSweep' | 'motorLit' | 'dim' | 'pathway' | 'wave' | 'loop' | 'cut' | 'catechol' | 'ach' | 'monoamines';
+type Flag = 'lobes' | 'lobeSeq' | 'orbit' | 'motorSweep' | 'motorLit' | 'dim' | 'pathway' | 'wave' | 'loop' | 'cut' | 'catechol' | 'ach' | 'dopamine' | 'serotonin';
 const F = (o: Partial<Record<Flag, boolean>>): Record<Flag, boolean> =>
-  ({ lobes: false, lobeSeq: false, orbit: false, motorSweep: false, motorLit: false, dim: false, pathway: false, wave: false, loop: false, cut: false, catechol: false, ach: false, monoamines: false, ...o });
+  ({ lobes: false, lobeSeq: false, orbit: false, motorSweep: false, motorLit: false, dim: false, pathway: false, wave: false, loop: false, cut: false, catechol: false, ach: false, dopamine: false, serotonin: false, ...o });
 
 const STEPS: OrganStep[] = [
   { id: 'kresomozgowie', facts: ['mozg_gablota.role.hemispheres', 'mozg_gablota.role.cerebrum'], shot: 'gora', flags: F({ orbit: true }) },
@@ -49,9 +49,10 @@ const STEPS: OrganStep[] = [
   // acetylocholina (NEURO 3): fakty o złączu nerwowo-mięśniowym tylko tam, gdzie w 3D widać wyłącznie acetylocholinę
   { id: 'acetylocholina', facts: ['mozg_gablota.role.acetylcholine', 'mozg_gablota.role.acetylcholinesterase'],
     shot: 'synapsa', flags: F({ lobes: true, ach: true }) },
-  // dopamina i serotonina (drobiazgi 2): w 3D tylko te dwie cząsteczki; oba fakty w belce kroku (belka pokazuje fakty kroku,
-  // nie bieżącej cząsteczki: to wymagałoby zmiany OrganView); nie wiążemy ich ze sprintem bez badań u ludzi
-  { id: 'dopamina_serotonina', facts: ['mozg_gablota.role.dopamine', 'mozg_gablota.role.serotonin'], shot: 'synapsa', flags: F({ lobes: true, monoamines: true }) },
+  // dopamina i serotonina (drobiazgi 2c): osobne kroki bez cyklu, żeby zdanie w belce zawsze opisywało cząsteczkę
+  // widoczną w 3D; bez tytułów (belka wystarczy); nie wiążemy ich ze sprintem bez badań u ludzi
+  { id: 'dopamina', facts: ['mozg_gablota.role.dopamine'], shot: 'synapsa', flags: F({ lobes: true, dopamine: true }) },
+  { id: 'serotonina', facts: ['mozg_gablota.role.serotonin'], shot: 'synapsa', flags: F({ lobes: true, serotonin: true }) },
   // neuroprzekaźniki (etap 2): synapsa i cząsteczki noradrenaliny i adrenaliny; liczby to stężenia WE KRWI (osocze)
   // z planszy nerwowej (etykieta metryki mówi „w osoczu”), z dopiskiem badania; tytuł kroku z danych lekcji (integrator)
   { id: 'neuroprzekazniki', facts: [], metrics: ['nerwowy.metric.noradrenalina_w_osoczu', 'nerwowy.metric.adrenalina_w_osoczu'],
@@ -177,8 +178,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       applyCut();
       applyColors();
       // NEUROTRANSMITTERS: 0 acetylocholina, 1 noradrenalina, 2 adrenalina, 3 dopamina, 4 serotonina; przy ograniczonym ruchu cykl stoi na pierwszej z listy,
-      // więc krok pokazuje na stałe swoją cząsteczkę (ACh, dopamina, noradrenalina – pierwsza z listy kroku)
-      synapse?.setMolecules(flags.ach ? [0] : flags.catechol ? [1, 2] : flags.monoamines ? [3, 4] : null);
+      // więc krok pokazuje na stałe swoją cząsteczkę (pierwsza z listy kroku)
+      synapse?.setMolecules(flags.ach ? [0] : flags.catechol ? [1, 2] : flags.dopamine ? [3] : flags.serotonin ? [4] : null);
     },
     setToggle(id, on) {
       if (id === 'cut') { toggleCut = on; applyCut(); }
