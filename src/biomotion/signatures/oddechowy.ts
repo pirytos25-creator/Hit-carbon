@@ -7,9 +7,10 @@
  * się w płucach w chmurę; wydech: wraca i znika nad krtanią. Czas rzeczywisty: okres 4,3 s (14 /min) → 1,7 s (36 /min).
  * Zmienna (test zmiennej): częstość (tempo cyklu) i objętość oddechowa (liczba cząstek w jednym wdechu, 0,5 → 2,5 L = 5×).
  *
- * Widoczność: tchawica i oskrzela są w scenie nieprzezroczyste, a płuca dithernowane. Cząstka jest w shaderze przesuwana
- * o VIEW_BIAS_M w stronę kamery: wychodzi przed ścianę przewodu (promień tchawicy ok. 9 mm), ale nadal zasłaniają ją
- * żebra, mostek i obojczyki leżące dalej z przodu. Na ujęciu całego ciała cząstka ma co najmniej MIN_PX pikseli średnicy
+ * Widoczność: krtań, tchawica i oskrzela są u odbiorcy nieprzezroczyste, a płuca dithernowane. Wtyczka przyciemnia
+ * ściany przewodów (AIRWAY_WALLS) ditheringiem przez ctx.setStructureAlpha (jak ROZDZIAŁ ściany naczyń), a cząstka jest
+ * w shaderze przesuwana o VIEW_BIAS_M w stronę kamery; żebra i obojczyki leżące dalej z przodu nadal ją zasłaniają.
+ * Cząstki świecą (emisja), żeby były jaśniejsze od ściany przewodu w tym samym kolorze układu. Na ujęciu całego ciała cząstka ma co najmniej MIN_PX pikseli średnicy
  * (powiększona bardziej, nadal chip „powiększone”), żeby ruch był widoczny bez zbliżenia (wniosek z M6).
  * Low: pula 300, MeshLambertMaterial, bez cieni i bez przezroczystości. High: pula 2000, MeshStandardMaterial.
  * Pauza / prefers-reduced-motion: stopklatka (reduced: pełny wdech).
@@ -22,9 +23,19 @@ import {
 
 const TRACKS = ['air_trachea_r', 'air_trachea_l'] as const;
 const VIEW_BIAS_M = 0.012;
-const MIN_PX = 5; // najmniejsza średnica cząstki na ekranie (px)
+const MIN_PX = 7; // najmniejsza średnica cząstki na ekranie (px)
 const ASSUMED_VIEW_PX = 900; // wysokość płótna przyjęta do oceny rozmiaru piksela (atlas 3D: ok. 1440×900)
 const LUT_N = 160;
+/** Ściany przewodów na torach (meshId z bindings.json): dithering u odbiorcy, żeby cząstki w środku było widać. */
+export const AIRWAY_WALLS = [
+  'hra:3d-vh-m-larynx.glb/VH_M_thyroid_cartilage', 'hra:3d-vh-m-larynx.glb/VH_M_cricoid_cartilage',
+  'hra:3d-vh-m-trachea.glb/VH_M_trachea', 'hra:3d-vh-m-trachea.glb/VH_M_tracheal_cartilage', 'hra:3d-vh-m-trachea.glb/VH_M_carina',
+  'hra:3d-vh-m-main-bronchus.glb/VH_M_right_main_bronchus', 'hra:3d-vh-m-main-bronchus.glb/VH_M_left_main_bronchus',
+  'hra:3d-vh-m-main-bronchus.glb/VH_M_cartilage_of_the_main_bronchus_R', 'hra:3d-vh-m-main-bronchus.glb/VH_M_cartilage_of_the_main_bronchus_L',
+  'hra:3d-vh-m-lung.glb/VH_M_right_intermediate_bronchus', 'hra:3d-vh-m-lung.glb/VH_M_right_lower_lobar_bronchus',
+  'hra:3d-vh-m-lung.glb/VH_M_left_inferior_lobar_bronchus',
+] as const;
+const WALL_ALPHA = 0.35;
 
 interface Track3D {
   id: string;
@@ -71,8 +82,8 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   const geo = new THREE.IcosahedronGeometry(1, low ? 1 : 2);
   const mat = biasMaterial(
     low
-      ? new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: 0.35 })
-      : new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.3, roughness: 0.45, metalness: 0 })
+      ? new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: 0.85 })
+      : new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.75, roughness: 0.45, metalness: 0 })
   );
   const mesh = new THREE.InstancedMesh(geo, mat, pool);
   mesh.frustumCulled = false;
@@ -81,6 +92,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   mesh.count = 0;
   group.add(mesh);
 
+  ctx.setStructureAlpha?.(AIRWAY_WALLS, WALL_ALPHA); // opcjonalne: odbiorca bez tej funkcji (film) nie przyciemnia
   const seeds = Array.from({ length: pool }, (_, i) => particleSeed(i));
   // kierunek rozrzutu w kuli (stały dla cząstki)
   const dirs = seeds.map((s) => new THREE.Vector3(Math.sin(s.b) * Math.cos(s.a), Math.cos(s.b), Math.sin(s.b) * Math.sin(s.a)));
@@ -152,6 +164,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
       place(lastState, phase);
     },
     dispose() {
+      ctx.setStructureAlpha?.(AIRWAY_WALLS, null);
       group.remove(mesh);
       mesh.dispose();
       geo.dispose();
