@@ -207,3 +207,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - **2026-11-29, użytkownik:** „ogolnie dokoncz to co zaczeli ale nie zaczynaja nowych dzialan” oraz „szybkie dokonczenie tego co zostlao zaczete”. Agenci kończą rozpoczęte prace: M7 (oddechowy, mięśniowy, moczowy, pokarmowy, hormonalny, mózg) i pomocnik K2 nerki. **Nie zaczynamy:** K3 wątroba, M9 u integratora, S6.
 - Scalone `985ba95`: warunki quizu mózgu, B1, `blood_trunk`. Kontrola lekcji nerki w toku.
 - Scalone `b3b80ce`: barwy nerki (M8b-K2). Lekcja nerki zatwierdzona (`dyrygent/M8b_lesson_kontrola.md`); wpis integratora przy następnym wznowieniu. Hormonalny (`4cddc01`) i mięśniowy (`1652ad3`) wstrzymali się przed odebraniem polecenia „dokończ”.
+- **M7 moczowy FILTR scalony** (`a4b5e18`): gęstość krwinek −30% z faktu, w nefronie 19/20 kropli wraca do krwi. Pomiar GPU na Low niepotwierdzony (szum karty, szacunek ok. 0,4 ms): zmierzyć przy pokazie na wolnej karcie.
