@@ -24,7 +24,8 @@ const PYRAMID_CUT = mix(CORTEX, '#2a0f18', 0.45);        // rdzeń wyraźnie cie
 const COLLECT = TOK.urinary, COLLECT_CUT = mix(TOK.urinary, TOK.urinaryLight, 0.45);
 const NEPH = { tubules: TOK.urinaryLight, collecting_duct: TOK.urinary, glomerulus: TOK.arteryLight, bowman_capsule: TOK.bone, nephron_vessels: TOK.artery, nephron_venule: TOK.vein } as const;
 /** Scena nefronu stoi obok nerki (poza kadrem nerki), przejście skali = przejazd kamery między ujęciami. */
-const NEPH_OFF = new THREE.Vector3(0.42, 0, 0);
+// z = −3 cm: cały nefron za płaszczyzną przekroju nerki (z > cut.z jest obcinane także w siatkach wyboru)
+const NEPH_OFF = new THREE.Vector3(0.42, 0, -0.03);
 
 type Pt = { p: [number, number, number]; r: number; seg: string };
 interface PathsFile {
@@ -33,9 +34,9 @@ interface PathsFile {
   nephron: { paths: Record<string, Pt[]>; anchors: Record<string, [number, number, number]> };
 }
 
-type FlagKey = 'blood' | 'nephronBlood' | 'filter' | 'reabsorb' | 'urine' | 'peristalsis';
+type FlagKey = 'blood' | 'nephronBlood' | 'filter' | 'reabsorb' | 'urine' | 'peristalsis' | 'quiz';
 const F = (o: Partial<Record<FlagKey, boolean>>): Record<string, boolean> =>
-  ({ blood: false, nephronBlood: false, filter: false, reabsorb: false, urine: false, peristalsis: false, ...o });
+  ({ blood: false, nephronBlood: false, filter: false, reabsorb: false, urine: false, peristalsis: false, quiz: false, ...o });
 
 /** Scenariusz Reżysera §A: 1 nowy ruch na krok, najwyżej 3 naraz. Podpisy = fakty partii 3b. */
 const STEPS: OrganStep[] = [
@@ -93,6 +94,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   // ---- stan
   const flags = F({ blood: true, urine: true }) as Record<FlagKey, boolean>;
   let time = 0, flowScale = 1, cutOn = true;
+  const uCapDim = { value: 0 };
   const clock = new BioClock(), frame = createBioFrame();
   const uPeri = { value: 0 }, uPeriT = { value: 0 }, uUreterTop = { value: 0 }, uUreterLen = { value: 0.05 };
   const ureterId = stage.partIndex('ureter');
@@ -132,7 +134,14 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     const color = (NEPH as Record<string, string>)[key];
     if (!color) continue;
     const mat = new THREE.MeshLambertMaterial({ color, flatShading: true, side: key === 'bowman_capsule' ? THREE.DoubleSide : THREE.FrontSide });
-    if (key !== 'bowman_capsule') {
+    if (key === 'bowman_capsule') {
+      // w quizie torebka przyciemniona ditheringiem (zostaje 1 z 3 pikseli), żeby kłębuszek był dobrze widoczny
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.uCapDim = uCapDim;
+        sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float uCapDim;\nvoid main() {\n  if (uCapDim > .5 && mod(floor(gl_FragCoord.x) + 2. * floor(gl_FragCoord.y), 3.) > .5) discard;');
+      };
+      mat.customProgramCacheKey = () => 'nerka-torebka-dither';
+    } else {
       // ściany rurek „prześwitują” ditheringiem (co drugi piksel), żeby było widać cząstki płynące w środku; bez warstw przezroczystych
       mat.onBeforeCompile = (sh) => {
         sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'void main() {\n  if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.) > .5) discard;');
@@ -144,6 +153,18 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       stage.addSchematic(g, key, mat);
     }
   }
+
+  // kłębuszek: niewidoczna kula wyboru w obrysie kłębka (siatka wyboru zostaje w scenie wyboru), żeby trafienie
+  // w szczelinę między pętlami naczyń nie przechodziło na tylną ścianę torebki
+  const gAnchor = pj.nephron.anchors.glomerulus ?? [-0.02, 0.035, 0];
+  const glomPick = stage.addSchematic(new THREE.SphereGeometry(1, 16, 12), 'glomerulus', new THREE.MeshBasicMaterial(), stage.scene,
+    new THREE.Vector3(...gAnchor).add(NEPH_OFF));
+  glomPick.visible = false;
+  // promień kuli wyboru: w zwiedzaniu obrys kłębka (torebka da się wskazać), w quizie cała torebka (trafienie = kłębuszek);
+  // geometria wspólna z siatką wyboru, więc skalujemy geometrię
+  let glomR = 1;
+  const setGlomPickR = (r: number) => { glomPick.geometry.scale(r / glomR, r / glomR, r / glomR); glomR = r; };
+  setGlomPickR(0.0092);
 
   // ---- cząstki
   type Flow = { p: FlowParticles; base: number; on: () => boolean; scale?: () => number };
@@ -181,12 +202,16 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       przekroj: { az: 0, el: 4, dist: 0.62, target: [0, -0.008, 0] },
       tyl: { az: 180, el: 4, dist: 0.62, target: [0, -0.008, 0] },
       moczowod: { az: 12, el: 6, dist: 0.48, target: urTarget },
-      nefron: { az: 8, el: 6, dist: 0.74, target: [NEPH_OFF.x - 0.005, -0.005, 0] },
+      nefron: { az: 8, el: 6, dist: 0.74, target: [NEPH_OFF.x - 0.005, -0.005, NEPH_OFF.z] },
     },
     applyFlags(f) {
       Object.assign(flags, f);
       for (const fl of flows) fl.p.mesh.visible = fl.on();
       uPeri.value = flags.peristalsis ? 1 : 0;
+      // quiz zaczyna się od pytania o kłębuszek: ujęcie nefronu i przyciemniona torebka
+      uCapDim.value = flags.quiz ? 1 : 0;
+      setGlomPickR(flags.quiz ? 0.0158 : 0.0092);
+      if (flags.quiz) stage.goShot('nefron');
     },
     setToggle(id, on) {
       if (id === 'cut') { cutOn = on; applyCut(); }
@@ -232,7 +257,7 @@ export const organ: OrganConfig = {
   chips: (f) => ['krwinki powiększone', 'schemat · bez skali', ...(!f || f.peristalsis ? ['ruch poglądowy'] : [])],
   steps: STEPS,
   exploreFlags: F({ blood: true, urine: true, nephronBlood: true, filter: true, reabsorb: true }),
-  quizFlags: F({}),
+  quizFlags: F({ quiz: true }),
   creditsPl: 'Model nerki: HuBMAP / NIH Visible Human (CC BY 4.0), HuBMAP CCF 3D Reference Object Library (Browne i in. 2020); zmiany: bryły domknięte, kolumny scalone z korą, moczowód skrócony. Nefron: schemat własny.',
   load,
 };
