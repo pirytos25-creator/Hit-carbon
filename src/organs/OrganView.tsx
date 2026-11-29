@@ -54,7 +54,10 @@ export default function OrganView(props: OrganViewProps) {
   return <Cabinet key={cfg.id} cfg={cfg} {...props} />;
 }
 
-function Cabinet({ cfg, organ, state, level, onClose, onReady }: OrganViewProps & { cfg: OrganConfig }) {
+function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
+  const { cfg, organ, state, level, onClose, onReady } = props;
+  // wyjście ostatniego kroku: rama może przełączyć układ (np. gablota mózgu → widok nerwowy, ORGAN_EXIT_SYSTEM w AtlasApp)
+  const onExit = (props as { onExit?: () => void }).onExit ?? onClose;
   const hostRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OrganStage | null>(null);
@@ -307,7 +310,7 @@ function Cabinet({ cfg, organ, state, level, onClose, onReady }: OrganViewProps 
               <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>◀ Wstecz</button>
               <button type="button" onClick={() => setStepPlaying((p) => !p)}>{stepPlaying ? '❚❚' : '▶'}</button>
               {st.exit
-                ? <button type="button" onClick={onClose}>{cfg.exitLabelPl}</button>
+                ? <button type="button" onClick={onExit}>{cfg.exitLabelPl}</button>
                 : <button type="button" onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}>Dalej ▶</button>}
             </div>
           </div>
