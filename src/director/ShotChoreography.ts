@@ -28,8 +28,9 @@ export interface CinematicShot {
   lightingPreset: LightingPresetId;
   transitionType: 'continuous' | 'occlusion_dive' | 'match_cut';
   dynamicSampler?: (localU: number, outPos: THREE.Vector3, outTarget: THREE.Vector3) => void;
-  /** M7 F0 (T2): wstawka wyróżnika atlasu zastępuje scenę aktu na część ujęcia (docs/atlas_rezyser/M7_WPIECIE_DO_FILMU.md). */
-  signatureInset?: SignatureInset;
+  /** M7 F0 (T2): wstawka wyróżnika atlasu zastępuje scenę aktu na część ujęcia (docs/atlas_rezyser/M7_WPIECIE_DO_FILMU.md).
+   *  Lista: kilka wstawek w jednym ujęciu (rozłączne uRange, np. akt 11: nerka, potem wątroba). */
+  signatureInset?: SignatureInset | SignatureInset[];
 }
 
 /**
@@ -42,8 +43,11 @@ export interface SignatureInset {
   system: string;
   /** id wyróżnika (signature.id), np. 'CIEPLO' – kontrola zgodności z danymi planszy */
   signatureId: string;
-  /** scena wstawki: widok 3D układu ('atlas3d') albo gablota narządu ('organ', klucz w organ) */
-  scene: { type: 'atlas3d'; view?: string; focus?: { structures: string; dist: number; az?: number } } | { type: 'organ'; organ: string };
+  /** scena wstawki: widok 3D układu ('atlas3d') albo gablota narządu ('organ', klucz w organ; shot = ujęcie gabloty,
+   *  flags = flagi ruchu OrganContent.applyFlags, np. { xray, blood, glucoseOut }) */
+  scene:
+    | { type: 'atlas3d'; view?: string; focus?: { structures: string; dist: number; az?: number } }
+    | { type: 'organ'; organ: string; shot?: string; flags?: Record<string, boolean> };
   /** moment 0 = spoczynek, 1 = sprint (stały w ujęciu; nie z PhysiologyEngine, zasada 3.1) */
   state01: number;
   /** część ujęcia (0..1 lokalnego u), w której trwa wstawka; przejścia ok. 1,2 s wliczone */
@@ -55,8 +59,10 @@ export function activeSignatureInset(actId: ActId, u: number): { shot: Cinematic
   for (const shot of ACT_SHOT_CHOREOGRAPHY[actId] ?? []) {
     if (!shot.signatureInset || u < shot.startU || u > shot.endU) continue;
     const localU = (u - shot.startU) / Math.max(1e-6, shot.endU - shot.startU);
-    const [a, b] = shot.signatureInset.uRange;
-    if (localU >= a && localU <= b) return { shot, inset: shot.signatureInset, localU };
+    for (const inset of ([] as SignatureInset[]).concat(shot.signatureInset)) {
+      const [a, b] = inset.uRange;
+      if (localU >= a && localU <= b) return { shot, inset, localU };
+    }
   }
   return null;
 }
