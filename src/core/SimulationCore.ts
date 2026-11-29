@@ -25,6 +25,16 @@ import {
   TOTAL_TIMELINE_DURATION_SEC,
 } from './TimelineEngine';
 import { assetManager } from './AssetManager';
+
+/** M7 F0: licznik wyróżnika w HUD filmu (nazwa wyróżnika, wartość z faktu, protokół badania). */
+export interface SignatureHud {
+  labelPl: string;
+  value: string;
+  /** „W badaniu: …” (protocolMismatch metryki) */
+  protocolNote?: string;
+}
+// Kształt zgodny z Signature3DContext.filmHud (src/biomotion/signatures/contract.ts, Wizualizator 1016d1b):
+// odbiorca filmu przekazuje ctx.filmHud = useBiogenesisStore.getState().setSignatureHud.
 import { detectInitialQualityTier } from './QualityManager';
 import { performanceMonitor } from './PerformanceMonitor';
 
@@ -103,6 +113,11 @@ export interface BiogenesisState {
 
   // UI & Quality
   hudHidden: boolean;
+  /**
+   * M7 F0 (wpięcie wyróżników do filmu, zasada 3.2): licznik wyróżnika z faktu checked_agent dla prawego górnego
+   * chipu HUD w czasie wstawki; null = chip pokazuje zwykły odczyt filmu. Ustawia go wtyczka przez ctx.filmHud.
+   */
+  signatureHud: SignatureHud | null;
   academicDrawerOpen: boolean;
   qualityTier: QualityTier;
   autoAdaptQuality: boolean;
@@ -138,6 +153,7 @@ export interface BiogenesisState {
   setTemporalHorizon: (h: TemporalHorizon) => void;
 
   setHudHidden: (hidden: boolean) => void;
+  setSignatureHud: (hud: SignatureHud | null) => void;
   setAcademicDrawerOpen: (open: boolean) => void;
   setQualityTier: (tier: QualityTier) => void;
   setAutoAdaptQuality: (auto: boolean) => void;
@@ -200,6 +216,7 @@ export const useBiogenesisStore = create<BiogenesisState>((set, get) => ({
   temporalHorizon: 'acute',
 
   hudHidden: false,
+  signatureHud: null,
   academicDrawerOpen: false,
   // ML5: słaby sprzęt startuje od 'Low' (QualityManager.detectInitialQualityTier)
   qualityTier: detectInitialQualityTier(),
@@ -288,6 +305,7 @@ export const useBiogenesisStore = create<BiogenesisState>((set, get) => ({
   setTemporalHorizon: (temporalHorizon) => set({ temporalHorizon }),
 
   setHudHidden: (hudHidden) => set({ hudHidden }),
+  setSignatureHud: (signatureHud) => set({ signatureHud }),
   setAcademicDrawerOpen: (academicDrawerOpen) => set({ academicDrawerOpen }),
   setQualityTier: (qualityTier) => {
     performanceMonitor.setActiveQuality(qualityTier);

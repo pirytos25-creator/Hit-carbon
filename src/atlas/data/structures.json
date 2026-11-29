@@ -1140,7 +1140,7 @@
   {
    "id": "wlokno_typu_2x",
    "namePl": "Włókno typu IIx",
-   "nameLa": "najszybsze, beztlenowe · ok. 23%",
+   "nameLa": "najszybsze · ok. 23%",
    "systems": [
     "muscle"
    ],
@@ -1574,7 +1574,7 @@
   {
    "id": "wlokno_typu_2a",
    "namePl": "Włókno typu IIa",
-   "nameLa": "szybkie, mieszane · ok. 35%",
+   "nameLa": "szybkie · ok. 35%",
    "systems": [
     "muscle"
    ],
@@ -2122,7 +2122,7 @@
   {
    "id": "wlokno_typu_1",
    "namePl": "Włókno typu I",
-   "nameLa": "wolne, tlenowe · ok. 42%",
+   "nameLa": "wolne · ok. 42%",
    "systems": [
     "muscle"
    ],

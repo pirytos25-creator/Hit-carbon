@@ -28,6 +28,37 @@ export interface CinematicShot {
   lightingPreset: LightingPresetId;
   transitionType: 'continuous' | 'occlusion_dive' | 'match_cut';
   dynamicSampler?: (localU: number, outPos: THREE.Vector3, outTarget: THREE.Vector3) => void;
+  /** M7 F0 (T2): wstawka wyróżnika atlasu zastępuje scenę aktu na część ujęcia (docs/atlas_rezyser/M7_WPIECIE_DO_FILMU.md). */
+  signatureInset?: SignatureInset;
+}
+
+/**
+ * M7 F0: ujęcie typu signature_inset – dane, bez kodu w aktach. Odtwarza je SceneManager (Wizualizator, F2/F3):
+ * w zakresie uRange ujęcia scena aktu ustępuje scenie wstawki z wtyczką wyróżnika w stałym momencie state01.
+ */
+export interface SignatureInset {
+  kind: 'signature_inset';
+  /** układ atlasu (plates/<uklad>.ts), którego wyróżnik gra */
+  system: string;
+  /** id wyróżnika (signature.id), np. 'CIEPLO' – kontrola zgodności z danymi planszy */
+  signatureId: string;
+  /** scena wstawki: widok 3D układu ('atlas3d') albo gablota narządu ('organ', klucz w organ) */
+  scene: { type: 'atlas3d'; view?: string } | { type: 'organ'; organ: string };
+  /** moment 0 = spoczynek, 1 = sprint (stały w ujęciu; nie z PhysiologyEngine, zasada 3.1) */
+  state01: number;
+  /** część ujęcia (0..1 lokalnego u), w której trwa wstawka; przejścia ok. 1,2 s wliczone */
+  uRange: [number, number];
+}
+
+/** Wstawka aktywna w danym miejscu aktu (u = postęp aktu 0..1) albo null. */
+export function activeSignatureInset(actId: ActId, u: number): { shot: CinematicShot; inset: SignatureInset; localU: number } | null {
+  for (const shot of ACT_SHOT_CHOREOGRAPHY[actId] ?? []) {
+    if (!shot.signatureInset || u < shot.startU || u > shot.endU) continue;
+    const localU = (u - shot.startU) / Math.max(1e-6, shot.endU - shot.startU);
+    const [a, b] = shot.signatureInset.uRange;
+    if (localU >= a && localU <= b) return { shot, inset: shot.signatureInset, localU };
+  }
+  return null;
 }
 
 function makeDynamicBloodstreamSampler(uStartTunnel: number, uEndTunnel: number) {
