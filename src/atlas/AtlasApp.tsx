@@ -62,7 +62,9 @@ export interface OrganViewProps {
    * M9 S4: napis bieżącego kroku „Jak to działa” do belki pod sceną (jak napisy w filmie). AtlasApp pokazuje najwyżej
    * 2 linie, resztę po „Więcej”. null = brak napisu (np. tryb Zwiedzaj). Treść = sprawdzony tekst faktu, bez zmian.
    */
-  onStepCaption?: (caption: { title?: string; text: string } | null) => void;
+  onStepCaption?: (caption: { title?: string; text: string; badge?: string | null } | null) => void;
+  // badge: odznaka pochodzenia faktu kroku (np. „Wiedza podręcznikowa”), ta sama co w panelu gabloty; decyzja Dyrygenta:
+  // każdy fakt na ekranie pokazuje, skąd pochodzi
   /**
    * Gablota gotowa (pierwsza klatka narysowana). AtlasApp montuje OrganView nad widokiem 3D z kryciem 0 i odsłania go
    * dopiero po onReady, więc kadr końcowy wjazdu i kadr startowy gabloty są identyczne (bez pustej klatki).
@@ -180,7 +182,7 @@ function fullCite(id: string): string {
  * „Więcej” tylko wtedy, gdy tekst naprawdę się nie mieści. Belka jest wyśrodkowana nad sceną gabloty, bez panelu
  * po prawej (.organ-panel, OrganView), żeby nie wchodziła na panel.
  */
-function CaptionBelt({ caption, more, setMore }: { caption: { title?: string; text: string }; more: boolean; setMore: (f: (v: boolean) => boolean) => void }) {
+function CaptionBelt({ caption, more, setMore }: { caption: { title?: string; text: string; badge?: string | null }; more: boolean; setMore: (f: (v: boolean) => boolean) => void }) {
   const textRef = useRef<HTMLParagraphElement>(null);
   const [clamped, setClamped] = useState(false);
   const [right, setRight] = useState(0);
@@ -194,6 +196,7 @@ function CaptionBelt({ caption, more, setMore }: { caption: { title?: string; te
     <div className="absolute left-0 bottom-16 z-20 flex justify-center px-4 pointer-events-none" style={{ right }} aria-live="polite">
       <div className="pointer-events-auto max-w-2xl rounded-xl bg-slate-950/85 px-4 py-2 text-center shadow-lg shadow-black/40">
         {caption.title && <p className="font-display text-sm font-semibold text-slate-100">{caption.title}</p>}
+        {caption.badge && <p className="text-[12px] text-slate-400">{caption.badge}</p>}
         <p ref={textRef} className={`text-[15px] leading-snug text-slate-200 ${more ? '' : 'line-clamp-2'}`}>
           {caption.text}
         </p>
@@ -438,7 +441,7 @@ export function AtlasApp() {
     return () => window.clearTimeout(t);
   }, [organ]);
   // M9 S4: belka z napisem kroku gabloty pod sceną
-  const [stepCaption, setStepCaption] = useState<{ title?: string; text: string } | null>(null);
+  const [stepCaption, setStepCaption] = useState<{ title?: string; text: string; badge?: string | null } | null>(null);
   const [captionMore, setCaptionMore] = useState(false);
   useEffect(() => {
     setCaptionMore(false);
