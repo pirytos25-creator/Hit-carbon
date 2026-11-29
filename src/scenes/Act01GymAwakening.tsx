@@ -68,6 +68,9 @@ function computeGaitWeights(speedKmh: number, isRecoveryPhase: boolean): Record<
   return w;
 }
 
+/** F2: barwa poświaty CIEPŁA (palette.json: skin.light) i licznik z faktu planszy powłokowej (metryka-bohater, sprawdzona). */
+const WARM_SKIN = new THREE.Color('#FCC4B6');
+
 export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
   const { scene, animations } = useGLTF(MODEL_PATHS.athlete_gym);
 
@@ -112,6 +115,19 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
   }, [cloned, animations]);
 
   const cycleAccumRef = useRef(0);
+  // F2: licznik CIEPŁA z danych planszy powłokowej (metryka-bohater, tylko sprawdzona), wczytany leniwie w akcie 6
+  const warmHud = useRef(false);
+  const warmHudData = useRef<{ labelPl: string; value: string; protocolNote?: string } | null>(null);
+  useEffect(() => {
+    if (modeVariant !== 'act6') return;
+    let alive = true;
+    void Promise.all([import('../atlas/plates'), import('../atlas/palette')]).then(([{ ATLAS_SYSTEMS }, { isShown }]) => {
+      const c = ATLAS_SYSTEMS.find((x) => x.id === 'powlokowy')?.content;
+      const m = c?.metrics.find((x) => x.id === c.heroMetricId);
+      if (alive && m && isShown(m.status)) warmHudData.current = { labelPl: m.labelPl, value: `${m.rest ?? '—'} → ${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined };
+    });
+    return () => { alive = false; if (warmHud.current) useBiogenesisStore.getState().setSignatureHud(null); };
+  }, [modeVariant]);
   const beltTravelRef = useRef(0);
   const prevMasterTimeRef = useRef(liveSimulationRef.masterTimeSec);
 
@@ -196,6 +212,16 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
       m.clearcoat = sweatCoat;
       m.clearcoatRoughness = sweatRough;
     });
+
+    // F2 (M7_WPIECIE_DO_FILMU, T3): CIEPŁO w akcie 6, u 0,30–0,55 – ciepła poświata podpowierzchniowa na skórze w barwie
+    // układu powłokowego (palette.json skin.light #FCC4B6); jeden ruch: narasta raz (ok. 2 s) i trwa; licznik HUD z faktu
+    {
+      const a = 0.30, b = 0.55;
+      const on = modeVariant === 'act6' && u >= a && u <= b;
+      const k = on ? THREE.MathUtils.smoothstep(u, a, a + 0.025) * (1 - THREE.MathUtils.smoothstep(u, b - 0.015, b)) : 0;
+      skinMaterials.forEach((m) => { m.emissive.copy(WARM_SKIN); m.emissiveIntensity = 0.42 * k; });
+      if (on !== warmHud.current && (!on || warmHudData.current)) { warmHud.current = on; useBiogenesisStore.getState().setSignatureHud(on ? warmHudData.current : null); }
+    }
 
     // 4. Internal Heart proxy beat synced cleanly to beatPhase
     if (heartProxy) {

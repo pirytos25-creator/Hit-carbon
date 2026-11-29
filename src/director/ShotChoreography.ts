@@ -520,6 +520,9 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       educationalGoalPl: 'Szczytowy obrót ATP, buforowanie H+ i odpowiedź termoregulacyjna.',
       startU: 0.0,
       endU: 0.55,
+      // F2 (M7_WPIECIE_DO_FILMU, T2): sprint → wstawka ROZDZIAŁ (widok 3D krwionośnego atlasu, moment wysiłku) w u aktu
+      // ok. 0,03–0,30 → powrót do sportowca; poświata CIEPŁO na skórze dalej w ujęciu (T3)
+      signatureInset: { kind: 'signature_inset', system: 'krwionosny', signatureId: 'ROZDZIAL', scene: { type: 'atlas3d' }, state01: 1, uRange: [0.06, 0.545] },
       posPoints: [[2.25, 1.44, -0.65], [1.92, 1.56, 0.35], [-1.95, 1.48, -0.58]],
       targetPoints: [[0.0, 1.08, 0.02], [0.0, 1.12, 0.02]],
       fovStart: 44,

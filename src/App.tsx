@@ -10,6 +10,7 @@ import { CinematicDirector } from './director/CinematicDirector';
 import { SceneManager } from './scenes/SceneManager';
 import { Labels3DOverlay } from './ui/Labels3DOverlay';
 import { DiegeticHUD } from './ui/DiegeticHUD';
+import { SignatureInsetLayer } from './ui/SignatureInsetLayer';
 import { parseFilmLink } from './core/filmLink';
 import { getActById } from './core/TimelineEngine';
 import { ActId, ExperienceMode, QualityTier } from './types/biogenesis';
@@ -161,6 +162,7 @@ export function App() {
         <Labels3DOverlay />
       </Canvas>
 
+      <SignatureInsetLayer />
       <DiegeticHUD />
     </div>
   );
