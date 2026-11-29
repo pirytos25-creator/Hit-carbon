@@ -141,16 +141,16 @@
     "questionPl": "Wskaż kłębuszek nerkowy.",
     "answerPart": "glomerulus",
     "factId": "nerka.role.glomerulus",
-    "status": "draft",
+    "status": "checked_agent",
     "derivedFrom": [
      "nerka.role.glomerulus"
     ],
     "checkedBy": {
      "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
      "rows": [
-      "quiz kłębuszek (OK z warunkiem wzrokowym)"
+      "quiz kłębuszek (OK; warunek wzrokowy spełniony po poprawce pomocnika 428402b: 6 trafień kłębuszka, 0 torebki)"
      ],
-     "note": "M8b_lesson_kontrola.md quiz kłębuszek (OK z warunkiem wzrokowym): zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+     "note": "M8b_lesson_kontrola.md quiz kłębuszek (OK; warunek wzrokowy spełniony po poprawce pomocnika 428402b: 6 trafień kłębuszka, 0 torebki): zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
     }
    },
    {
