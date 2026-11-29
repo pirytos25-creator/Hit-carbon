@@ -46,27 +46,41 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   ctx.scene.updateWorldMatrix(true, false);
   const toLocal = new THREE.Matrix4().copy(ctx.scene.matrixWorld).invert();
   const pos: number[] = [], nor: number[] = [];
-  const v = new THREE.Vector3(), n = new THREE.Vector3();
+  const vs = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  const ns = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), fn = new THREE.Vector3();
   const nm = new THREE.Matrix3();
+  const stats: Record<string, number> = { r: 0, l: 0, flipped: 0 };
   for (const base of NAMES) {
     for (const side of ['r', 'l']) {
       for (const mesh of ctx.meshes(`za:${base}.${side}`) ?? []) {
-        mesh.updateWorldMatrix(true, false);
         const M = new THREE.Matrix4().multiplyMatrices(toLocal, mesh.matrixWorld);
         nm.getNormalMatrix(M);
         const geo = mesh.geometry;
         const P = geo.getAttribute('position'), N = geo.getAttribute('normal'), I = geo.getIndex();
         const count = I ? I.count : P.count;
-        for (let k = 0; k < count; k++) {
-          const i = I ? I.getX(k) : k;
-          v.fromBufferAttribute(P, i).applyMatrix4(M);
-          if (N) n.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); else n.set(0, 1, 0);
-          pos.push(v.x, v.y, v.z);
-          nor.push(n.x, n.y, n.z);
+        stats[side] += Math.floor(count / 3);
+        for (let k = 0; k + 2 < count; k += 3) {
+          for (let j = 0; j < 3; j++) {
+            const i = I ? I.getX(k + j) : k + j;
+            vs[j].fromBufferAttribute(P, i).applyMatrix4(M);
+            if (N) ns[j].fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); else ns[j].set(0, 1, 0);
+          }
+          // Odbite strony modelu mają obieg trójkątów odwrócony względem normalnych; nakładka z FrontSide byłaby wtedy
+          // odrzucana jako tył. Obieg ustawiamy według normalnych wierzchołków.
+          fn.crossVectors(e1.subVectors(vs[1], vs[0]), e2.subVectors(vs[2], vs[0]));
+          const order = N && fn.dot(e1.copy(ns[0]).add(ns[1]).add(ns[2])) < 0 ? [0, 2, 1] : [0, 1, 2];
+          if (order[1] === 2) stats.flipped++;
+          for (const j of order) {
+            pos.push(vs[j].x, vs[j].y, vs[j].z);
+            nor.push(ns[j].x, ns[j].y, ns[j].z);
+          }
         }
       }
     }
   }
+  // diagnostyka dla pomiaru i punktu kontrolnego (liczba trójkątów nakładki na stronę ciała)
+  (globalThis as { __pracaStats?: Record<string, number> }).__pracaStats = stats;
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
@@ -83,18 +97,23 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
     uHigh: { value: high ? 1 : 0 },
     uCell: { value: new THREE.Vector3(0.011, 0.032, 0.011) },
   };
-  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+  // Materiał bez oświetlenia (MeshBasic): błysk jednostki to świecenie, a pełny PBR na nakładce z discard kosztował
+  // ok. 14 ms na High (pomiar CDP, UHD). Lekkie cieniowanie z normalnej daje objętość bez świateł sceny.
+  const material = new THREE.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   material.depthFunc = THREE.LessEqualDepth;
+  // Lewa połowa modelu Z-Anatomy ma powierzchnie (i normalne) skierowane do środka: z FrontSide nakładka na lewej
+  // nodze byłaby odrzucana (pomiar pikseli: 75 : 1). Tył nakładki leży za przodem mięśnia, więc odrzuca go test głębi.
+  material.side = THREE.DoubleSide;
   material.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vCellPos;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCellPos = position;');
+      .replace('#include <common>', '#include <common>\nvarying vec3 vCellPos; varying float vShade;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCellPos = position;\nvShade = .55 + .45 * abs(normalize(normalMatrix * normal).z);');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
         uniform vec3 uSys; uniform vec3 uLight; uniform vec3 uCell;
         uniform float uTime, uPeriod, uState, uStill, uChange, uHigh;
-        varying vec3 vCellPos;
+        varying vec3 vCellPos; varying float vShade;
         float h31(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
         float flash(float t, float period, float phase) {
           float x = fract(t / period + phase);
@@ -121,9 +140,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
         if (k < .06) discard; // poza błyskiem zostaje materiał mięśnia odbiorcy`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 typeCol = ctype < .5 ? uSys : (ctype < 1.5 ? uLight : mix(uLight, vec3(1.), .35));
-        diffuseColor.rgb = mix(uSys, typeCol, .6 + .4 * k);`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance = typeCol * (.25 + 1.1 * k) + uLight * (.25 * k * uHigh);`);
+        diffuseColor.rgb = typeCol * (.45 + .9 * k) * vShade + uLight * (.2 * k * uHigh);`);
   };
   material.customProgramCacheKey = () => 'signature-praca';
   const mesh = new THREE.Mesh(geometry, material);
