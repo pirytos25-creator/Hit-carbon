@@ -17,6 +17,29 @@ export const POKARMOWY: AtlasPlateLayout = {
     { metric: "pokarmowy.metric.spadek_przeplywu_pien_trzewny_t_krezkowa_gorna", anchors: ["stomach","small_intestine"] },
   ],
   heroMetricId: "pokarmowy.metric.tempo_oddawania_glukozy_do_krwi",
+  // M7, wyróżnik MAGAZYN (docs/atlas_rezyser/M7_SPECYFIKACJE_WYROZNIKOW.md W6, §13). Reguła wspólna 2D/3D:
+  // src/biomotion/signatures/pokarmowy_rules.ts; komponent 2D: src/atlas/signatures/pokarmowy.tsx; wtyczka 3D:
+  // src/biomotion/signatures/pokarmowy.ts. Maski strumienia i kropli z przodu: public/atlas/pokarmowy/signature/
+  // (plate_pokarmowy.py, ATLAS_SIGMASK=1).
+  signature: {
+    id: "MAGAZYN",
+    namePl: "Magazyn glukozy",
+    variable: {
+      // krople: gęstość = tempo oddawania glukozy (1× → środek 4–6×); strumień wrotny: jasność ∝ przepływ przez wątrobę
+      kind: "metric",
+      labelPl: "ile glukozy wątroba oddaje do krwi",
+      factIds: ["pokarmowy.metric.tempo_oddawania_glukozy_do_krwi", "pokarmowy.metric.przeplyw_krwi_przez_watrobe"],
+    },
+    flows: ["glucose_right", "glucose_middle", "glucose_left", "hepatic_out", "portal_smv", "portal_splenic"],
+    anchors: ["liver", "hepatic_veins", "portal_vein", "small_intestine"],
+    legend: [
+      { symbol: "particle", labelPl: "kropla glukozy (powiększona)" },
+      { symbol: "flow", labelPl: "krew w żyle wrotnej: jaśniej znaczy więcej" },
+      { symbol: "counter", labelPl: "ile razy szybciej wątroba oddaje glukozę" },
+    ],
+    chips: ["powiększone"],
+    acts: [5, 11],
+  },
   views: [
     "front",
     "detail"
