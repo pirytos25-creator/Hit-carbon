@@ -129,12 +129,8 @@ export function Act12WeekMonthYear() {
         <group ref={heartGroupRef} scale={1.45}>
           <primitive object={clonedHeart} />
         </group>
-        {Array.from({ length: Math.round(3 + adapt * 7) }).map((_, i) => (
-          <mesh key={i} rotation={[i * 0.45, i * 0.7, 0]}>
-            <torusGeometry args={[0.50 + (i % 3) * 0.06, 0.010 + adapt * 0.005, 8, 32]} />
-            <meshStandardMaterial color="#fb7185" emissive="#e11d48" emissiveIntensity={0.45} transparent opacity={0.68} />
-          </mesh>
-        ))}
+        {/* przegląd filmu: usunięte splątane pętle „naczyń włosowatych” wokół serca (liczba rosła z adapt bez faktu,
+            a kapilaryzacja dotyczy mięśni, nie serca); panel serca pokazuje samo serce */}
       </group>
 
       {/* 2. Biogeneza Mitochondriów (PGC-1alpha -> +60..100% gęstości w mięśniach) */}
