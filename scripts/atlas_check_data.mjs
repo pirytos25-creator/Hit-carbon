@@ -78,6 +78,7 @@ for (const f of factFiles) {
 }
 // E1-K3: dane gablot narządów (src/atlas/data/organs/<narzad>.json), ten sam schemat faktów
 const organFacts = [];
+const organLessons = [];
 let organDir = [];
 try {
   organDir = readdirSync(join(data, 'organs')).filter((f) => f.endsWith('.json'));
@@ -93,6 +94,7 @@ for (const f of organDir) {
     if (!x.id.startsWith(`${d.organ}.`)) err(`organs/${f}: ID ${x.id} bez prefiksu ${d.organ}.`);
   }
   organFacts.push(...d.facts);
+  if (d.lesson) organLessons.push({ file: f, lesson: d.lesson });
 }
 {
   const seen = new Set();
@@ -186,6 +188,30 @@ for (const id of brainderPlates) {
     err(`plansza ${id}: kora mózgu Brainder bez atrybucji w stopce (creditsPl: „Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0”)`);
 }
 console.log(`Plansze z korą Brainder (atrybucja w stopce): ${brainderPlates.join(', ') || 'brak'}`);
+
+// ---------------------------------------------------------------- 3d. M5: teksty lekcji gablot (pole lesson)
+// Tekst pokazywany (checked_*) tylko przeformułowuje sprawdzone fakty: derivedFrom wskazuje istniejące fakty checked_*
+// (gabloty albo plansz), checkedBy podaje kontrolę; pytanie pick_part ma factId, metric_direction – istniejącą metrykę.
+{
+  const allById = new Map([...facts, ...organFacts].map((x) => [x.id, x]));
+  for (const { file, lesson } of organLessons) {
+    const items = [lesson.goal && { ...lesson.goal, _k: 'cel' }, ...(lesson.steps ?? []).map((x) => ({ ...x, _k: 'krok' })), ...(lesson.quiz ?? []).map((x) => ({ ...x, _k: 'pytanie' }))].filter(Boolean);
+    for (const it of items) {
+      const where = `organs/${file}: lesson ${it._k} ${it.id}`;
+      if (!shown(it.status)) continue;
+      if (!it.derivedFrom?.length) err(`${where}: pokazywany bez derivedFrom`);
+      for (const id of it.derivedFrom ?? []) {
+        const src = allById.get(id);
+        if (!src) err(`${where}: derivedFrom ${id} nie istnieje`);
+        else if (!shown(src.status)) err(`${where}: derivedFrom ${id} ma status ${src.status}`);
+      }
+      if (!it.checkedBy?.report) err(`${where}: pokazywany bez checkedBy`);
+      if (it.kind === 'pick_part' && it.factId && !allById.has(it.factId)) err(`${where}: factId ${it.factId} nie istnieje`);
+      if (it.kind === 'metric_direction' && allById.get(it.metricId)?.kind !== 'metric') err(`${where}: metricId ${it.metricId} nie jest metryką`);
+    }
+  }
+  console.log(`Lekcje gablot: ${organLessons.map((l) => l.file).join(', ') || 'brak'}`);
+}
 
 // każdy rekord roli ma swój podpis w układzie, a każda liczba swoją planszę
 const layoutAnchors = new Set();

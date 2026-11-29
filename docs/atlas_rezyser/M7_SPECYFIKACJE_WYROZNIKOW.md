@@ -76,7 +76,7 @@ Kolejność wdrożenia (rekomendacja pod pokaz): **MAGAZYN, NADAWCA → ODBIORCA
 | `sign` | **widok tułowia:** krwinki (profil Evansa–Funga, jak ROZDZIAŁ) wpływają tętnicami nerkowymi do nerek; **zbliżenie (nefron, schemat-bryła):** drobne cząstki przesączu (`urinary.light`) wracają z kanalika do krwi |
 | `motion` | widok tułowia: **krwinki płyną do nerki**; zbliżenie: **przesącz wraca do krwi** (jeden ruch w każdym ujęciu, jak ROZDZIAŁ: strumień na skali ciała, krwinki w zbliżeniu) |
 | `variable` | ile krwi wpływa do nerek i że większość przesączu wraca do krwi |
-| `magnitudeSource` | `wydalniczy.metric.przeplyw_krwi_przez_nerki` (100% → ok. −30%, do −50%; zaraz po 4-min etapie; −51%: 5 min po wysiłku maksymalnym); w zbliżeniu fakty gabloty nerki (`nerka.funkcja.resorpcja`, 99%), jeśli integrator dopuści fakty `nerka.*` na planszy moczowej, a jeśli nie, `kind: 'illustration'` z chipem |
+| `magnitudeSource` | `wydalniczy.metric.przeplyw_krwi_przez_nerki` (100% → ok. −30%, do −50%; zaraz po 4-min etapie; −51%: 5 min po wysiłku maksymalnym); w zbliżeniu fakt gabloty nerki `nerka.funkcja.resorpcja` (99% przesączu wraca do krwi; partia 3b, `checked_agent`; Dyrygent dopuścił cytowanie `nerka.*` na planszy moczowej) |
 | `rule` | gęstość krwinek w tętnicy nerkowej: spoczynek stopień 3, sprint stopień 2 (−30%); w zbliżeniu z 10 cząstek przesączu 9–10 zawraca, 0–1 płynie dalej (proporcja z 99%, zaokrąglona do widocznej). Liczba-bohater: „przepływ krwi przez nerki: ok. −30%” |
 | `moments` | Spoczynek / Koniec 45 s pracy. **Co się zmieniło:** pełny kolor tętnic nerkowych i nerek, reszta 35% |
 | `tracks` | istniejące: `artery_kidney_R`, `artery_kidney_L` (krwinki); `urine_R`, `urine_L` (krople moczu w Rozszerzonym); w zbliżeniu `d_blood_in`, `d_filtrate`, `d_water_back`, `d_urine_down` |
@@ -219,7 +219,7 @@ signature: { id: 'MAGAZYN', namePl: 'Magazyn glukozy',
 // wydalniczy (moczowy)
 signature: { id: 'FILTR', namePl: 'Filtr krwi',
   variable: { kind: 'metric', labelPl: 'ile krwi wpływa do nerek',
-    factIds: ['wydalniczy.metric.przeplyw_krwi_przez_nerki'] },
+    factIds: ['wydalniczy.metric.przeplyw_krwi_przez_nerki', 'nerka.funkcja.resorpcja'] },
   flows: ['artery_kidney_R', 'artery_kidney_L', 'd_blood_in', 'd_filtrate', 'd_water_back'],
   anchors: ['renal_artery', 'kidney', 'ureter', 'glomerulus', 'bowman', 'tubule'],
   legend: [{ symbol: 'particle', labelPl: 'krwinka: krew płynąca do nerki (powiększona)' }, { symbol: 'particle', labelPl: 'drobna cząstka: przesącz wracający do krwi' },
@@ -271,7 +271,7 @@ signature: { id: 'DLUGI_CZAS', namePl: 'Długi czas',
   chips: [], acts: [12] }
 ```
 
-Do potwierdzenia przez integratora (zgodnie z kontraktem):
-1. `id` z podkreśleniem: `NADAWCA_ODBIORCA` i `DLUGI_CZAS` (WIELKIE_LITERY, bez polskich znaków).
-2. Czy FILTR może wskazywać fakty gabloty `nerka.*` (inny plik niż plansza moczowa). Dziś tylko fakt planszy; zbliżenie nefronu ma wtedy wielkość „ilustracja”.
+Rozstrzygnięcia Dyrygenta (2026-11-27):
+1. `id` z podkreśleniem (`NADAWCA_ODBIORCA`, `DLUGI_CZAS`): **tak**, zgodnie z konwencją w `plates`.
+2. FILTR może cytować sprawdzone fakty `nerka.*` (partia 3b): **tak**. Dodany `nerka.funkcja.resorpcja`.
 3. Nowe tory: `air_trachea_r` i `air_trachea_l` (oddechowy), `blood_trunk` (limfatyczny), `blood_brain` (mózg). Robią je agenci układów przed wpisaniem `signature`.

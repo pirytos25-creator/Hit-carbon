@@ -2,7 +2,7 @@
 
 Wersja 1, 27.11.2026, Wizualizator. Dotyczy gablot M8 (mózg, nerka, wątroba) i każdej następnej.
 
-Wzorzec to gablota serca (`src/organs/config/serce.ts`). Typy w kodzie: `src/organs/core/types.ts` (interfejsy `OrganConfig` i `OrganContent`); ten dokument je opisuje.
+Wzorce: gablota serca (`src/organs/config/serce.ts`) i mózgu (`src/organs/config/mozg_gablota.ts`, model `blender/biomotion/export_brain.py`). Typy w kodzie: `src/organs/core/types.ts` (interfejsy `OrganConfig` i `OrganContent`); ten dokument je opisuje.
 
 ## 1. Zasada
 
@@ -32,7 +32,7 @@ Rejestr (`src/organs/config/index.ts`) znajduje plik sam i ładuje go leniwie, d
 - `parts: string[]`: klucze części sceny. **partId w wierzchołkach = indeks + 1** (najwyżej 255). Kolejność jest też kolejnością Tab i listy w panelu.
 - `partNamePl`: polskie nazwy anatomiczne. To etykiety, nie fakty.
 - `schematicParts`: części będące schematem (bryła w jednym kolorze, chip „schemat · bez skali”).
-- `sceneKeyOfPanelPart(part)`: klucz `part` z danych (np. `left_ventricle_wall`) → część sceny albo null.
+- `sceneKeyOfPanelPart(part)`: klucz `part` z danych (np. `left_ventricle_wall`) → część sceny, **lista części** (fakt o grupie, np. pień mózgu → śródmózgowie, most, rdzeń przedłużony; wzór: `mozg_gablota.parts.ts`) albo null.
 - `shotButtons: {id, labelPl}[]`: ujęcia w pasku pod sceną, klawisze 1–n. `id` wskazuje `OrganContent.shots`.
 - `toggles: {id, labelOn, labelOff, initial}[]`: przełączniki widoku (np. `cut` = przekrój); obsługuje je `OrganContent.setToggle`.
 - `legend`: pozycje „Jak czytać”: `swatch` (`dot` z barwami `colors`, `glow`, `schema`) i tekst z `interface[uiKey]` albo stały opis znaku interfejsu (`textPl`, np. „bryła w jednym kolorze: schemat, bez skali”). Pozycja bez tekstu się nie pokazuje.

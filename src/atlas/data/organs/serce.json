@@ -6,6 +6,173 @@
  "interface": {
   "legendBloodPl": "Na tym schemacie krew uboga w tlen jest niebieska."
  },
+ "lesson": {
+  "goal": {
+   "id": "serce.lesson.goal",
+   "textPl": "Jak serce pompuje krew?",
+   "status": "checked_agent",
+   "derivedFrom": [
+    "serce.funkcja.dwie_polowy",
+    "serce.funkcja.kolejnosc_cyklu"
+   ],
+   "checkedBy": {
+    "report": "M5_lesson_kontrola.md",
+    "rows": [
+     "serce.lesson.goal"
+    ],
+    "note": "M5_lesson_kontrola.md serce.lesson.goal: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+   }
+  },
+  "steps": [
+   {
+    "id": "dwie_drogi",
+    "titlePl": "Dwie połowy, dwie drogi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.prawa_pluca_lewa_cialo",
+     "serce.funkcja.dwie_polowy"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "dwie_drogi"
+     ],
+     "note": "M5_lesson_kontrola.md dwie_drogi: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "zastawki",
+    "titlePl": "Zastawki: tylko w jedną stronę",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.zastawki_kierunek"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "zastawki"
+     ],
+     "note": "M5_lesson_kontrola.md zastawki: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "kolejnosc_skurczu",
+    "titlePl": "Skurcz: przedsionki, potem komory",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.kolejnosc_cyklu"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "kolejnosc_skurczu"
+     ],
+     "note": "M5_lesson_kontrola.md kolejnosc_skurczu: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "automatyzm",
+    "titlePl": "Automatyzm serca",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.funkcja.automatyzm"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "automatyzm"
+     ],
+     "note": "M5_lesson_kontrola.md automatyzm: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "sprint",
+    "titlePl": "Sprint: serce bije szybciej i wyrzuca więcej krwi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "krwionosny.metric.tetno_hr",
+     "krwionosny.metric.objetosc_wyrzutowa"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "sprint (POPRAWKA)"
+     ],
+     "note": "M5_lesson_kontrola.md sprint (POPRAWKA): zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "dokad_plynie",
+    "titlePl": "Dokąd płynie ta krew",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "krwionosny.metric.udzial_miesni_w_przeplywie_krwi"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "dokad_plynie"
+     ],
+     "note": "M5_lesson_kontrola.md dokad_plynie: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "id": "serce.quiz.lewa_komora",
+    "kind": "pick_part",
+    "questionPl": "Wskaż komorę, która jest główną pompą krążenia dużego.",
+    "answerPart": "left_ventricle",
+    "factId": "serce.role.left_ventricle",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.role.left_ventricle"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "serce.quiz.lewa_komora (POPRAWKA)"
+     ],
+     "note": "M5_lesson_kontrola.md serce.quiz.lewa_komora (POPRAWKA): zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "serce.quiz.zastawka_aortalna",
+    "kind": "pick_part",
+    "questionPl": "Wskaż zastawkę, która nie pozwala krwi cofać się z aorty.",
+    "answerPart": "aortic_valve",
+    "factId": "serce.role.aortic_valve",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "serce.role.aortic_valve"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "serce.quiz.zastawka_aortalna (POPRAWKA)"
+     ],
+     "note": "M5_lesson_kontrola.md serce.quiz.zastawka_aortalna (POPRAWKA): zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   },
+   {
+    "id": "serce.quiz.objetosc_wyrzutowa",
+    "kind": "metric_direction",
+    "questionPl": "W sprincie objętość krwi wyrzucanej przy jednym uderzeniu: rośnie czy maleje?",
+    "metricId": "krwionosny.metric.objetosc_wyrzutowa",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "krwionosny.metric.objetosc_wyrzutowa"
+    ],
+    "checkedBy": {
+     "report": "M5_lesson_kontrola.md",
+     "rows": [
+      "serce.quiz.objetosc_wyrzutowa"
+     ],
+     "note": "M5_lesson_kontrola.md serce.quiz.objetosc_wyrzutowa: zatwierdzone (kontrola niezależna + trzecia kontrola Dyrygenta, 2026-11-27)"
+    }
+   }
+  ]
+ },
  "facts": [
   {
    "id": "serce.funkcja.dwie_polowy",
@@ -20,7 +187,7 @@
    "locator": "OS 2e, 19.1 Heart Anatomy › Chambers and Circulation through the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -44,7 +211,7 @@
    "locator": "OS 2e, 19.1 Heart Anatomy › Chambers and Circulation through the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -68,7 +235,7 @@
    "locator": "OS 2e, 19.1 Heart Anatomy › Chambers and Circulation through the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -92,7 +259,7 @@
    "locator": "OS 2e, 19.1 › Chambers and Circulation through the Heart; 19.1 › Left Ventricle",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -116,7 +283,7 @@
    "locator": "OS 2e, 19.1 › Internal Structure of the Heart › Septa of the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -140,7 +307,7 @@
    "locator": "OS 2e, 19.1 › Heart Valve Structure and Function",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -164,7 +331,7 @@
    "locator": "OS 2e, 19.1 › Heart Valve Structure and Function",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -188,7 +355,7 @@
    "locator": "OS 2e, 19.1 › Heart Valve Structure and Function",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -212,7 +379,7 @@
    "locator": "OS 2e, 19.3 Cardiac Cycle, podpis ryc. 19.27 „Overview of the Cardiac Cycle”",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -236,7 +403,7 @@
    "locator": "OS 2e, 19.3 › Phases of the Cardiac Cycle › Atrial Systole and Diastole",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "student",
    "checkedBy": {
@@ -260,7 +427,7 @@
    "locator": "OS 2e, 19.3 › Phases of the Cardiac Cycle › Atrial Systole and Diastole",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "student",
    "checkedBy": {
@@ -284,7 +451,7 @@
    "locator": "OS 2e, 19.3 › Pressures and Flow",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -308,7 +475,7 @@
    "locator": "OS 2e, 19.2 Cardiac Muscle and Electrical Activity (wstęp sekcji)",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -332,7 +499,7 @@
    "locator": "OS 2e, 19.2 (wstęp sekcji)",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -356,7 +523,7 @@
    "locator": "OS 2e, 19.2 › Conduction System of the Heart › Sinoatrial (SA) Node",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -380,7 +547,7 @@
    "locator": "OS 2e, 19.2 › Comparative Rates of Conduction System Firing",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "student",
    "checkedBy": {
@@ -404,7 +571,7 @@
    "locator": "OS 2e, 19.2 › Conduction System of the Heart, podpis ryc. 19.19 „Cardiac Conduction”",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "student",
    "checkedBy": {
@@ -428,7 +595,7 @@
    "locator": "OS 2e, 19.2, podpis ryc. 19.19 „Cardiac Conduction”",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -453,7 +620,7 @@
    "locator": "OS 2e, 19.2 › Conduction System of the Heart › Atrioventricular (AV) Node",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -477,7 +644,7 @@
    "locator": "OS 2e, 18.3 Erythrocytes › Hemoglobin",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -501,7 +668,7 @@
    "locator": "OS 2e, 18.1 An Overview of Blood › Characteristics of Blood",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -551,7 +718,7 @@
    "locator": "OS 2e, 19.1 › Right Atrium",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -576,7 +743,7 @@
    "locator": "OS 2e, 19.1 › Left Atrium",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -601,7 +768,7 @@
    "locator": "OS 2e, 19.1 › Right Ventricle",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -626,7 +793,7 @@
    "locator": "OS 2e, 19.1 › Left Ventricle",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -651,7 +818,7 @@
    "locator": "OS 2e, 19.1 › Layers, podpis ryc. 19.8 „Differences in Ventricular Muscle Thickness”",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -676,7 +843,7 @@
    "locator": "OS 2e, 19.1 › Internal Structure of the Heart › Septa of the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -701,7 +868,7 @@
    "locator": "OS 2e, 19.1 › Heart Valve Structure and Function",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -726,7 +893,7 @@
    "locator": "OS 2e, 19.1 › Heart Valve Structure and Function",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -751,7 +918,7 @@
    "locator": "OS 2e, 19.1 › Right Ventricle",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -776,7 +943,7 @@
    "locator": "OS 2e, 19.1 › Heart Valve Structure and Function",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -801,7 +968,7 @@
    "locator": "OS 2e, 19.1 › Right Ventricle",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -826,7 +993,7 @@
    "locator": "OS 2e, 19.1 › Right Ventricle",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -851,7 +1018,7 @@
    "locator": "OS 2e, 19.2 › Conduction System of the Heart › Sinoatrial (SA) Node",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -876,7 +1043,7 @@
    "locator": "OS 2e, 20.5 Circulatory Pathways › The Aorta, tabela „Components of the Aorta”, wiersz „Aorta”",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -901,7 +1068,7 @@
    "locator": "OS 2e, 19.1 › Chambers and Circulation through the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -926,7 +1093,7 @@
    "locator": "OS 2e, 19.1 › Chambers and Circulation through the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -951,7 +1118,7 @@
    "locator": "OS 2e, 19.1 › Right Atrium",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -976,7 +1143,7 @@
    "locator": "OS 2e, 19.1 › Chambers and Circulation through the Heart",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {
@@ -1001,7 +1168,7 @@
    "locator": "OS 2e, 19.1 › Coronary Circulation › Coronary Arteries",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "tier": "primary",
    "checkedBy": {

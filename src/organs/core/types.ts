@@ -63,8 +63,8 @@ export interface OrganConfig {
   partNamePl: Record<string, string>;
   /** części będące SCHEMATEM (geometria własna, chip „schemat · bez skali”) */
   schematicParts: ReadonlySet<string>;
-  /** klucz części z danych panelu (pole `part` faktu) → część sceny */
-  sceneKeyOfPanelPart(part: string): string | null;
+  /** klucz części z danych panelu (pole `part` faktu) → część sceny; lista, gdy fakt dotyczy grupy (np. pień mózgu → 3 części) */
+  sceneKeyOfPanelPart(part: string): string | readonly string[] | null;
   /** ujęcia w pasku (klawisze 1–n) */
   shotButtons: { id: string; labelPl: string }[];
   toggles: OrganToggle[];

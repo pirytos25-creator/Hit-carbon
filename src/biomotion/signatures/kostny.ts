@@ -17,6 +17,9 @@
  *    (zakres rysowania geometrii posortowanej po grupach), materiał nieprzezroczysty, bez nakładek;
  *  - High i wyżej: ciągły gradient jasności wzdłuż toru load_path_r (parametr toru w atrybucie wierzchołka),
  *    lekkie rozjaśnienie owinięte światłem (namiastka SSS).
+ * Kontrast (M6, uwaga Dyrygenta na pokaz): szczyt fali to jaśniejsza, ciepła biel z emisją, a nie sam bone.light,
+ * który prawie nie różni się od kości kontekstowej; do tego delikatna poświata przy krawędziach kości (fresnel)
+ * na obu poziomach. Koszt: kilka instrukcji w tym samym przebiegu.
  * Nakładka leży na powierzchni kości (polygonOffset) i odrzuca piksele, gdzie fali nie ma, więc poza falą
  * widać zwykły materiał kości odbiorcy.
  *
@@ -122,6 +125,8 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   const u = {
     uSys: { value: new THREE.Color(ctx.color(ctx.colors.system)) },
     uLight: { value: new THREE.Color(ctx.color(ctx.colors.light)) },
+    // szczyt fali: bone.light rozjaśniony w stronę ciepłej bieli (odróżnia się od matowej kości kontekstowej)
+    uPeak: { value: new THREE.Color(ctx.color(ctx.colors.light)).lerp(new THREE.Color('#FFF6E2'), 0.4) },
     uAmp: { value: 0 },
     uFront: { value: 0 },
     uWidth: { value: 0.14 },
@@ -138,7 +143,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroup = aGroup; vT = aT;');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
-        uniform vec3 uSys; uniform vec3 uLight; uniform float uAmp, uFront, uWidth, uHigh, uAll; uniform float uK[5];
+        uniform vec3 uSys; uniform vec3 uLight; uniform vec3 uPeak; uniform float uAmp, uFront, uWidth, uHigh, uAll; uniform float uK[5];
         varying float vGroup; varying float vT;`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         float kLow = uK[int(vGroup + .5)];
@@ -147,9 +152,11 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
         float k = uAmp * mix(mix(kLow, kHigh, uHigh), 1., uAll);
         if (k < .03) discard; // poza falą zostaje materiał kości odbiorcy`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        diffuseColor.rgb = mix(uSys, uLight, k);`)
+        diffuseColor.rgb = mix(uSys, uPeak, k);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance = diffuseColor.rgb * (${EMIT_BASE.toFixed(2)} + .55 * k) + uLight * (.18 * k * uHigh);`);
+        float fres = pow(1. - abs(dot(normal, normalize(vViewPosition))), 2.);
+        // poświata w kości: mocniejsza emisja w szczycie + jasna obwódka przy krawędziach (fresnel), oba poziomy
+        totalEmissiveRadiance = diffuseColor.rgb * (${EMIT_BASE.toFixed(2)} + .35 * k) + uPeak * (fres * .55 * k) + uLight * (.18 * k * uHigh);`);
   };
   material.customProgramCacheKey = () => 'signature-konstrukcja';
   const mesh = new THREE.Mesh(geometry, material);

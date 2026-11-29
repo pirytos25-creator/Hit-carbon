@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
+import { licenseUrl } from '../credits/sources';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
 import { computeChange } from './change';
@@ -122,6 +123,30 @@ function cite(id: string): string {
   return `${first} ${r.year}`;
 }
 
+/** Pozycja listy źródeł; źródło z pełnym podpisem (I-2: OpenStax b0058a7) dostaje link do treści licencji i do wersji. */
+function CiteItem({ id }: { id: string }) {
+  const r = SCIENTIFIC_REFERENCES[id];
+  const lic = r?.attributionPl && r.sourceLicense ? licenseUrl(r.sourceLicense) : undefined;
+  return (
+    <li>
+      {fullCite(id)}
+      {lic && (
+        <>
+          {' '}
+          (<a className="underline underline-offset-2 hover:text-slate-200" href={lic} target="_blank" rel="noreferrer">licencja {r!.sourceLicense}</a>
+          {r!.sourceVersion && (
+            <>
+              ,{' '}
+              <a className="underline underline-offset-2 hover:text-slate-200" href={r!.sourceVersion.url} target="_blank" rel="noreferrer">wersja źródła</a>
+            </>
+          )}
+          )
+        </>
+      )}
+    </li>
+  );
+}
+
 function fullCite(id: string): string {
   const r = SCIENTIFIC_REFERENCES[id];
   if (!r) return id;
@@ -206,7 +231,7 @@ function MetricCard({
           {m.conversionNote && <p>Przeliczenie: {m.conversionNote}</p>}
           <ul className="list-disc pl-4">
             {m.referenceIds.map((id) => (
-              <li key={id}>{fullCite(id)}</li>
+              <CiteItem key={id} id={id} />
             ))}
           </ul>
         </div>
@@ -649,7 +674,8 @@ export function AtlasApp() {
     >
       {/* Nawigacja układów: ikona + nazwa (kolor nie jest jedynym nośnikiem informacji). Telefon (S3): pasek przewijany
           w bok ze wskazówką „›”, że układów jest więcej. */}
-      <div className="relative shrink-0 lg:contents">
+      {/* M9 S1: w czasie gabloty także menu układów znika (gablota na pełnym ekranie); "hidden" zamiast lg:contents, bo lg: wygrywa */}
+      <div className={organ && organReady ? "hidden" : "relative shrink-0 lg:contents"}>
         <nav
           aria-label="Układy"
           className="shrink-0 lg:w-[156px] border-b lg:border-b-0 lg:border-r border-slate-800 p-2 lg:p-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto bio-scroll relative max-lg:pr-12"
@@ -899,7 +925,10 @@ export function AtlasApp() {
       </main>
 
       {/* Panel lekcji (P1): pytanie → liczba-bohater → opis ≤ 3 zdania → ⓘ → Więcej */}
-      <aside className="shrink-0 lg:w-[360px] border-t lg:border-t-0 lg:border-l border-slate-800 p-5 flex flex-col gap-4 lg:overflow-y-auto bio-scroll">
+      {/* I-3 (M5): w czasie otwartej gabloty panel planszy znika, gablota dostaje całą szerokość; przełącznik momentu zostaje */}
+      <aside
+        className={`shrink-0 lg:w-[360px] border-t lg:border-t-0 lg:border-l border-slate-800 p-5 flex flex-col gap-4 lg:overflow-y-auto bio-scroll ${organ && organReady ? "hidden" : ""}`}
+      >
         <header className="flex flex-col gap-1">
           {!narrow && (
             <div className="flex items-center justify-between gap-2">
@@ -1034,7 +1063,7 @@ export function AtlasApp() {
                 <h3 className="font-mono-tech text-[14px] tracking-[0.14em] uppercase text-slate-400">Źródła opisów na planszy</h3>
                 <ul className="text-[14px] text-slate-400 leading-snug list-disc pl-4">
                   {roleSources.map((id) => (
-                    <li key={id}>{fullCite(id)}</li>
+                    <CiteItem key={id} id={id} />
                   ))}
                 </ul>
               </section>
