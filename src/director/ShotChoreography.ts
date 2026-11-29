@@ -46,12 +46,15 @@ export interface SignatureInset {
   /** scena wstawki: widok 3D układu ('atlas3d') albo gablota narządu ('organ', klucz w organ; shot = ujęcie gabloty,
    *  flags = flagi ruchu OrganContent.applyFlags, np. { xray, blood, glucoseOut }) */
   scene:
-    | { type: 'atlas3d'; view?: string; focus?: { structures: string; dist: number; az?: number } }
+    | { type: 'atlas3d'; view?: string; focus?: { structures: string; dist: number; az?: number; pin?: string } }
     | { type: 'organ'; organ: string; shot?: string; flags?: Record<string, boolean> };
   /** moment 0 = spoczynek, 1 = sprint (stały w ujęciu; nie z PhysiologyEngine, zasada 3.1) */
   state01: number;
   /** część ujęcia (0..1 lokalnego u), w której trwa wstawka; przejścia ok. 1,2 s wliczone */
   uRange: [number, number];
+  /** licznik HUD: domyślnie metryka-bohater planszy (przy state01 < 0,5 jako „w sprincie: …”); 'name' = sam napis
+   *  wyróżnika bez liczby (brak faktu sprawdzonego o tym, co pokazuje obraz, np. cykl Cori w akcie 11) */
+  hud?: 'name';
 }
 
 /** Wstawka aktywna w danym miejscu aktu (u = postęp aktu 0..1) albo null. */
@@ -299,7 +302,7 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       endU: 1.0,
       // F3 (M7_WPIECIE_DO_FILMU, T2): wstawka NADAWCA → ODBIORCA (widok 3D hormonalnego atlasu, wysiłek) zamiast
       // prostych nadnerczy: krople adrenaliny z nadnerczy do wątroby i mięśni; u aktu ok. 0,74–0,96
-      signatureInset: { kind: 'signature_inset', system: 'hormonalny', signatureId: 'NADAWCA_ODBIORCA', scene: { type: 'atlas3d', focus: { structures: '^za:(Liver|Suprarenal gland\\.[lr]|Common iliac artery\\.[lr])$', dist: 1.9 } }, state01: 1, uRange: [0.08, 0.86] },
+      signatureInset: { kind: 'signature_inset', system: 'hormonalny', signatureId: 'NADAWCA_ODBIORCA', scene: { type: 'atlas3d', focus: { structures: '^za:(Liver|Suprarenal gland\\.[lr]|Common iliac artery\\.[lr])$', dist: 1.9, pin: '^za:(Suprarenal gland\\.[lr]|ATL_adrenal_medulla|ATL_adrenal_cortex)$' } }, state01: 1, uRange: [0.08, 0.86] },
       posPoints: [[-0.65, -0.45, 2.25], [-1.35, -0.78, 1.65]],
       targetPoints: [[-1.35, -0.88, 0.15], [-1.45, -0.92, 0.18]],
       fovStart: 38,
@@ -765,7 +768,7 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       //    wrotną (flaga `cori`), glukoza odpływa żyłami wątrobowymi
       signatureInset: [
         { kind: 'signature_inset', system: 'wydalniczy', signatureId: 'FILTR', scene: { type: 'organ', organ: 'nerka', shot: 'przekroj', flags: { blood: true, urine: true, recover: true } }, state01: 0, uRange: [0.20, 0.45] },
-        { kind: 'signature_inset', system: 'pokarmowy', signatureId: 'MAGAZYN', scene: { type: 'organ', organ: 'watroba', shot: 'wrotna', flags: { xray: true, blood: true, cori: true, glucoseOut: true } }, state01: 0, uRange: [0.50, 0.75] },
+        { kind: 'signature_inset', system: 'pokarmowy', signatureId: 'MAGAZYN', scene: { type: 'organ', organ: 'watroba', shot: 'wrotna', flags: { xray: true, blood: true, cori: true, glucoseOut: true } }, state01: 0, uRange: [0.50, 0.75], hud: 'name' },
       ],
       posPoints: [[0.45, 1.68, -0.88], [2.25, 1.40, -1.25], [-2.15, 1.48, -1.08]],
       targetPoints: [[0.0, 1.52, 0.02], [0.0, 1.06, 0.02], [0.0, 1.02, 0.02]],

@@ -43,6 +43,10 @@ export class Controller {
   private mainView: string;
   private detach?: () => void;
   private labelKey = '';
+  /** Film (wstawka F3): struktury podświetlone na stałe (kotwica); reset podświetlenia wraca do nich zamiast do zera. */
+  private pinnedHi = new Set<string>();
+  /** Film (wstawka F2/F3): zapamiętany kadr na struktury (przywracany po resize). */
+  private filmShot: { match: RegExp; dist: number; az: number } | null = null;
   private labels: LabelItem[] = [];
   private els = new Map<string, { d: HTMLElement; line: SVGPolylineElement; dot: SVGCircleElement }>();
   private time = 0;
@@ -159,11 +163,16 @@ export class Controller {
   }
   setState(s: AtlasState) { this.state = s; if (this.reduced) this.stateMix = s === 'sprint' ? 1 : 0; this.labelKey = ''; }
   setLevel(l: AtlasLevel) { this.level = l; this.labelKey = ''; }
-  resize() { if (!this.rail.moving) this.setMode(this.mode); }
+  resize() {
+    if (this.rail.moving) return;
+    this.setMode(this.mode);
+    // film (wstawka): po zmianie rozmiaru wraca kadr wstawki, nie ujęcie główne
+    if (this.filmShot) this.focusStructures(this.filmShot.match, this.filmShot.dist, this.filmShot.az, 0);
+  }
 
   private applyMode() {
     this.visBox = applyViews(this.files, this.mode.kind === 'main' ? this.mainViews : new Set([this.mode.view]));
-    highlight(this.files, new Set());
+    highlight(this.files, this.pinnedHi);
     this.labelKey = '';
   }
 
@@ -218,7 +227,7 @@ export class Controller {
     // przebudowa w trakcie obrotu nie może zgubić fokusu klawiatury ani zostawić podświetlenia
     const active = document.activeElement as HTMLElement | null;
     const focusedKey = active && this.layer.contains(active) ? active.dataset.key ?? null : null;
-    highlight(this.files, new Set());
+    highlight(this.files, this.pinnedHi);
     this.layer.replaceChildren();
     this.svg.replaceChildren();
     this.els.clear();
@@ -235,7 +244,7 @@ export class Controller {
       if (it.lat) { const i = document.createElement('i'); i.textContent = it.lat; d.append(i); }
       if (it.text) { const s = document.createElement('span'); s.textContent = it.text; s.style.color = it.pending ? '#94a3b8' : color; d.append(s); }
       const on = () => highlight(this.files, new Set(this.data.bindings.anchors?.[it.anchor] ?? []));
-      const off = () => highlight(this.files, new Set());
+      const off = () => highlight(this.files, this.pinnedHi);
       d.addEventListener('mouseenter', on); d.addEventListener('focus', on);
       d.addEventListener('mouseleave', off); d.addEventListener('blur', off);
       this.layer.append(d);
@@ -310,7 +319,19 @@ export class Controller {
    * Zbliżenie na struktury (M9: „Zbliżenie: udo” krwionośnego, bliżej niż próg 0,45 m wyróżnika, który wtedy pokazuje
    * krwinki w naczyniu). Kamera po torze do środka ramki struktur; widok główny zostaje (podpisy według odległości).
    */
-  focusStructures(match: RegExp, dist: number, az = 0) {
+  /** Film (wstawka): stałe podświetlenie struktur o ID pasującym do wzorca (to samo podświetlenie co przy najechaniu na podpis). */
+  pinStructures(match: RegExp | null) {
+    this.pinnedHi = new Set(match ? this.files.flatMap((f) => f.ids.filter((id) => match.test(id))) : []);
+    highlight(this.files, this.pinnedHi);
+  }
+
+  /** Film (wstawka): kadr na struktury, zapamiętany na czas życia widoku. */
+  setFilmShot(match: RegExp, dist: number, az = 0) {
+    this.filmShot = { match, dist, az };
+    return this.focusStructures(match, dist, az);
+  }
+
+  focusStructures(match: RegExp, dist: number, az = 0, dur = 1.0) {
     if (!this.rail) return false;
     const box = new THREE.Box3(), v = new THREE.Vector3();
     for (const f of this.files) for (const m of f.meshes) {
@@ -322,7 +343,7 @@ export class Controller {
       }
     }
     if (box.isEmpty()) return false;
-    this.rail.go({ az, el: 0, target: box.getCenter(new THREE.Vector3()), dist }, this.reduced ? 0 : 1.0);
+    this.rail.go({ az, el: 0, target: box.getCenter(new THREE.Vector3()), dist }, this.reduced ? 0 : dur);
     return true;
   }
 

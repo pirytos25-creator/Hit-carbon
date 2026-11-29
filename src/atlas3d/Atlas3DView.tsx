@@ -154,7 +154,7 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
   useEffect(() => {
     if (!ctrl || !filmFocus) return;
     let raf = 0;
-    const wait = () => { if (!ctrl.rail) { raf = requestAnimationFrame(wait); return; } ctrl.focusStructures(new RegExp(filmFocus.structures), filmFocus.dist, filmFocus.az ?? 0); };
+    const wait = () => { if (!ctrl.rail) { raf = requestAnimationFrame(wait); return; } ctrl.setFilmShot(new RegExp(filmFocus.structures), filmFocus.dist, filmFocus.az ?? 0); if (filmFocus.pin) ctrl.pinStructures(new RegExp(filmFocus.pin)); };
     wait();
     return () => cancelAnimationFrame(raf);
   }, [ctrl, filmFocus]);

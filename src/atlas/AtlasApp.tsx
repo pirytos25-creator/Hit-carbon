@@ -45,7 +45,7 @@ export interface Atlas3DViewProps {
   /** ID narządu, z którego gabloty właśnie wrócono; widok 3D odgrywa wtedy wyjazd wstecz (OrganDive). */
   returnFromOrgan?: string;
   /** Film (F2, wstawka): kadr na struktury (źródło wyrażenia regularnego ID, odległość w m, azymut w stopniach) zamiast ujęcia głównego. */
-  filmFocus?: { structures: string; dist: number; az?: number };
+  filmFocus?: { structures: string; dist: number; az?: number; pin?: string };
 }
 
 /** Kontrakt gabloty narządu: src/organs/OrganView (wizualizator: scena; integrator: rama i montaż w AtlasApp). */

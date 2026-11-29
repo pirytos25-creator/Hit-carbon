@@ -83,6 +83,13 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
   const { cloned, skinMaterials, morphTargets, beltSlats, heartProxy } = useMemo(() => {
     const c = cloneSkinned(scene);
     const { skinMaterials: sMats } = upgradeAthleteAndGymMaterials(c, cutawayUniforms);
+    // Strój leży niemal na skórze: bez przesunięcia głębokości skóra przebija plamami przez koszulkę i spodenki
+    // (z-fighting, poszarpany brzeg spodenek), a przy poświacie CIEPŁO strój wyglądał na różowy. Strój zawsze wygrywa
+    // z leżącą pod nim skórą, więc poświata zostaje tylko na odsłoniętej skórze (przegląd filmu, F2).
+    c.traverse((o) => {
+      if (!(o instanceof THREE.Mesh) || (o.name !== 'Layer_Skin_Singlet' && o.name !== 'Layer_Skin_Shorts')) return;
+      for (const m of ([] as THREE.Material[]).concat(o.material)) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -8; }
+    });
 
     const morphMeshes: THREE.Mesh[] = [];
     c.traverse((obj) => {
