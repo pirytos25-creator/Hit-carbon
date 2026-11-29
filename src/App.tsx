@@ -10,6 +10,8 @@ import { CinematicDirector } from './director/CinematicDirector';
 import { SceneManager } from './scenes/SceneManager';
 import { Labels3DOverlay } from './ui/Labels3DOverlay';
 import { DiegeticHUD } from './ui/DiegeticHUD';
+import { parseFilmLink } from './core/filmLink';
+import { getActById } from './core/TimelineEngine';
 import { ActId, ExperienceMode, QualityTier } from './types/biogenesis';
 
 declare global {
@@ -58,7 +60,14 @@ export function App() {
     playerRef.current?.focus({ preventScroll: true });
     performanceMonitor.setActiveQuality(useBiogenesisStore.getState().qualityTier);
     void narrationEngine.loadManifest();
-    assetManager.preloadForAct(1);
+    // M9 S6: głęboki link #film/aktN[/Ss] ustawia film na początku aktu (start po kliknięciu „Rozpocznij”)
+    const link = parseFilmLink(window.location.hash);
+    if (link) {
+      const act = getActById(link.actId);
+      useBiogenesisStore.getState().seekToTime(act.startTime + Math.max(0.2, link.offsetSec));
+    } else {
+      assetManager.preloadForAct(1);
+    }
 
     window.__BIOGENESIS_DEBUG__ = {
       getState: () => useBiogenesisStore.getState(),

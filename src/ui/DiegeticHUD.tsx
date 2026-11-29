@@ -117,6 +117,12 @@ export function DiegeticHUD() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-xs font-mono-tech text-cyan-300">
               INTERAKTYWNA PODRÓŻ NAUKOWO-FILMOWA · 12 AKTÓW · 3D REAL-TIME
             </div>
+            {/* M9 S6: po głębokim linku (#film/aktN) widać, od którego aktu ruszy film */}
+            {currentActId !== 1 && (
+              <div className="text-sm font-semibold text-cyan-200">
+                Start od aktu {act.roman}: {act.title}
+              </div>
+            )}
             <div className="space-y-2">
               <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
                 BIOGENESIS
