@@ -74,6 +74,8 @@ export interface OrganConfig {
   steps: OrganStep[];
   exploreFlags: Record<string, boolean>;
   quizFlags: Record<string, boolean>;
+  /** S6: most do filmu (akt i sekunda od początku aktu), przycisk „Zobacz w filmie” w pasku gabloty */
+  filmLink?: { actId: number; offsetSec?: number; labelPl: string };
   /** stopka licencji modelu */
   creditsPl: string;
   /** folder zasobów: public/atlas3d/_organs/<id>/ */

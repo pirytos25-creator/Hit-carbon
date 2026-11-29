@@ -56,3 +56,4 @@
   .organ-goal { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .organ-root * { transition: none !important; } }
+a.organ-btn { text-decoration: none; display: inline-block; }
