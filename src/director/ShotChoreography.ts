@@ -511,6 +511,9 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       educationalGoalPl: 'Mleczan jako cenne paliwo oksydacyjne mięśni, serca i mózgu.',
       startU: 0.84,
       endU: 1.0,
+      // F4 (M7_WPIECIE_DO_FILMU, T2): wstawka MAGAZYN – gablota wątroby (M8b), moment sprintu: krople glukozy
+      // wypływają żyłami wątrobowymi do krwi (krotność 4–6× z metryki pokarmowej); powrót przed aktem 6
+      signatureInset: { kind: 'signature_inset', system: 'pokarmowy', signatureId: 'MAGAZYN', scene: { type: 'organ', organ: 'watroba', shot: 'przod', flags: { xray: true, blood: true, glucoseOut: true } }, state01: 1, uRange: [0.06, 0.92] },
       posPoints: [[1.22, 0.44, 0.92], [0.35, 1.02, 2.40]],
       targetPoints: [[0.35, 0.32, 0.04], [0.15, 0.28, 0.0]],
       fovStart: 29,
