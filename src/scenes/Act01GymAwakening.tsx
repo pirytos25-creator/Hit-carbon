@@ -9,8 +9,8 @@ import { applyAthleteLayerVisibility, upgradeAthleteAndGymMaterials } from './An
 import { MoleculeSwarm } from './MolecularSimulation';
 import { createCutawayUniforms } from '../shaders/cutawayShader';
 import { compensateHexForAgX } from '../biomotion/look/agx';
-import { createAct1Signatures } from './act01Signatures';
 import { loadHeroHud } from '../biomotion/r3f/heroHud';
+import { createAct1Signatures } from './act01Signatures';
 
 interface AthleteGymSceneProps {
   modeVariant?: 'act1' | 'act6' | 'act11';

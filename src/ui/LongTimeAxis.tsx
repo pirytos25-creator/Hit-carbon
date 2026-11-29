@@ -1,9 +1,12 @@
 /**
  * F3 (M7_WPIECIE_DO_FILMU, akt 12, T3 bez nowego 3D): oś tygodni pod tryptykiem act12-s1-long-term-triptych.
- * Przystanki wyłącznie z pól sprawdzonych faktów (brak faktu = brak przystanku):
- *  - rozrodczy.metric.wolny_testosteron_we_krwi_mezczyzni: measuredAt „zaraz po sesji; ponownie 12 h po sesji”, value,
+ * Przystanki wyłącznie z pól sprawdzonych faktów (brak faktu = brak przystanku; przystanek bez wyniku z faktu pomijamy):
+ *  - rozrodczy.metric.wolny_testosteron_we_krwi_mezczyzni: measuredAt „zaraz po sesji” (pierwsza część), labelPl, value,
  *  - kostny.metric.przebudowa_kosci_po_tygodniach: measuredAt (pierwsza część), labelPl bez nawiasu, value + unit.
  * Jeden ruch: znacznik przesuwa się po osi wraz z postępem aktu (czas rozciąga się od sesji do tygodni).
+ * Układ: oś tuż nad belką napisu lektora (pozycja mierzona z <footer> osi filmu), linia tylko w środkowym odcinku
+ * ekranu, podpisy NA ZEWNĄTRZ jej końców: nie stoją pod panelami tryptyku (nie czyta się ich jak podpisów paneli),
+ * a linia nie przecina aorty sceny.
  * Licznik HUD: przebudowa kości (z faktu, z dopiskiem „W badaniu”). Bez nowych zdań i liczb.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -28,9 +31,9 @@ async function loadStops(): Promise<Stop[]> {
   const stops: Stop[] = [];
   const t = pick(r.default as { facts: Fact[] }, T_ID);
   if (t?.measuredAt) {
-    const [now, later] = t.measuredAt.split(';').map((s) => s.trim());
-    if (now) stops.push({ when: now, what: t.labelPl && t.value ? `${t.labelPl}: ${t.value}` : t.value ?? null });
-    if (later) stops.push({ when: later.replace(/^ponownie\s+/, ''), what: null });
+    // drugi pomiar faktu („ponownie 12 h po sesji”) nie ma w fakcie osobnego wyniku: bez przystanku
+    const now = t.measuredAt.split(';')[0].trim();
+    if (now && t.value) stops.push({ when: now, what: t.labelPl ? `${t.labelPl}: ${t.value}` : t.value });
   }
   const b = pick(k.default as { facts: Fact[] }, BONE_ID);
   if (b?.measuredAt && b.value) {
@@ -44,12 +47,14 @@ export function LongTimeAxis() {
   const [active, setActive] = useState(false);
   const [stops, setStops] = useState<Stop[]>([]);
   const [pos, setPos] = useState(0);
+  /** odległość osi od dołu okna: górna krawędź belki napisu lektora (footer CinematicTimeline) + odstęp */
+  const [bottom, setBottom] = useState(236);
   const hud = useRef<FilmHud | null>(null);
   const hudOn = useRef(false);
 
   useEffect(() => {
     let raf = 0;
-    let last = { on: false, p: -1 };
+    let last = { on: false, p: -1, b: -1 };
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const on = liveSimulationRef.actId === ACT;
@@ -57,6 +62,11 @@ export function LongTimeAxis() {
       if (on !== last.on) { last.on = on; setActive(on); }
       const p = Math.min(1, Math.max(0, (u - RUN[0]) / (RUN[1] - RUN[0])));
       if (on && Math.abs(p - last.p) > 0.002) { last.p = p; setPos(p); }
+      if (on) {
+        const foot = [...document.querySelectorAll('footer')].map((f) => f.getBoundingClientRect()).filter((r) => r.height > 0 && r.top > window.innerHeight * 0.5).pop();
+        const b = foot ? Math.round(window.innerHeight - foot.top + 14) : 236;
+        if (Math.abs(b - last.b) > 1) { last.b = b; setBottom(b); }
+      }
       // licznik HUD z faktu w czasie aktu (poza krótkimi brzegami przejść)
       const want = on && u > 0.02 && u < 0.98 && !!hud.current;
       if (want !== hudOn.current) {
@@ -82,33 +92,28 @@ export function LongTimeAxis() {
   }, [active]);
 
   if (!active || stops.length < 2) return null;
-  const n = stops.length;
-  const at = (i: number) => (i / (n - 1)) * 100;
+  // linia w środkowym odcinku ekranu (między panelami tryptyku), dwa przystanki na jej końcach
+  const L = 40, R = 60;
+  const label = (st: Stop, reached: boolean, side: 'left' | 'right') => (
+    <div key={st.when} style={{ position: 'absolute', top: '50%', transform: 'translateY(-50%)', ...(side === 'left' ? { right: `calc(${100 - L}% + 16px)`, textAlign: 'right' } : { left: `calc(${R}% + 16px)`, textAlign: 'left' }),
+      width: 'max-content', maxWidth: `calc(${L}% - 28px)`, background: 'rgba(13,21,38,.88)', borderRadius: 7, padding: '4px 9px', opacity: reached ? 1 : 0.55, transition: 'opacity .4s ease' }}>
+      <div style={{ font: "600 11px/1.2 'JetBrains Mono', ui-monospace, monospace", letterSpacing: '.05em', textTransform: 'uppercase', color: '#AEB9CC' }}>{st.when}</div>
+      {st.what && <div style={{ fontSize: 13, lineHeight: 1.3, marginTop: 2 }}>{st.what}</div>}
+    </div>
+  );
+  const first = stops[0], last = stops[stops.length - 1];
+  const x = L + (R - L) * pos;
   return (
-    <div aria-hidden style={{ position: 'absolute', left: '50%', bottom: 236, transform: 'translateX(-50%)', width: 'min(1040px, 94vw)', zIndex: 4, pointerEvents: 'none',
-      fontFamily: "'Figtree', system-ui, sans-serif", color: '#E6ECF5' }}>
-      <div style={{ position: 'relative', height: 50, margin: '0 12%' }}>
-        {stops.map((s, i) => {
-          const reached = pos * 100 >= at(i) - 0.5;
-          return (
-            <div key={s.when} style={{ position: 'absolute', left: `${at(i)}%`, bottom: 10, transform: `translateX(${i === 0 ? '-30%' : i === n - 1 ? '-70%' : '-50%'})`,
-              width: 'max-content', maxWidth: 380, textAlign: 'center', background: 'rgba(13,21,38,.88)', borderRadius: 7, padding: '4px 9px',
-              opacity: reached ? 1 : 0.55, transition: 'opacity .4s ease' }}>
-              <div style={{ font: "600 11px/1.2 'JetBrains Mono', ui-monospace, monospace", letterSpacing: '.05em', textTransform: 'uppercase', color: '#AEB9CC' }}>{s.when}</div>
-              {s.what && <div style={{ fontSize: 13, lineHeight: 1.3, marginTop: 2 }}>{s.what}</div>}
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ position: 'relative', height: 2, margin: '0 12%', background: 'rgba(174,185,204,.45)', borderRadius: 1 }}>
-        <div style={{ position: 'absolute', left: 0, top: 0, height: 2, width: `${pos * 100}%`, background: '#E6ECF5', borderRadius: 1 }} />
-        {stops.map((s, i) => (
-          <div key={s.when} style={{ position: 'absolute', left: `${at(i)}%`, top: -4, width: 10, height: 10, marginLeft: -5, borderRadius: '50%',
-            background: pos * 100 >= at(i) - 0.5 ? '#E6ECF5' : '#0D1526', border: '2px solid #E6ECF5' }} />
-        ))}
-        <div style={{ position: 'absolute', left: `${pos * 100}%`, top: -7, width: 16, height: 16, marginLeft: -8, borderRadius: '50%', background: '#fff',
-          boxShadow: '0 0 0 3px rgba(255,255,255,.25)' }} />
-      </div>
+    <div aria-hidden style={{ position: 'absolute', left: 0, right: 0, bottom, height: 44, zIndex: 4, pointerEvents: 'none', fontFamily: "'Figtree', system-ui, sans-serif", color: '#E6ECF5' }}>
+      {label(first, true, 'left')}
+      {label(last, pos >= 0.995, 'right')}
+      <div style={{ position: 'absolute', top: 21, left: `${L}%`, width: `${R - L}%`, height: 2, background: 'rgba(174,185,204,.45)', borderRadius: 1 }} />
+      <div style={{ position: 'absolute', top: 21, left: `${L}%`, width: `${(R - L) * pos}%`, height: 2, background: '#E6ECF5', borderRadius: 1 }} />
+      {[L, R].map((p, i) => (
+        <div key={p} style={{ position: 'absolute', top: 17, left: `${p}%`, width: 10, height: 10, marginLeft: -5, borderRadius: '50%',
+          background: i === 0 || pos >= 0.995 ? '#E6ECF5' : '#0D1526', border: '2px solid #E6ECF5' }} />
+      ))}
+      <div style={{ position: 'absolute', top: 14, left: `${x}%`, width: 16, height: 16, marginLeft: -8, borderRadius: '50%', background: '#fff', boxShadow: '0 0 0 3px rgba(255,255,255,.25)' }} />
     </div>
   );
 }
