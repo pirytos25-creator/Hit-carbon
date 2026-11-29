@@ -124,9 +124,8 @@ const LESSONS = {
       stepN('sprint', 'Ciężki wysiłek: nerki dostają mniej krwi', ['wydalniczy.metric.przeplyw_krwi_przez_nerki']),
     ],
     quiz: [
-      // Warunek Dyrygenta: tylko jeśli kłębuszek jest widoczny i klikalny w scenie (leży w torebce, DoubleSide).
-      // Do sprawdzenia na ekranie – do tego czasu draft (gablota go nie pokazuje).
-      { id: 'nerka.quiz.klebuszek', kind: 'pick_part', questionPl: 'Wskaż kłębuszek nerkowy.', answerPart: 'glomerulus', factId: N('role.glomerulus'), status: 'draft', derivedFrom: [N('role.glomerulus')], checkedBy: cbN('quiz kłębuszek (OK z warunkiem wzrokowym)') },
+      // Warunek Dyrygenta (kłębuszek widoczny i klikalny) spełniony po 428402b pomocnika – pytanie pierwsze w quizie.
+      { id: 'nerka.quiz.klebuszek', kind: 'pick_part', questionPl: 'Wskaż kłębuszek nerkowy.', answerPart: 'glomerulus', factId: N('role.glomerulus'), status: 'checked_agent', derivedFrom: [N('role.glomerulus')], checkedBy: cbN('quiz kłębuszek (OK; warunek wzrokowy spełniony po poprawce pomocnika 428402b: 6 trafień kłębuszka, 0 torebki)') },
       { id: 'nerka.quiz.miedniczka', kind: 'pick_part', questionPl: 'Wskaż miedniczkę nerkową.', answerPart: 'renal_pelvis', factId: N('role.renal_pelvis'), status: 'checked_agent', derivedFrom: [N('role.renal_pelvis')], checkedBy: cbN('quiz miedniczka') },
       { id: 'nerka.quiz.przeplyw_sprint', kind: 'metric_direction', questionPl: 'Jak zmienia się przepływ krwi przez nerki kilka minut po ciężkim wysiłku na rowerze, w którym obciążenie rośnie co 4 minuty?', metricId: 'wydalniczy.metric.przeplyw_krwi_przez_nerki', status: 'checked_agent', derivedFrom: ['wydalniczy.metric.przeplyw_krwi_przez_nerki'], checkedBy: cbN('quiz przepływ (POPRAWKA, brzmienie wydalniczy.quiz)') },
     ],
