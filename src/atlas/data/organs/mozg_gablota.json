@@ -672,6 +672,54 @@
     ],
     "note": "NEURO_fakty_kontrola.md: cytaty dosłowne w b0058a7, zatwierdzone (Dyrygent, 2026-11-29)"
    }
+  },
+  {
+   "id": "mozg_gablota.role.dopamine",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "mozg_gablota",
+   "textPl": "Dopamina to neuroprzekaźnik z grupy amin biogennych, wytwarzany w organizmie z aminokwasu tyrozyny. Działa przez własny układ receptorów (układ dopaminergiczny).",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Other biogenic amines are made from tyrosine, and include dopamine, norepinephrine, and epinephrine. […] Dopamine is part of its own system, the dopaminergic system, which has dopamine receptors.",
+   "locator": "OS 2e (b0058a7), m46503, 12.5 Communication Between Neurons › Neurotransmitter Systems",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46503/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/NEURO_fakty_kontrola.md",
+    "rows": [
+     "mozg_gablota.role.dopamine"
+    ],
+    "note": "NEURO_fakty_kontrola.md: cytaty dosłowne w b0058a7, zatwierdzone (Dyrygent, 2026-11-29)"
+   }
+  },
+  {
+   "id": "mozg_gablota.role.serotonin",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "mozg_gablota",
+   "textPl": "Serotonina to neuroprzekaźnik wytwarzany w organizmie z aminokwasu tryptofanu. Działa przez własny układ receptorów (układ serotoninergiczny).",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Serotonin is made from tryptophan. […] It is the basis of the serotonergic system, which has its own specific receptors.",
+   "locator": "OS 2e (b0058a7), m46503, 12.5 Communication Between Neurons › Neurotransmitter Systems",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46503/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/NEURO_fakty_kontrola.md",
+    "rows": [
+     "mozg_gablota.role.serotonin"
+    ],
+    "note": "NEURO_fakty_kontrola.md: cytaty dosłowne w b0058a7, zatwierdzone (Dyrygent, 2026-11-29)"
+   }
   }
  ]
 }
