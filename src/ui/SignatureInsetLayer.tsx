@@ -11,7 +11,7 @@ import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { activeSignatureInset, type SignatureInset } from '../director/ShotChoreography';
 import type { ActId } from '../types/biogenesis';
 import type { AtlasSystemId } from '../atlas/types';
-import { loadHeroHud } from '../biomotion/r3f/heroHud';
+import { loadHeroHud, loadSignatureNameHud } from '../biomotion/r3f/heroHud';
 
 const Atlas3DView = lazy(() => import('../atlas3d/Atlas3DView'));
 
@@ -65,7 +65,8 @@ export function SignatureInsetLayer() {
   useEffect(() => {
     let alive = true;
     if (!inset || !shown) { clearOwn(); return; }
-    void loadHeroHud(inset.system).then((h) => {
+    const load = inset.hud === 'name' ? loadSignatureNameHud(inset.system) : loadHeroHud(inset.system, undefined, inset.state01 < 0.5);
+    void load.then((h) => {
       if (!alive) return;
       ownHud.current = h?.labelPl ?? null;
       useBiogenesisStore.getState().setSignatureHud(h);

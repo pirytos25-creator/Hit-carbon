@@ -52,6 +52,9 @@ export interface SignatureInset {
   state01: number;
   /** część ujęcia (0..1 lokalnego u), w której trwa wstawka; przejścia ok. 1,2 s wliczone */
   uRange: [number, number];
+  /** licznik HUD: domyślnie metryka-bohater planszy (przy state01 < 0,5 jako „w sprincie: …”); 'name' = sam napis
+   *  wyróżnika bez liczby (brak faktu sprawdzonego o tym, co pokazuje obraz, np. cykl Cori w akcie 11) */
+  hud?: 'name';
 }
 
 /** Wstawka aktywna w danym miejscu aktu (u = postęp aktu 0..1) albo null. */
@@ -765,7 +768,7 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       //    wrotną (flaga `cori`), glukoza odpływa żyłami wątrobowymi
       signatureInset: [
         { kind: 'signature_inset', system: 'wydalniczy', signatureId: 'FILTR', scene: { type: 'organ', organ: 'nerka', shot: 'przekroj', flags: { blood: true, urine: true, recover: true } }, state01: 0, uRange: [0.20, 0.45] },
-        { kind: 'signature_inset', system: 'pokarmowy', signatureId: 'MAGAZYN', scene: { type: 'organ', organ: 'watroba', shot: 'wrotna', flags: { xray: true, blood: true, cori: true, glucoseOut: true } }, state01: 0, uRange: [0.50, 0.75] },
+        { kind: 'signature_inset', system: 'pokarmowy', signatureId: 'MAGAZYN', scene: { type: 'organ', organ: 'watroba', shot: 'wrotna', flags: { xray: true, blood: true, cori: true, glucoseOut: true } }, state01: 0, uRange: [0.50, 0.75], hud: 'name' },
       ],
       posPoints: [[0.45, 1.68, -0.88], [2.25, 1.40, -1.25], [-2.15, 1.48, -1.08]],
       targetPoints: [[0.0, 1.52, 0.02], [0.0, 1.06, 0.02], [0.0, 1.02, 0.02]],
