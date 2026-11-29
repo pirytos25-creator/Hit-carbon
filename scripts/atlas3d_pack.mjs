@@ -86,14 +86,22 @@ function respiratoryFlows(anchors) {
 }
 
 function flowsFor(plate, views, anchors) {
-  if (plate === 'oddechowy') {
-    const r = respiratoryFlows(anchors);
-    console.log(`oddechowy: ${r.flows.length} strzałek z pikseli na metry, błąd rzutu kotwic ${r.roundTripErrorM} m`);
-    return { flows: r.flows, note: `rzut odwrotny z flows.json, błąd kotwic ${r.roundTripErrorM} m` };
-  }
   const p = path.join(ATLAS, plate, 'flows3d.json');
-  if (!fs.existsSync(p)) return { flows: [] };
-  const src = readJson(p);
+  const own = fs.existsSync(p) ? readJson(p).flows : [];
+  const withFrame = (f) => {
+    const fv = (f.views ?? []).filter((x) => views[x]);
+    return { ...f, frame: fv.length && fv.every((x) => views[x].frame === 'staging') ? 'staging' : 'body' };
+  };
+  if (plate === 'oddechowy') {
+    // strzałki 2D (piksele → metry) + tory 3D wyróżnika z flows3d.json (np. air_trachea_r/l, M7 OBJĘTOŚĆ)
+    const r = respiratoryFlows(anchors);
+    const ids = new Set(r.flows.map((f) => f.id));
+    const extra = own.filter((f) => !ids.has(f.id)).map(withFrame);
+    console.log(`oddechowy: ${r.flows.length} strzałek z pikseli na metry (błąd kotwic ${r.roundTripErrorM} m) + ${extra.length} torów z flows3d.json`);
+    return { flows: [...r.flows, ...extra], note: `rzut odwrotny z flows.json, błąd kotwic ${r.roundTripErrorM} m; tory wyróżnika z flows3d.json` };
+  }
+  if (!own.length) return { flows: [] };
+  const src = { flows: own };
   return {
     flows: src.flows.map((f) => {
       const fv = (f.views ?? []).filter((x) => views[x]);

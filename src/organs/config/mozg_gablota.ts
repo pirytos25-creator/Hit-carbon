@@ -192,7 +192,7 @@ export const organ: OrganConfig = {
   namePl: 'Mózg',
   system: 'mozg',
   systemNamePl: 'Mózg',
-  exitLabelPl: 'Wróć do widoku 3D ›',
+  exitLabelPl: 'Do widoku nerwowego ›',
   parts: BRAIN_PARTS,
   partNamePl: BRAIN_NAME_PL,
   schematicParts: BRAIN_SCHEMATIC,

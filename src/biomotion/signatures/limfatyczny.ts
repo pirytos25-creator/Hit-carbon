@@ -19,7 +19,7 @@
  */
 import * as THREE from 'three';
 import type { CreateSignature3D, Signature3DContext, Signature3DFrame, Signature3DHandle, SignaturePath } from './contract';
-import { cellU, cellVisibility, keepThreshold, nkDensity } from './limfatyczny_rules';
+import { cellU, cellVisibility, keepThreshold, nkDensity, spleenScale } from './limfatyczny_rules';
 
 const TRACK = 'blood_trunk';
 const CELL_R = 0.008;
@@ -128,9 +128,13 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
     cells.instanceMatrix.needsUpdate = true;
   };
 
+  let lastSpleen = -1;
   return {
     update(f: Signature3DFrame) {
       const still = f.paused || ctx.reducedMotion || f.changeView;
+      // śledziona ×0,76 w sprincie (fakt objętości ok. 44%), skala w gospodarzu 3D; wołanie tylko przy zmianie
+      const sp = spleenScale(f.changeView ? 1 : f.state01);
+      if (Math.abs(sp - lastSpleen) > 0.002) { lastSpleen = sp; ctx.setStructureScale?.(['za:Spleen'], sp); }
       if (f.seeked) t = f.timeSec;
       else if (!still) t += f.dtSec;
       draw(f.state01);

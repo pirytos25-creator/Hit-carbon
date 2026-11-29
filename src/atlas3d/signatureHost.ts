@@ -27,6 +27,17 @@ function qualityFromUrl(): QualityTier {
   return (QUALITIES as readonly string[]).includes(q ?? '') ? (q as QualityTier) : 'Low';
 }
 
+/**
+ * M9 (uwagi z M7): struktury przesłaniające ruch wyróżnika na ujęciu całego ciała. Przy aktywnym wyróżniku host
+ * przyciemnia je ditheringiem (setStructureAlpha); przy zamknięciu widoku przywraca. Klucz = plansza.
+ */
+const OCCLUDERS: Record<string, { re: RegExp; alpha: number }> = {
+  // żebra, chrząstki i mięśnie międzyżebrowe zasłaniają chmurę powietrza w płucach (OBJĘTOŚĆ)
+  oddechowy: { re: /^za:.* rib\.[lr]$|^za:Costal cartilage|^za:Sternum|^za:Manubrium|^za:Xiphoid|^za:External intercostal|^za:Internal intercostal/i, alpha: 0.18 },
+  // żyły wrotne i glukoza biegną ZA wątrobą (MAGAZYN): wątroba, żebra i chrząstki półprzezroczyste
+  pokarmowy: { re: /^za:.* rib\.[lr]$|^za:Costal cartilage|^za:Sternum|^za:Liver$|VH_M_liver_capsule$/i, alpha: 0.3 },
+};
+
 export class SignatureHost {
   readonly group = new THREE.Group();
   private handle: Signature3DHandle | null = null;
@@ -58,6 +69,7 @@ export class SignatureHost {
         paths: this.paths(inView),
         meshes: (id) => this.meshes(id),
         setStructureAlpha: (ids, alpha) => this.setStructureAlpha(ids, alpha),
+        setStructureScale: (ids, scale) => this.setStructureScale(ids, scale),
         quality,
         tier: tierParams(quality),
         look: 'atlas',
@@ -70,6 +82,12 @@ export class SignatureHost {
       console.error(`[atlas3d] wyróżnik ${this.content.id}:`, e);
       this.handle = null;
       scene.remove(this.group);
+      return;
+    }
+    const occ = OCCLUDERS[this.content.id];
+    if (occ) {
+      const ids = [...new Set(this.files.flatMap((f) => f.ids.filter((id) => occ.re.test(id))))];
+      this.setStructureAlpha(ids, occ.alpha);
     }
   }
 
@@ -89,6 +107,7 @@ export class SignatureHost {
   meshes(meshId: string): THREE.Mesh[] | null {
     if (this.cache.has(meshId)) return this.cache.get(meshId)!;
     const out: THREE.Mesh[] = [];
+    const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), fn = new THREE.Vector3(), vn = new THREE.Vector3();
     for (const f of this.files) {
       const id = f.byMesh.get(meshId);
       if (!id) continue;
@@ -101,8 +120,17 @@ export class SignatureHost {
         for (let k = 0; k + 2 < count; k += 3) {
           const a = I ? I.getX(k) : k;
           if (Math.round(idAttr.getX(a)) !== id) continue;
-          for (let j = 0; j < 3; j++) {
-            const i = I ? I.getX(k + j) : k + j;
+          const tri = [a, I ? I.getX(k + 1) : k + 1, I ? I.getX(k + 2) : k + 2];
+          // M9/A6: lewa połowa Z-Anatomy (lustrzane kopie) ma trójkąty nawinięte do środka; ujednolicamy nawinięcie
+          // z normalnymi wierzchołków, żeby wtyczki z własnym materiałem FrontSide widziały obie połowy tak samo
+          if (N) {
+            e1.set(P.getX(tri[1]) - P.getX(tri[0]), P.getY(tri[1]) - P.getY(tri[0]), P.getZ(tri[1]) - P.getZ(tri[0]));
+            e2.set(P.getX(tri[2]) - P.getX(tri[0]), P.getY(tri[2]) - P.getY(tri[0]), P.getZ(tri[2]) - P.getZ(tri[0]));
+            fn.crossVectors(e1, e2);
+            vn.set(N.getX(tri[0]) + N.getX(tri[1]) + N.getX(tri[2]), N.getY(tri[0]) + N.getY(tri[1]) + N.getY(tri[2]), N.getZ(tri[0]) + N.getZ(tri[1]) + N.getZ(tri[2]));
+            if (fn.dot(vn) < 0) { const t = tri[1]; tri[1] = tri[2]; tri[2] = t; }
+          }
+          for (const i of tri) {
             pos.push(P.getX(i), P.getY(i), P.getZ(i));
             if (N) nor.push(N.getX(i), N.getY(i), N.getZ(i));
           }
@@ -146,7 +174,42 @@ export class SignatureHost {
     }
   }
 
+  /** pierwotne pozycje wierzchołków skalowanych struktur: atrybut pozycji → (meshId → indeksy, pozycje, środek) */
+  private scaleBase = new Map<THREE.BufferAttribute, Map<string, { idx: number[]; orig: Float32Array; c: THREE.Vector3 }>>();
+
+  setStructureScale(meshIds: readonly string[], scale: number | null) {
+    for (const f of this.files) {
+      for (const meshId of meshIds) {
+        const id = f.byMesh.get(meshId);
+        if (!id) continue;
+        for (const m of f.meshes) {
+          const idAttr = m.geometry.getAttribute('_id'), P = m.geometry.getAttribute('position') as THREE.BufferAttribute;
+          if (!idAttr) continue;
+          const per = this.scaleBase.get(P) ?? new Map<string, { idx: number[]; orig: Float32Array; c: THREE.Vector3 }>();
+          this.scaleBase.set(P, per);
+          let b = per.get(meshId);
+          if (!b) {
+            const idx: number[] = [];
+            for (let i = 0; i < P.count; i++) if (Math.round(idAttr.getX(i)) === id) idx.push(i);
+            if (!idx.length) continue;
+            const orig = new Float32Array(idx.length * 3), c = new THREE.Vector3();
+            idx.forEach((i, k) => { orig[k * 3] = P.getX(i); orig[k * 3 + 1] = P.getY(i); orig[k * 3 + 2] = P.getZ(i); c.x += orig[k * 3]; c.y += orig[k * 3 + 1]; c.z += orig[k * 3 + 2]; });
+            c.divideScalar(idx.length);
+            b = { idx, orig, c };
+            per.set(meshId, b);
+          }
+          const s = scale ?? 1;
+          b.idx.forEach((i, k) => P.setXYZ(i, b!.c.x + (b!.orig[k * 3] - b!.c.x) * s, b!.c.y + (b!.orig[k * 3 + 1] - b!.c.y) * s, b!.c.z + (b!.orig[k * 3 + 2] - b!.c.z) * s));
+          P.needsUpdate = true;
+          if (scale === null) per.delete(meshId);
+        }
+      }
+    }
+  }
+
   private restoreAlpha() {
+    for (const [P, per] of this.scaleBase) { for (const b of per.values()) b.idx.forEach((i, k) => P.setXYZ(i, b.orig[k * 3], b.orig[k * 3 + 1], b.orig[k * 3 + 2])); P.needsUpdate = true; }
+    this.scaleBase.clear();
     for (const [f, base] of this.alphaBase) { for (const [id, a] of base) f.state.setAlpha(id, a); f.state.commit(); }
     this.alphaBase.clear();
   }
