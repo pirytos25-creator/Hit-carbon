@@ -58,10 +58,14 @@ const FS = /* glsl */ `
 
 /** Stały rozrzut wokół osi dla komórki i (−1..1), deterministyczny. */
 const lateral = (i: number) => Math.sin(i * 12.9898) * 0.5 + Math.sin(i * 4.1414) * 0.5;
+/** Stały kąt i promień w przekroju (widok z wnętrza naczynia, ctx.vesselRadius): równomiernie po tarczy. */
+const discAngle = (i: number) => i * 2.399963229728653;
+const discRadius = (i: number) => Math.sqrt(((i * 0.7548776662466927) % 1) * 0.92 + 0.04);
 
 export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): Signature3DHandle => {
   const low = ctx.quality === 'Low' || ctx.tier.vesselTransparency === 'dither';
-  const pool = low ? 100 : 400;
+  // w tunelu filmu (ctx.vesselRadius) pula ×¼: komórek NK musi być wyraźnie mniej niż krwinek; proporcja ×2,8 bez zmian
+  const pool = (low ? 100 : 400) / (ctx.vesselRadius ? 4 : 1);
   const group = new THREE.Group();
   group.name = 'signature:PATROL';
   ctx.scene.add(group);
@@ -93,6 +97,8 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
 
   const keep = Float32Array.from({ length: pool }, (_, i) => keepThreshold(i));
   const lat = Float32Array.from({ length: pool }, (_, i) => lateral(i));
+  const inside = ctx.vesselRadius ?? 0; // > 0: kamera w naczyniu (tunel filmu)
+  const up = new THREE.Vector3(0, 1, 0);
   const pos = new THREE.Vector3(), tan = new THREE.Vector3(), toCam = new THREE.Vector3(), side = new THREE.Vector3();
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
   const camPos = new THREE.Vector3();
@@ -114,6 +120,19 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
         continue;
       }
       track.path.sample(cellU(i, pool, t), pos, tan);
+      if (inside > 0) {
+        // przekrój naczynia: stały punkt tarczy w płaszczyźnie prostopadłej do toru
+        side.crossVectors(tan, up);
+        if (side.lengthSq() < 1e-8) side.set(1, 0, 0);
+        side.normalize();
+        toCam.crossVectors(side, tan).normalize();
+        const a = discAngle(i), r = discRadius(i) * inside;
+        pos.addScaledVector(side, Math.cos(a) * r).addScaledVector(toCam, Math.sin(a) * r);
+        sc.setScalar(vis);
+        m.compose(pos, q, sc);
+        cells.setMatrixAt(i, m);
+        continue;
+      }
       // strona naczynia zwrócona do kamery: składowa kierunku do kamery prostopadła do toru
       toCam.subVectors(camPos, pos);
       toCam.addScaledVector(tan, -toCam.dot(tan));
