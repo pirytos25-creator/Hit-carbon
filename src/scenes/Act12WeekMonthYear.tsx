@@ -22,7 +22,7 @@ const HORIZON_PROGRESS: Record<TemporalHorizon, number> = {
 /**
  * Akt XII — Tydzień, Miesiąc, Rok:
  * Tryptyk długofalowych adaptacji organizmu na bazie realnych modeli anatomicznych
- * (serce HuBMAP + kapilary, sieć mitochondrialna cryo-EM, hipokamp i PFC z Allen Brain Atlas).
+ * (serce HuBMAP + kapilary, sieć mitochondrialna cryo-EM, hipokamp i PFC z mózgu Z-Anatomy/Brainder).
  */
 export function Act12WeekMonthYear() {
   const { scene: cardioScene } = useGLTF(MODEL_PATHS.cardiopulmonary);
@@ -149,7 +149,7 @@ export function Act12WeekMonthYear() {
         </group>
       </group>
 
-      {/* 3. Plastyczność Hipokampa i Kory Przedczołowej (Allen Brain Atlas) */}
+      {/* 3. Plastyczność Hipokampa i Kory Przedczołowej (mózg Z-Anatomy/Brainder) */}
       <group ref={hippoGroupRef} position={[1.32, 0.08, 0]} scale={0.58}>
         <primitive object={clonedBrain} />
         <NeuralPathwayTube points={[[-0.25, -0.22, 0.1], [-0.08, 0.0, 0.16], [0.15, 0.18, 0.05], [0.28, 0.04, 0.35]]} radius={0.024 + adapt * 0.01} waveColor="#fbbf24" speed={1.4 + adapt * 0.8} />

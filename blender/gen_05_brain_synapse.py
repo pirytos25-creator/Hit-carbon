@@ -1,11 +1,7 @@
 """
 Builds Benchmark D — 3 dedicated high-detail neuroanatomical & neural GLBs:
-1. public/models/brain_macro.glb:
-   - Built directly from real HuBMAP / Allen Human Brain Atlas meshes (Allen_M_Brain.glb, CC BY 4.0)
-   - Authentic cortical gyri & sulci split into Cortex_Hemisphere_L and Cortex_Hemisphere_R (cutaway-ready),
-     Cerebellum, Brainstem, White Matter/Corpus Callosum, plus highlighted subcortical & cortical nodes:
-     Prefrontal_Cortex, Motor_Cortex, Hippocampus, Thalamus, Hypothalamus, Amygdala,
-     Nucleus_Accumbens, VTA, Locus_Coeruleus, Raphe_Nuclei.
+1. public/models/brain_macro.glb: NIE tutaj. Od 2026-11-27 buduje go blender/gen_05_brain_macro_za.py z Z-Anatomy
+   (kora Brainder, CC BY-SA); dawna budowa z HuBMAP Allen_M_Brain v1.2 (licencja bez komercji) usunięta (decyzja (m)).
 2. public/models/neural_forest.glb:
    - Priority Artistic Scene: sprawling organic multi-depth Neural Forest containing
      morphologically diverse pyramidal & interneurons, curved spine-studded dendrites,
@@ -34,132 +30,6 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 import lib_bio_mesh as bio
-
-
-# ---------------------------------------------------------------------------
-# 1. MACRO HUMAN BRAIN (Allen_M_Brain.glb)
-# ---------------------------------------------------------------------------
-def build_macro_brain_glb():
-    bio.clear_scene()
-    col = bio.ensure_collection("BIOGENESIS_Macro_Brain")
-    root = bio.create_empty("Brain_Macro_Root", (0.0, 0.0, 0.0), collection=col)
-
-    bpy.ops.import_scene.gltf(filepath=os.path.join(RAW_DIR, "Allen_M_Brain.glb"))
-    bpy.context.view_layer.update()
-
-    all_meshes = [o for o in bpy.data.objects if o.type == 'MESH']
-    bpy.ops.object.select_all(action='DESELECT')
-    for m in all_meshes:
-        m.select_set(True)
-    if all_meshes:
-        bpy.context.view_layer.objects.active = all_meshes[0]
-        bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
-        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-        anchor = Vector((0.0, 0.0, 0.832))
-        sc = 11.2
-        for m in all_meshes:
-            for v in m.data.vertices:
-                v.co = (v.co - anchor) * sc
-            m.data.update()
-    for o in list(bpy.data.objects):
-        if o.type != 'MESH' and o is not root:
-            bpy.data.objects.remove(o, do_unlink=True)
-
-    buckets = {
-        "Prefrontal_Cortex": [],
-        "Motor_Cortex": [],
-        "Hippocampus": [],
-        "Amygdala": [],
-        "Nucleus_Accumbens": [],
-        "Thalamus": [],
-        "Hypothalamus": [],
-        "Cerebellum": [],
-        "Brainstem": [],
-        "White_Matter_Tracts": [],
-        "Cortex_Hemisphere_L": [],
-        "Cortex_Hemisphere_R": [],
-    }
-
-    for m in all_meshes:
-        n = m.name.lower()
-        if any(k in n for k in ("superior_frontal", "middle_frontal", "inferior_frontal", "orbital_gyrus", "gyrus_rectus", "frontal_pole", "rostral_gyrus", "subcallosal")):
-            buckets["Prefrontal_Cortex"].append(m)
-        elif "precentral" in n or "paracentral" in n:
-            buckets["Motor_Cortex"].append(m)
-        elif "hippocamp" in n or "dentate" in n or "subiculum" in n or "parahippocampal" in n:
-            buckets["Hippocampus"].append(m)
-        elif "amygdal" in n:
-            buckets["Amygdala"].append(m)
-        elif "accumbens" in n:
-            buckets["Nucleus_Accumbens"].append(m)
-        elif "hypothalam" in n or "_hth_" in n or "mammill" in n:
-            buckets["Hypothalamus"].append(m)
-        elif "thalam" in n or "pulvinar" in n or "geniculate" in n or "habenul" in n:
-            buckets["Thalamus"].append(m)
-        elif "cerebell" in n or "floccul" in n or "vermis" in n:
-            buckets["Cerebellum"].append(m)
-        elif any(k in n for k in ("pons", "pontine", "medulla", "midbrain", "tegmentum", "substantia", "peduncle", "olive", "pyramidal_part")):
-            buckets["Brainstem"].append(m)
-        elif any(k in n for k in ("corpus_callosum", "fornix", "white_matter", "commissure")):
-            buckets["White_Matter_Tracts"].append(m)
-        elif m.name.endswith("_R"):
-            buckets["Cortex_Hemisphere_R"].append(m)
-        else:
-            buckets["Cortex_Hemisphere_L"].append(m)
-
-    mats = {
-        "Cortex_Hemisphere_L": bio.make_pbr_material("Brain_Cortex_L", (0.76, 0.64, 0.62, 1.0), roughness=0.40, subsurface_weight=0.35),
-        "Cortex_Hemisphere_R": bio.make_pbr_material("Brain_Cortex_R", (0.74, 0.62, 0.60, 1.0), roughness=0.38, subsurface_weight=0.35),
-        "Prefrontal_Cortex": bio.make_pbr_material("Region_PFC", (0.34, 0.72, 0.86, 1.0), roughness=0.38, emission_color=(0.18, 0.78, 0.96, 1.0), emission_strength=0.22),
-        "Motor_Cortex": bio.make_pbr_material("Region_MotorCortex", (0.86, 0.56, 0.34, 1.0), roughness=0.38, emission_color=(0.96, 0.56, 0.22, 1.0), emission_strength=0.22),
-        "Hippocampus": bio.make_pbr_material("Region_Hippocampus", (0.96, 0.78, 0.28, 1.0), roughness=0.32, emission_color=(0.98, 0.80, 0.24, 1.0), emission_strength=0.45),
-        "Amygdala": bio.make_pbr_material("Region_Amygdala", (0.92, 0.28, 0.44, 1.0), roughness=0.34, emission_color=(0.94, 0.26, 0.42, 1.0), emission_strength=0.42),
-        "Nucleus_Accumbens": bio.make_pbr_material("Region_NAcc", (0.96, 0.62, 0.18, 1.0), roughness=0.32, emission_color=(0.96, 0.64, 0.16, 1.0), emission_strength=0.45),
-        "Thalamus": bio.make_pbr_material("Region_Thalamus", (0.64, 0.54, 0.76, 1.0), roughness=0.38, emission_color=(0.56, 0.44, 0.88, 1.0), emission_strength=0.24),
-        "Hypothalamus": bio.make_pbr_material("Region_Hypothalamus", (0.24, 0.86, 0.60, 1.0), roughness=0.34, emission_color=(0.24, 0.88, 0.62, 1.0), emission_strength=0.42),
-        "Cerebellum": bio.make_pbr_material("Region_Cerebellum", (0.68, 0.54, 0.58, 1.0), roughness=0.44, subsurface_weight=0.25),
-        "Brainstem": bio.make_pbr_material("Region_Brainstem", (0.64, 0.66, 0.72, 1.0), roughness=0.44),
-        "White_Matter_Tracts": bio.make_pbr_material("Brain_WhiteMatter", (0.92, 0.90, 0.86, 1.0), roughness=0.36),
-    }
-
-    poly_budgets = {
-        "Cortex_Hemisphere_L": 11500,
-        "Cortex_Hemisphere_R": 11500,
-        "Prefrontal_Cortex": 4200,
-        "Motor_Cortex": 2400,
-        "Cerebellum": 4800,
-        "Brainstem": 2400,
-        "White_Matter_Tracts": 2500,
-        "Hippocampus": 1800,
-        "Thalamus": 1600,
-        "Amygdala": 850,
-        "Hypothalamus": 750,
-        "Nucleus_Accumbens": 700,
-    }
-
-    for key, objs in buckets.items():
-        if objs:
-            joined = bio.join_and_decimate(objs, key, mats[key], target_polys=poly_budgets[key], parent=root, collection=col, apply_world=False)
-            if joined and joined.data:
-                joined.data.validate(verbose=False)
-
-    # Precise anatomical brainstem neuromodulator nuclei: VTA, Locus Coeruleus, Raphe Nuclei
-    mat_vta = bio.make_pbr_material("Region_VTA", (0.98, 0.54, 0.16, 1.0), roughness=0.26, emission_color=(0.98, 0.52, 0.14, 1.0), emission_strength=0.9)
-    mat_lc = bio.make_pbr_material("Region_LocusCoeruleus", (0.18, 0.88, 0.98, 1.0), roughness=0.26, emission_color=(0.18, 0.88, 0.98, 1.0), emission_strength=0.9)
-    mat_rap = bio.make_pbr_material("Region_RapheNuclei", (0.42, 0.62, 0.98, 1.0), roughness=0.26, emission_color=(0.42, 0.62, 0.98, 1.0), emission_strength=0.85)
-
-    for n_name, pts, r_size, m in [
-        ("VTA", [(-0.045, 0.04, -0.22), (0.045, 0.04, -0.22)], (0.042, 0.042, 0.036), mat_vta),
-        ("Locus_Coeruleus", [(-0.042, 0.14, -0.34), (0.042, 0.14, -0.34)], (0.032, 0.032, 0.050), mat_lc),
-        ("Raphe_Nuclei", [(0.0, 0.12, -0.38), (0.0, 0.14, -0.46)], (0.032, 0.036, 0.068), mat_rap),
-    ]:
-        bm = bmesh.new()
-        for p in pts:
-            bio.add_uv_sphere_to_bm(bm, p, r_size, u_seg=12, v_seg=8)
-        bio.finish_bmesh_object(n_name, bm, m, parent=root, collection=col)
-
-    out = os.path.join(MODELS_DIR, "brain_macro.glb")
-    bio.export_hierarchy_glb(root, out, export_animations=False, apply_modifiers=True)
 
 
 # ---------------------------------------------------------------------------
@@ -474,7 +344,7 @@ def build_synapse_hero_glb():
 
 
 def main():
-    build_macro_brain_glb()
+    # mózg filmu (brain_macro.glb) buduje blender/gen_05_brain_macro_za.py z Z-Anatomy / Brainder (decyzja (m))
     build_neural_forest_glb()
     build_synapse_hero_glb()
 

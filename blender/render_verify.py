@@ -109,7 +109,7 @@ def main():
     snap(sc, co, cd, (0.20, -2.55, 0.72), (0.10, 0.10, 0.24), "v2_mitochondrion.png", 36)
     snap(sc, co, cd, (1.15, -1.15, 0.62), (0.68, -0.04, 0.34), "v2_atp_synthase_close.png", 48)
 
-    # 6. Brain Macro (Allen Brain Atlas)
+    # 6. Brain Macro (Z-Anatomy / Brainder, gen_05_brain_macro_za.py)
     sc, co, cd = setup_render_scene()
     bpy.ops.import_scene.gltf(filepath=os.path.join(MODELS_DIR, "brain_macro.glb"))
     snap(sc, co, cd, (1.65, -1.75, 0.55), (0.0, 0.0, -0.05), "v2_brain_macro.png", 40)
