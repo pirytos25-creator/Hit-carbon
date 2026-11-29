@@ -171,6 +171,27 @@ byOrgan.mozg_gablota.push(
     'W szczelinie enzym acetylocholinesteraza rozkłada acetylocholinę, więc nie może ona ponownie pobudzić receptora.',
     ['Meanwhile, the ACh in the synaptic cleft is degraded by the enzyme acetylcholinesterase (AChE) so that the ACh cannot rebind to a receptor and reopen its channel']),
 );
+// DROBIAZGI 2: dopamina i serotonina – fakty bez części (organ_function, trafiają do factById gabloty; krok
+// dopamina_serotonina podpina je przez facts: [...]). Źródło: A&P 2e 12.5 › Neurotransmitter Systems (m46503, b0058a7).
+// Zdanie z Psychology 2e (tab. 3.1) NIE weszło: licencja wersji e061043bf2 to CC BY 4.0, ale źródło nie ma ISBN, którego
+// walidator wymaga dla textbook_consensus – zdania zastępcze z A&P 12.5 według NEURO_fakty_kontrola.md (DROBIAZGI 2).
+const neuroFn = (name, textPl, quote) => ({
+  ...neuroFact(name, undefined, textPl, quote),
+  kind: 'organ_function',
+  locator: 'OS 2e (b0058a7), m46503, 12.5 Communication Between Neurons › Neurotransmitter Systems',
+  url: `${REPO}/m46503/index.cnxml`,
+});
+byOrgan.mozg_gablota.push(
+  neuroFn('dopamine',
+    'Dopamina to neuroprzekaźnik z grupy amin biogennych, wytwarzany w organizmie z aminokwasu tyrozyny. Działa przez własny układ receptorów (układ dopaminergiczny).',
+    ['Other biogenic amines are made from tyrosine, and include dopamine, norepinephrine, and epinephrine.',
+     'Dopamine is part of its own system, the dopaminergic system, which has dopamine receptors.']),
+  neuroFn('serotonin',
+    'Serotonina to neuroprzekaźnik wytwarzany w organizmie z aminokwasu tryptofanu. Działa przez własny układ receptorów (układ serotoninergiczny).',
+    ['Serotonin is made from tryptophan.',
+     'It is the basis of the serotonergic system, which has its own specific receptors.']),
+);
+for (const f of byOrgan.mozg_gablota) if (f.part === undefined) delete f.part;
 for (const [key, o] of Object.entries(ORGANS)) {
   const data = {
     schemaVersion: 1,
