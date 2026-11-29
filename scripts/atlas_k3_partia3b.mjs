@@ -80,7 +80,31 @@ for (const [id, , textW, quoteCell, module, section] of found) {
 const cbL = (row) => ({ report: 'side-session-notes/dyrygent/M8c_lesson_kontrola.md', rows: [row], note: `M8c_lesson_kontrola.md ${row}: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)` });
 const R = (s) => `mozg_gablota.role.${s}`;
 const step = (id, titlePl, parts) => ({ id, titlePl, status: 'checked_agent', derivedFrom: parts.map(R), checkedBy: cbL(id) });
+// M8b: lekcja gabloty nerki, zatwierdzona (dyrygent/M8b_lesson_kontrola.md, 4 poprawki + decyzja Dyrygenta 2026-11-29).
+const cbN = (row) => ({ report: 'side-session-notes/dyrygent/M8b_lesson_kontrola.md', rows: [row], note: `M8b_lesson_kontrola.md ${row}: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)` });
+const N = (s) => `nerka.${s}`;
+const stepN = (id, titlePl, facts) => ({ id, titlePl, status: 'checked_agent', derivedFrom: facts, checkedBy: cbN(id) });
+const INTERFACES = { nerka: { legendBloodPl: 'Krew uboga w tlen jest tu niebieska (kolor umowny).' } };
 const LESSONS = {
+  nerka: {
+    goal: { id: 'nerka.lesson.goal', textPl: 'Jak nerka tworzy mocz z krwi?', status: 'checked_agent', derivedFrom: [N('funkcja.filtracja'), N('funkcja.tworzenie_moczu')], checkedBy: cbN('nerka.lesson.goal') },
+    steps: [
+      stepN('czysci_krew', 'Nerka czyści krew', [N('role.nephron'), N('role.renal_vein'), N('role.kidney')]),
+      stepN('nefron', 'Nefron: tu powstaje mocz', [N('role.nephron'), N('funkcja.tworzenie_moczu')]),
+      stepN('filtracja', 'Filtracja', [N('funkcja.tworzenie_moczu'), N('funkcja.filtracja')]),
+      stepN('resorpcja', 'Resorpcja: prawie cały przesącz wraca do krwi', [N('funkcja.resorpcja')]),
+      stepN('mocz_miedniczka', 'Mocz spływa do miedniczki', [N('role.renal_pelvis')]),
+      stepN('moczowod', 'Moczowód: fala skurczów', [N('role.ureter')]),
+      stepN('sprint', 'Ciężki wysiłek: nerki dostają mniej krwi', ['wydalniczy.metric.przeplyw_krwi_przez_nerki']),
+    ],
+    quiz: [
+      // Warunek Dyrygenta: tylko jeśli kłębuszek jest widoczny i klikalny w scenie (leży w torebce, DoubleSide).
+      // Do sprawdzenia na ekranie – do tego czasu draft (gablota go nie pokazuje).
+      { id: 'nerka.quiz.klebuszek', kind: 'pick_part', questionPl: 'Wskaż kłębuszek nerkowy.', answerPart: 'glomerulus', factId: N('role.glomerulus'), status: 'draft', derivedFrom: [N('role.glomerulus')], checkedBy: cbN('quiz kłębuszek (OK z warunkiem wzrokowym)') },
+      { id: 'nerka.quiz.miedniczka', kind: 'pick_part', questionPl: 'Wskaż miedniczkę nerkową.', answerPart: 'renal_pelvis', factId: N('role.renal_pelvis'), status: 'checked_agent', derivedFrom: [N('role.renal_pelvis')], checkedBy: cbN('quiz miedniczka') },
+      { id: 'nerka.quiz.przeplyw_sprint', kind: 'metric_direction', questionPl: 'Jak zmienia się przepływ krwi przez nerki kilka minut po ciężkim wysiłku na rowerze, w którym obciążenie rośnie co 4 minuty?', metricId: 'wydalniczy.metric.przeplyw_krwi_przez_nerki', status: 'checked_agent', derivedFrom: ['wydalniczy.metric.przeplyw_krwi_przez_nerki'], checkedBy: cbN('quiz przepływ (POPRAWKA, brzmienie wydalniczy.quiz)') },
+    ],
+  },
   mozg_gablota: {
     goal: { id: 'mozg_gablota.lesson.goal', textPl: 'Jak mózg wysyła polecenie ruchu do mięśni?', status: 'checked_agent', derivedFrom: [R('precentral_gyrus'), R('spinal_cord')], checkedBy: cbL('mozg_gablota.lesson.goal') },
     steps: [
@@ -106,6 +130,7 @@ for (const [key, o] of Object.entries(ORGANS)) {
     plate: null,
     organ: key,
     description: `Gablota ${o.name} (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres ${o.curriculum}). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”.${key === 'mozg_gablota' ? ' Klucz mozg_gablota (gablota M8c Wizualizatora), żeby nie mylić z faktami planszy mozg.' : ''}`,
+    ...(INTERFACES[key] ? { interface: INTERFACES[key] } : {}),
     ...(LESSONS[key] ? { lesson: LESSONS[key] } : {}),
     facts: byOrgan[key],
   };
