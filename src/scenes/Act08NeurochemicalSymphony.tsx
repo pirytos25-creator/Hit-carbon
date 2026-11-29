@@ -8,6 +8,15 @@ import { BrainRegionId, NeurochemicalSystemId } from '../types/biogenesis';
 import { NeuralPathwayTube } from './NeuralSimulation';
 import { applyBioPbrSurface } from '../shaders/bioPbrTextures';
 import { createCutawayUniforms, patchMaterialWithOrganicCutaway } from '../shaders/cutawayShader';
+import { FilmSignature } from '../biomotion/r3f/FilmSignature';
+import { BRAIN_FILM_FRAME, brainRegionMeshes } from './brainFilmFrame';
+
+/** ML (m), T1: OBSZAR w ujęciu act08-s1-cortex-gyri (u 0–0,26): obszary rozjaśniają się raz, krople mleczanu (wtyczka mózgu) */
+const AREA_U: [number, number] = [0.0, 0.26];
+const AREA_RAMP: [number, number] = [0.03, 0.08];
+/** Przekrój pośrodkowy (s2): tniemy wszystkie powierzchnie (kora obu półkul, scalone regiony obu stron, móżdżek, pień,
+ *  istota biała); jądra głębokie (wzgórze, hipokamp, ciało migdałowate, podwzgórze, VTA, LC, szew, NAcc) zostają odsłonięte. */
+const CUT_MESHES = /^(Cortex_Hemisphere_[LR]|Prefrontal_Cortex|Motor_Cortex|Cerebellum|Brainstem|White_Matter_Tracts)$/;
 
 const SYSTEM_COLOR: Record<NeurochemicalSystemId, string> = {
   dopamine: '#f59e0b',
@@ -70,7 +79,7 @@ export function Act08NeurochemicalSymphony() {
           mat.roughness = 0.62;
           mat.metalness = 0.02;
         }
-        if (obj.name === 'Cortex_Hemisphere_R') {
+        if (CUT_MESHES.test(obj.name)) {
           patchMaterialWithOrganicCutaway(mat, cortexCutUniforms);
         }
         obj.material = mat;
@@ -78,6 +87,7 @@ export function Act08NeurochemicalSymphony() {
     });
     return c;
   }, [brainScene, cortexCutUniforms]);
+  const brainMeshes = useMemo(() => brainRegionMeshes(clonedBrain), [clonedBrain]);
 
   const clonedForest = useMemo(() => {
     const c = forestScene.clone(true);
@@ -144,6 +154,7 @@ export function Act08NeurochemicalSymphony() {
       {/* Mózg (Z-Anatomy, kora Brainder; CC BY-SA) */}
       <group scale={1.35}>
         <primitive object={clonedBrain} />
+        <FilmSignature system="mozg" frame={BRAIN_FILM_FRAME} state01={1} uRange={AREA_U} state01Ramp={AREA_RAMP} meshes={brainMeshes} />
 
         {/* Anatomically aligned dynamic axonal pathways along brain coordinates */}
         {activeNeuroSystem === 'dopamine' && (

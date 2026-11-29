@@ -30,11 +30,15 @@ interface Props {
   tracks?: { id: string; kind: string; points: THREE.Vector3[] }[];
   /** widok z wnętrza naczynia: promień światła w ramie SCENY (przeliczany na ramę ciała); patrz contract.vesselRadius */
   vesselRadius?: number;
+  /** siatki struktur z modelu FILMU (np. scalone regiony mózgu) dla ctx.meshes(meshId); brak = wtyczka bez siatek */
+  meshes?: (meshId: string) => THREE.Mesh[] | null;
+  /** jednorazowe przejście momentu w ujęciu: state01 narasta 0 → state01 w tym zakresie u aktu (np. kora „rozjaśnia się”) */
+  state01Ramp?: [number, number];
 }
 
 const za = (p: readonly number[]) => new THREE.Vector3(p[0], p[2], -p[1]);
 
-export function FilmSignature({ system, frame, state01, uRange, xray, tracks, vesselRadius }: Props) {
+export function FilmSignature({ system, frame, state01, uRange, xray, tracks, vesselRadius, meshes, state01Ramp }: Props) {
   const { camera } = useThree();
   const group = useRef<THREE.Group>(null);
   const handle = useRef<Signature3DHandle | null>(null);
@@ -49,7 +53,7 @@ export function FilmSignature({ system, frame, state01, uRange, xray, tracks, ve
     if (!g) return;
     g.matrixAutoUpdate = false;
     g.matrix.copy(frame);
-    g.updateMatrixWorld(true);
+    g.updateWorldMatrix(true, true); // z rodzicami: wtyczka liczy siatki struktur względem matrixWorld grupy
     if (import.meta.env.DEV) (window as unknown as { __filmSig?: Record<string, THREE.Group> }).__filmSig = { ...((window as unknown as { __filmSig?: Record<string, THREE.Group> }).__filmSig ?? {}), [system]: g };
     (async () => {
       const [create, plates, flows] = await Promise.all([
@@ -71,7 +75,7 @@ export function FilmSignature({ system, frame, state01, uRange, xray, tracks, ve
         : sig.flows.map((id) => list.find((f) => f.id === id)).filter((f): f is (typeof list)[number] => !!f && f.points.length > 1)
           .map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map(za)));
       handle.current = create({
-        signature: sig, scene: g, camera, paths, meshes: () => null, quality, tier: tierParams(quality),
+        signature: sig, scene: g, camera, paths, meshes: (id) => (meshes ? meshes(id) : null), quality, tier: tierParams(quality),
         look: 'film', color: (hex) => compensateHexForAgX(hex),
         colors: { system: pal?.color ?? '#e2e8f0', light: pal?.light ?? '#e2e8f0' },
         reducedMotion: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -90,7 +94,7 @@ export function FilmSignature({ system, frame, state01, uRange, xray, tracks, ve
       handle.current = null;
       useBiogenesisStore.getState().setSignatureHud(null);
     };
-  }, [system, quality, camera, frame, tracks, vesselRadius]);
+  }, [system, quality, camera, frame, tracks, vesselRadius, meshes]);
 
   useFrame((_, dt) => {
     const g = group.current, h = handle.current;
@@ -105,7 +109,8 @@ export function FilmSignature({ system, frame, state01, uRange, xray, tracks, ve
     const seeked = last.current === null || Math.abs(t - last.current) > 0.45;
     last.current = t;
     const playing = useBiogenesisStore.getState().isPlaying;
-    h.update({ timeSec: t, dtSec: playing ? Math.min(dt, 0.1) : 0, seeked, state01, changeView: false, paused: !playing, beatPhase: 0 });
+    const s01 = state01Ramp ? state01 * THREE.MathUtils.smoothstep(u, state01Ramp[0], state01Ramp[1]) : state01;
+    h.update({ timeSec: t, dtSec: playing ? Math.min(dt, 0.1) : 0, seeked, state01: s01, changeView: false, paused: !playing, beatPhase: 0 });
   });
 
   return <group ref={group} />;
