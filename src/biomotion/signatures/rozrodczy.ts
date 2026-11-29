@@ -70,6 +70,13 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   // ---------------------------------------------------------------- materiały
   const sys = new THREE.Color(ctx.color(ctx.colors.system));
   const light = new THREE.Color(ctx.color(ctx.colors.light));
+  /**
+   * Na pokaz (decyzja Dyrygenta po M7): na Low, bez otoczki, szczyt rozjaśnienia idzie bliżej bieli i świeci mocniej,
+   * żeby zmiana była wyraźna także z daleka. Ta sama siatka i jedno wywołanie rysowania: koszt bez zmian.
+   */
+  const LOW_WHITE_MIX = 0.45;
+  const peak = high ? light.clone() : light.clone().lerp(new THREE.Color(1, 1, 1), LOW_WHITE_MIX);
+  const emitPeak = high ? 0.9 : 1.5;
   const surface = new THREE.MeshStandardMaterial({
     color: sys.clone(), emissive: light.clone(), emissiveIntensity: 0, roughness: 0.55, metalness: 0,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4,
@@ -124,8 +131,9 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
         hide();
         return;
       }
-      surface.color.copy(sys).lerp(light, env);
-      surface.emissiveIntensity = 0.9 * env;
+      surface.color.copy(sys).lerp(peak, env);
+      surface.emissive.copy(peak);
+      surface.emissiveIntensity = emitPeak * env;
       glowMesh.visible = true;
       if (halo && haloMat) {
         haloMat.opacity = 0.35 * env;
