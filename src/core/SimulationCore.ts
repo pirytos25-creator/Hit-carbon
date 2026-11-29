@@ -28,13 +28,18 @@ import { assetManager } from './AssetManager';
 
 /** M7 F0: licznik wyróżnika w HUD filmu (nazwa wyróżnika, wartość z faktu, protokół badania). */
 export interface SignatureHud {
-  labelPl: string;
+  label: string;
   value: string;
   /** „W badaniu: …” (protocolMismatch metryki) */
-  protocolNote?: string;
+  note?: string;
 }
-// Kształt zgodny z Signature3DContext.filmHud (src/biomotion/signatures/contract.ts, Wizualizator 1016d1b):
-// odbiorca filmu przekazuje ctx.filmHud = useBiogenesisStore.getState().setSignatureHud.
+/**
+ * Wejście settera: przyjmuje oba zapisy pól (label/note i labelPl/protocolNote), więc ctx.filmHud z kontraktu
+ * wtyczki (src/biomotion/signatures/contract.ts) można podać wprost: ctx.filmHud = useBiogenesisStore.getState().setSignatureHud.
+ */
+export type SignatureHudInput = { value: string } & ({ label: string; note?: string } | { labelPl: string; protocolNote?: string });
+const normalizeHud = (h: SignatureHudInput): SignatureHud =>
+  'labelPl' in h ? { label: h.labelPl, value: h.value, note: h.protocolNote } : { label: h.label, value: h.value, note: h.note };
 import { detectInitialQualityTier } from './QualityManager';
 import { performanceMonitor } from './PerformanceMonitor';
 
@@ -153,7 +158,7 @@ export interface BiogenesisState {
   setTemporalHorizon: (h: TemporalHorizon) => void;
 
   setHudHidden: (hidden: boolean) => void;
-  setSignatureHud: (hud: SignatureHud | null) => void;
+  setSignatureHud: (hud: SignatureHudInput | null) => void;
   setAcademicDrawerOpen: (open: boolean) => void;
   setQualityTier: (tier: QualityTier) => void;
   setAutoAdaptQuality: (auto: boolean) => void;
@@ -305,7 +310,7 @@ export const useBiogenesisStore = create<BiogenesisState>((set, get) => ({
   setTemporalHorizon: (temporalHorizon) => set({ temporalHorizon }),
 
   setHudHidden: (hudHidden) => set({ hudHidden }),
-  setSignatureHud: (signatureHud) => set({ signatureHud }),
+  setSignatureHud: (hud) => set({ signatureHud: hud ? normalizeHud(hud) : null }),
   setAcademicDrawerOpen: (academicDrawerOpen) => set({ academicDrawerOpen }),
   setQualityTier: (qualityTier) => {
     performanceMonitor.setActiveQuality(qualityTier);
