@@ -16,6 +16,32 @@ export const WYDALNICZY: AtlasPlateLayout = {
     { metric: "wydalniczy.metric.przeplyw_krwi_przez_nerki", anchors: ["kidney","renal_artery"] },
   ],
   heroMetricId: "wydalniczy.metric.przeplyw_krwi_przez_nerki",
+  // M7, wyróżnik FILTR (docs/atlas_rezyser/M7_SPECYFIKACJE_WYROZNIKOW.md W7 i §13). Gęstość krwinek z faktu przepływu
+  // (−30%), proporcja powrotu przesączu z opisu roli kanalika (prawie cała woda wraca); reguła wspólna 2D/3D:
+  // src/biomotion/signatures/wydalniczy_rules.ts; 2D: src/atlas/signatures/wydalniczy.tsx; 3D: src/biomotion/signatures/wydalniczy.ts.
+  signature: {
+    id: "FILTR",
+    namePl: "Filtr krwi",
+    variable: {
+      kind: "metric",
+      factIds: [
+        "wydalniczy.metric.przeplyw_krwi_przez_nerki",
+        "wydalniczy.metric.przeplyw_krwi_przez_nerki.rest",
+        "wydalniczy.role.tubule.rest",
+      ],
+      labelPl: "ile krwi wpływa do nerek",
+    },
+    flows: ["artery_kidney_R", "artery_kidney_L", "d_blood_in", "d_filtrate", "d_water_back", "d_urine_down"],
+    anchors: ["renal_artery", "kidney", "ureter", "glomerulus", "bowman", "tubule"],
+    legend: [
+      { symbol: "particle", labelPl: "krwinka: krew płynąca do nerki (powiększona)" },
+      { symbol: "particle", labelPl: "drobna cząstka: przesącz wracający do krwi" },
+      { symbol: "flow", labelPl: "kierunek przepływu" },
+    ],
+    // prędkość cząstek nie ma faktu (stała, poglądowa): chip „ruch poglądowy”; nefron to schemat
+    chips: ["powiększone", "schemat · bez skali", "ruch poglądowy"],
+    acts: [6, 11],
+  },
   scaleFreeViews: ["detail"],
   views: [
     "front",

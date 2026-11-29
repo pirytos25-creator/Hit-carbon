@@ -27,6 +27,7 @@ Zmienne:
   ATLAS_DRY=1           tylko wypisuje dopasowania i tory strzałek
   WYD_FIT=<folder>      render kontrolny dopasowania HuBMAP do szkieletu Z-Anatomy (przód, bok, tył) do <folder>
   WYD_OUT=<folder>      zapis renderów planszy poza public/ (podgląd K1)
+  WYD_SIGNATURE_SPRITE=1  tylko sprite'y wyróżnika FILTR (krwinka, kropla przesączu) do public/atlas/wydalniczy/signature/
 """
 import math
 import os
@@ -58,6 +59,120 @@ def bb(objs):
 def center(objs):
     mn, mx = al.vert_bbox(objs)
     return (mn + mx) / 2
+
+
+# ============================================================ M7: sprite'y wyróżnika FILTR (2D)
+def bake_filtr_sprites(size=96):
+    """Sprite'y wyróżnika FILTR do planszy 2D (public/atlas/wydalniczy/signature/):
+      rbc.webp       krwinka czerwona: dwuwklęsły krążek z profilu Evansa-Funga (te same współczynniki co
+                     src/biomotion/particles/shapes.ts), lekko pochylona, żeby było widać wgłębienie;
+      filtrate.webp  kropla przesączu w jasnym kolorze układu moczowego (palette.json, urinary.light).
+    Osobna, czysta scena (bez Freestyle i kompozytora ze Startup.blend), przezroczyste tło, kamera ortograficzna,
+    światło klucz + wypełnienie. Geometria własna, bez modeli (CC BY-SA 4.0 jak plansza)."""
+    import subprocess
+    sc = bpy.data.scenes.new("WYD_sprites")
+    for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            sc.render.engine = eng
+            break
+        except TypeError:
+            continue
+    sc.render.resolution_x = sc.render.resolution_y = size
+    sc.render.film_transparent = True
+    sc.render.use_freestyle = False
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.image_settings.color_mode = 'RGBA'
+    sc.view_settings.view_transform = 'Standard'
+    w = bpy.data.worlds.new("WYD_sprite_world")
+    w.use_nodes = True
+    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+    bg.inputs[0].default_value = (0.55, 0.6, 0.7, 1.0)
+    bg.inputs[1].default_value = 0.6
+    sc.world = w
+    cam_d = bpy.data.cameras.new("WYD_sprite_cam")
+    cam_d.type = 'ORTHO'
+    cam_d.ortho_scale = 2.3
+    cam = bpy.data.objects.new("WYD_sprite_cam", cam_d)
+    cam.location = (0, -5, 0)
+    cam.rotation_euler = (Vector((0, 0, 0)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    for name, loc, energy in (("key", (-2.5, -4.0, 3.0), 900.0), ("fill", (3.0, -3.0, -0.5), 260.0)):
+        ld = bpy.data.lights.new(f"WYD_sprite_{name}", 'AREA')
+        ld.energy = energy
+        ld.size = 2.0
+        lo = bpy.data.objects.new(f"WYD_sprite_{name}", ld)
+        lo.location = loc
+        lo.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        sc.collection.objects.link(lo)
+
+    def mat(name, color, rough):
+        m = al.make_material(name, color, roughness=rough, subsurface=0.0)
+        return m
+
+    def erythrocyte(r=1.0, steps=40, segs=64):
+        # profil Evansa-Funga: x = r·sin θ, z = 0,52·r·cos θ·(0,207 + 2,003·u² − 1,123·u⁴), u = sin θ
+        prof = []
+        for i in range(steps + 1):
+            th = math.pi * i / steps
+            s = math.sin(th)
+            u2 = s * s
+            prof.append((r * s, 0.52 * r * math.cos(th) * (0.207 + 2.003 * u2 - 1.123 * u2 * u2)))
+        me = bpy.data.meshes.new("WYD_rbc")
+        bm = bmesh.new()
+        rings = []
+        for j in range(segs):
+            a = 2 * math.pi * j / segs
+            rings.append([bm.verts.new((x * math.cos(a), x * math.sin(a), z)) for x, z in prof])
+        for j in range(segs):
+            r0, r1 = rings[j], rings[(j + 1) % segs]
+            for i in range(steps):
+                try:
+                    bm.faces.new((r0[i], r1[i], r1[i + 1], r0[i + 1]))
+                except ValueError:
+                    pass
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
+        for p in me.polygons:
+            p.use_smooth = True
+        return me
+
+    out_dir = os.path.join(al.OUT_ROOT, "wydalniczy", "signature")
+    os.makedirs(out_dir, exist_ok=True)
+    jobs = []
+    rbc = bpy.data.objects.new("WYD_rbc", erythrocyte())
+    rbc.data.materials.append(mat("WYD_rbc_m", al.hex_to_linear(al.SYSTEM_COLORS["artery"]), 0.45))
+    rbc.rotation_euler = (math.radians(62), math.radians(-18), 0)  # krążek pochylony: widać brzeg i wgłębienie
+    jobs.append(("rbc", rbc))
+    me = bpy.data.meshes.new("WYD_drop")
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=0.72)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    drop = bpy.data.objects.new("WYD_drop", me)
+    drop.scale = (1.0, 1.0, 0.82)  # spłaszczona kula jak createDropletGeometry (3D)
+    light = next(s for s in al.PALETTE["systems"] if s["key"] == "urinary")["light"]
+    drop.data.materials.append(mat("WYD_drop_m", al.hex_to_linear(light), 0.3))
+    jobs.append(("filtrate", drop))
+    for name, ob in jobs:
+        for o in [o for o in sc.collection.objects if o.type == 'MESH']:
+            sc.collection.objects.unlink(o)
+        sc.collection.objects.link(ob)
+        png = os.path.join(out_dir, f"{name}.png")
+        sc.render.filepath = png
+        bpy.ops.render.render(write_still=True, scene=sc.name)
+        subprocess.run(["magick", png, "-quality", "92", png[:-4] + ".webp"], check=True)
+        os.remove(png)
+        print("WYD_SPRITE", png[:-4] + ".webp")
+
+
+if os.environ.get("WYD_SIGNATURE_SPRITE"):  # tryb osobny: tylko sprite'y wyróżnika FILTR, bez planszy
+    bake_filtr_sprites()
+    raise SystemExit(0)
 
 
 # ============================================================ HuBMAP (CC BY 4.0)
