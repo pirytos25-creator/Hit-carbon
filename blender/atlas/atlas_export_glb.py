@@ -161,12 +161,33 @@ def merge(objs, name, table):
     return bpy.data.objects.new(name, me), nt
 
 
+_COL_PARENT = None
+
+
+def collection_ancestry(o):
+    """Nazwy kolekcji obiektu RAZEM z nadrzędnymi (kora Z-Anatomy leży w podkolekcjach płatów, np. „Frontal lobe”
+    w „Left cerebral hemisphere”; samo users_collection nie wystarczało i pole credits zostawało puste)."""
+    global _COL_PARENT
+    if _COL_PARENT is None:
+        _COL_PARENT = {}
+        for parent in [bpy.context.scene.collection, *bpy.data.collections]:
+            for ch in parent.children:
+                _COL_PARENT.setdefault(ch.name, parent.name)
+    names = set()
+    for c in o.users_collection:
+        n = c.name
+        while n and n not in names:
+            names.add(n)
+            n = _COL_PARENT.get(n)
+    return names
+
+
 def export_glb(fname, layers, lic, out_dir):
     """layers: [(nazwa warstwy, [obiekty])]. Jeden plik = jedna licencja. Zwraca opis pliku do manifestu."""
     if lic == "za":
         al.license_check([o for _, objs in layers for o in objs], fname)
     credits = sorted({BRAINDER_CREDIT for _, objs in layers for o in objs
-                      if lic == "za" and {c.name for c in o.users_collection} & CORTEX_COLLECTIONS})
+                      if lic == "za" and collection_ancestry(o) & CORTEX_COLLECTIONS})
     col = bpy.data.collections.new("ATL3D_" + fname)
     bpy.context.scene.collection.children.link(col)
     table, objs, rep = [], [], []

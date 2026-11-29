@@ -599,7 +599,7 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
     },
   ],
 
-  // AKT VIII — Benchmark D: Realny Mózg Allen Atlas -> Zanurzenie w Las Neuronów
+  // AKT VIII — Benchmark D: Mózg Z-Anatomy/Brainder -> Zanurzenie w Las Neuronów
   8: [
     {
       id: 'act08-s1-cortex-gyri',

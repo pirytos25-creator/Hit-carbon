@@ -96,11 +96,11 @@ export const FILM_SOURCES: SourceEntry[] = [
     changes: 'uproszczenie siatek, ruch skurczu i oddechu, przekrój, materiały',
   },
   {
-    what: 'Mózg w filmie',
-    author: 'HuBMAP / Allen Institute for Brain Science (Allen_M_Brain, wersja v1.2)',
-    license: 'do wymiany',
-    url: 'https://3d.nih.gov/entries/20960',
-    note: 'Warunki wersji v1.2 nie dopuszczają użytku komercyjnego. Mózg filmu zostanie przebudowany z kory Brain for Blender (A. M. Winkler, CC BY-SA) z modeli Z-Anatomy (decyzja (m)).',
+    what: 'Mózg w filmie (akty 2, 8, 10, 12)',
+    author: 'Kora: Brain for Blender, Anderson M. Winkler, brainder.org (CC BY-SA 3.0); model Z-Anatomy (Gauthier Kervyn, Marcin Zieliński; CC BY-SA 4.0), na podstawie BodyParts3D © DBCLS (CC BY-SA 2.1 JP)',
+    license: 'CC BY-SA 4.0',
+    url: 'https://brainder.org/brain-for-blender',
+    changes: 'wybór i scalenie struktur, decymacja, skalowanie do kadru filmu, materiały; jądra VTA, miejsce sinawe, jądra szwu i jądro półleżące jako schematyczne elipsoidy (decyzja (m); zastępuje model Allen v1.2)',
   },
   {
     what: 'Struktury białek (syntaza ATP, łańcuch oddechowy, receptor AMPA, BDNF)',

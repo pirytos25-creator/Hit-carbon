@@ -117,7 +117,7 @@ export function Act02NeuralMobilization() {
       <FilmHudWindow system="nerwowy" uRange={[IMPULSE_U[0] + 0.01, IMPULSE_U[1] - 0.01]} />
       <pointLight position={[1.8, -1.2, 1.5]} intensity={2.2} color="#fbbf24" />
 
-      {/* 1. Górny układ: Kora ruchowa (realny model Allen Brain) + Rdzeń kręgowy */}
+      {/* 1. Górny układ: Kora ruchowa (mózg Z-Anatomy/Brainder) + Rdzeń kręgowy */}
       <group position={[-0.75, 0.72, 0]}>
         <group position={[0, 0.72, 0]} scale={0.55}>
           <primitive object={miniBrain} />

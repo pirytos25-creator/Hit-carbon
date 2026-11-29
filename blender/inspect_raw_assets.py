@@ -42,7 +42,7 @@ def inspect_glb(filename):
 
 
 def main():
-    for fn in ["VH_M_Heart.glb", "VH_M_Blood_Vasculature_Heart.glb", "VH_M_Lung.glb", "Allen_M_Brain.glb"]:
+    for fn in ["VH_M_Heart.glb", "VH_M_Blood_Vasculature_Heart.glb", "VH_M_Lung.glb"]:
         inspect_glb(fn)
 
 
