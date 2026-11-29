@@ -70,7 +70,8 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
   group.name = 'signature:PATROL';
   ctx.scene.add(group);
 
-  const geo = new THREE.IcosahedronGeometry(CELL_R, low ? 1 : 2);
+  // w tunelu filmu komórka zajmuje dużą część kadru: gładka kula (pula ×¼, więc koszt podobny); w atlasie bez zmian
+  const geo = ctx.vesselRadius ? new THREE.SphereGeometry(CELL_R, 28, 20) : new THREE.IcosahedronGeometry(CELL_R, low ? 1 : 2);
   const mat = new THREE.ShaderMaterial({
     vertexShader: VS,
     fragmentShader: FS,

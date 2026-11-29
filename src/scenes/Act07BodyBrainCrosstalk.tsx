@@ -120,7 +120,7 @@ export function Act07BodyBrainCrosstalk() {
 
       <InstancedErythrocytes
         curve={carotidCurve}
-        baseCount={180}
+        baseCount={120}
         cellRadius={0.048}
         radiusSpread={0.38}
         speedScale={0.12}
@@ -130,7 +130,8 @@ export function Act07BodyBrainCrosstalk() {
 
       {/* Blood-Brain Barrier Tight Junction Wall at vessel constriction */}
       <group position={[0.38, 0.02, -0.78]} rotation={[0, -0.35, 0]}>
-        <mesh rotation={[0, Math.PI / 2, 0]}>
+        {/* przegląd filmu: oś obręczy wzdłuż X (jak pierścień połączeń w płaszczyźnie YZ); obrót wokół Y zostawiał ją jako poziomy dysk w poprzek tunelu */}
+        <mesh rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.72, 0.72, 0.08, 28, 1, true]} />
           <primitive object={bbbMat} attach="material" />
         </mesh>
@@ -159,7 +160,7 @@ export function Act07BodyBrainCrosstalk() {
 
       {/* Lactate crossing selectively through MCT1 into Brain Parenchyma */}
       <MoleculeSwarm
-        count={80}
+        count={50}
         color="#c084fc"
         emissive="#a855f7"
         radius={0.017}
@@ -172,7 +173,7 @@ export function Act07BodyBrainCrosstalk() {
 
       {/* Muscle IL-6 Myokines arriving along vessel */}
       <MoleculeSwarm
-        count={55}
+        count={35}
         color="#38bdf8"
         emissive="#22d3ee"
         radius={0.015}
