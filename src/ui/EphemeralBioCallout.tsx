@@ -124,9 +124,9 @@ export function EphemeralBioCallout() {
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/65 backdrop-blur-md border border-cyan-400/25 shadow-lg">
           <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
           <div className="text-right leading-tight">
-            <div className="text-[10px] font-semibold text-cyan-200 uppercase tracking-wider">{signatureHud.label}</div>
+            <div className="text-[10px] font-semibold text-cyan-200 uppercase tracking-wider">{signatureHud.labelPl}</div>
             <div className="text-[11px] font-mono-tech text-slate-200">{signatureHud.value}</div>
-            {signatureHud.note && <div className="text-[10px] text-amber-200/90">W badaniu: {signatureHud.note}</div>}
+            {signatureHud.protocolNote && <div className="text-[10px] text-amber-200/90">W badaniu: {signatureHud.protocolNote}</div>}
           </div>
         </div>
       )}

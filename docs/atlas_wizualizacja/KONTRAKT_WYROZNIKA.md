@@ -154,7 +154,7 @@ interface Signature3DHandle {
 
 Strona filmu (integrator):
 - `CinematicShot.signatureInset` (src/director/ShotChoreography.ts): ujęcie typu `signature_inset` jako dane: `system`, `signatureId`, `scene` (`atlas3d` z widokiem albo `organ`), stały `state01`, `uRange` (część ujęcia). `activeSignatureInset(actId, u)` zwraca aktywną wstawkę; odtwarza ją SceneManager (Wizualizator, F2/F3).
-- HUD: `useBiogenesisStore.setSignatureHud({ label, value, note? } | null)`. Prawy górny chip filmu pokazuje wtedy licznik wyróżnika z faktu `checked_agent` i „W badaniu: {note}” zamiast odczytu silnika; null przywraca odczyt filmu.
+- HUD: `useBiogenesisStore.setSignatureHud({ labelPl, value, protocolNote? } | null)`. Prawy górny chip filmu pokazuje wtedy licznik wyróżnika z faktu `checked_agent` i „W badaniu: {protocolNote}” zamiast odczytu silnika; null przywraca odczyt filmu.
 
 Strona wtyczki (Wizualizator, src/biomotion/signatures/contract.ts): `Signature3DContext.frame` (Matrix4, rama ciała → rama sceny; domyślnie jednostkowa), `clock` z osi aktu, `filmHud(value | null)` (odbiorca filmu przekazuje do `setSignatureHud`), selftest z `frame` ≠ jednostkowa.
 
