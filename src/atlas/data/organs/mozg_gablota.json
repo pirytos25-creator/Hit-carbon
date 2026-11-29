@@ -118,6 +118,23 @@
      ],
      "note": "M8c_lesson_kontrola.md do_nogi: zatwierdzone (kontrola + trzecia kontrola Dyrygenta, 2026-11-27)"
     }
+   },
+   {
+    "id": "neuroprzekazniki",
+    "titlePl": "Cząsteczki, które przenoszą sygnał",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "mozg_gablota.role.acetylcholine",
+     "nerwowy.metric.noradrenalina_w_osoczu",
+     "nerwowy.metric.adrenalina_w_osoczu"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/NEURO_fakty_kontrola.md",
+     "rows": [
+      "neuroprzekazniki"
+     ],
+     "note": "NEURO_fakty_kontrola.md: tytuł kroku zatwierdzony (Dyrygent, 2026-11-29)"
+    }
    }
   ],
   "quiz": [
@@ -604,6 +621,56 @@
      "mozg_gablota.role.spinal_cord"
     ],
     "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "mozg_gablota.role.acetylcholine",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "mozg_gablota",
+   "part": "neurotransmitter",
+   "textPl": "Na złączu nerwowo-mięśniowym zakończenie nerwu ruchowego wydziela acetylocholinę. Jej cząsteczki przechodzą przez szczelinę synaptyczną i łączą się z receptorami włókna mięśniowego, co uruchamia jego pobudzenie i skurcz.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "At the NMJ, the axon terminal releases a chemical messenger, or neurotransmitter, called acetylcholine (ACh). […] The ACh molecules diffuse across a minute space called the synaptic cleft and bind to ACh receptors located within the motor end-plate of the sarcolemma on the other side of the synapse. […] Once ACh binds, a channel in the ACh receptor opens and positively charged ions can pass through into the muscle fiber […] Propagation of an action potential along the sarcolemma is the excitation portion of excitation-contraction coupling.",
+   "locator": "OS 2e (b0058a7), m46476, 10.2 Skeletal Muscle › Excitation-Contraction Coupling",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46476/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/NEURO_fakty_kontrola.md",
+    "rows": [
+     "mozg_gablota.role.acetylcholine"
+    ],
+    "note": "NEURO_fakty_kontrola.md: cytaty dosłowne w b0058a7, zatwierdzone (Dyrygent, 2026-11-29)"
+   }
+  },
+  {
+   "id": "mozg_gablota.role.acetylcholinesterase",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "mozg_gablota",
+   "part": "synapse",
+   "textPl": "W szczelinie enzym acetylocholinesteraza rozkłada acetylocholinę, więc nie może ona ponownie pobudzić receptora.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Meanwhile, the ACh in the synaptic cleft is degraded by the enzyme acetylcholinesterase (AChE) so that the ACh cannot rebind to a receptor and reopen its channel",
+   "locator": "OS 2e (b0058a7), m46476, 10.2 Skeletal Muscle › Excitation-Contraction Coupling",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46476/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/NEURO_fakty_kontrola.md",
+    "rows": [
+     "mozg_gablota.role.acetylcholinesterase"
+    ],
+    "note": "NEURO_fakty_kontrola.md: cytaty dosłowne w b0058a7, zatwierdzone (Dyrygent, 2026-11-29)"
    }
   }
  ]

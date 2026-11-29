@@ -139,6 +139,8 @@ const LESSONS = {
       step('droga_w_dol', 'Droga w dół', ['brainstem', 'midbrain', 'pons', 'medulla']),
       step('mozdzek', 'Móżdżek może poprawiać polecenia ruchowe', ['cerebellum']),
       step('do_nogi', 'Wyjście: do nogi', ['spinal_cord']),
+      // NEURO 2 (decyzja użytkownika „neuroprzekaźniki w 3D”): tytuł zatwierdzony w dyrygent/NEURO_fakty_kontrola.md
+      { id: 'neuroprzekazniki', titlePl: 'Cząsteczki, które przenoszą sygnał', status: 'checked_agent', derivedFrom: [R('acetylcholine'), 'nerwowy.metric.noradrenalina_w_osoczu', 'nerwowy.metric.adrenalina_w_osoczu'], checkedBy: { report: 'side-session-notes/dyrygent/NEURO_fakty_kontrola.md', rows: ['neuroprzekazniki'], note: 'NEURO_fakty_kontrola.md: tytuł kroku zatwierdzony (Dyrygent, 2026-11-29)' } },
     ],
     quiz: [
       { id: 'mozg_gablota.quiz.kora_ruchowa', kind: 'pick_part', questionPl: 'Wskaż zakręt, który jest pierwszorzędową korą ruchową.', answerPart: 'precentral_gyrus', factId: R('precentral_gyrus'), status: 'checked_agent', derivedFrom: [R('precentral_gyrus')], checkedBy: cbL('quiz 1 (POPRAWKA)') },
@@ -149,6 +151,26 @@ const LESSONS = {
     ],
   },
 };
+// NEURO 2: fakty o acetylocholinie (OpenStax A&P 2e 10.2 Skeletal Muscle › Excitation-Contraction Coupling, moduł m46476
+// w b0058a7; cytaty sprawdzone u źródła przez Dyrygenta i skryptem integratora w klonie). Drafty: integrator/NEURO/.
+const NEURO_CB = (id) => ({ report: 'side-session-notes/dyrygent/NEURO_fakty_kontrola.md', rows: [id], note: 'NEURO_fakty_kontrola.md: cytaty dosłowne w b0058a7, zatwierdzone (Dyrygent, 2026-11-29)' });
+const neuroFact = (name, part, textPl, quote) => ({
+  id: `mozg_gablota.role.${name}`, kind: 'organ_role', plate: null, organ: 'mozg_gablota', part, textPl,
+  status: 'checked_agent', provenance: 'textbook_consensus', accessMode: 'full_text', quote: quote.join(' […] '),
+  locator: 'OS 2e (b0058a7), m46476, 10.2 Skeletal Muscle › Excitation-Contraction Coupling',
+  url: `${REPO}/m46476/index.cnxml`, referenceIds: ['openstax_ap2e_b0058a7'], tier: 'primary', checkedBy: NEURO_CB(`mozg_gablota.role.${name}`),
+});
+byOrgan.mozg_gablota.push(
+  neuroFact('acetylcholine', 'neurotransmitter',
+    'Na złączu nerwowo-mięśniowym zakończenie nerwu ruchowego wydziela acetylocholinę. Jej cząsteczki przechodzą przez szczelinę synaptyczną i łączą się z receptorami włókna mięśniowego, co uruchamia jego pobudzenie i skurcz.',
+    ['At the NMJ, the axon terminal releases a chemical messenger, or neurotransmitter, called acetylcholine (ACh).',
+     'The ACh molecules diffuse across a minute space called the synaptic cleft and bind to ACh receptors located within the motor end-plate of the sarcolemma on the other side of the synapse.',
+     'Once ACh binds, a channel in the ACh receptor opens and positively charged ions can pass through into the muscle fiber',
+     'Propagation of an action potential along the sarcolemma is the excitation portion of excitation-contraction coupling.']),
+  neuroFact('acetylcholinesterase', 'synapse',
+    'W szczelinie enzym acetylocholinesteraza rozkłada acetylocholinę, więc nie może ona ponownie pobudzić receptora.',
+    ['Meanwhile, the ACh in the synaptic cleft is degraded by the enzyme acetylcholinesterase (AChE) so that the ACh cannot rebind to a receptor and reopen its channel']),
+);
 for (const [key, o] of Object.entries(ORGANS)) {
   const data = {
     schemaVersion: 1,
