@@ -144,21 +144,21 @@ export const MIESNIOWY: AtlasPlateLayout = {
       anchor: "d_fiber_I",
       view: "detail",
       namePl: "Włókno typu I",
-      nameLat: "wolne, tlenowe · ok. 42%",
+      nameLat: "wolne · ok. 42%",
       tier: "primary"
     },
     {
       anchor: "d_fiber_IIa",
       view: "detail",
       namePl: "Włókno typu IIa",
-      nameLat: "szybkie, mieszane · ok. 35%",
+      nameLat: "szybkie · ok. 35%",
       tier: "primary"
     },
     {
       anchor: "d_fiber_IIx",
       view: "detail",
       namePl: "Włókno typu IIx",
-      nameLat: "najszybsze, beztlenowe · ok. 23%",
+      nameLat: "najszybsze · ok. 23%",
       tier: "primary"
     },
     {
