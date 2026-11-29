@@ -98,3 +98,17 @@ Akty 9 i 10 (synapsa, BDNF) **bez wpięć**: to skala molekularna, której atlas
 2. Czy HUD filmu w czasie wstawki ma pokazywać **licznik z faktu** zamiast odczytu `PhysiologyEngine`?
 3. Czy zamiana `brain_macro.glb` (Allen v1.2) na **mózg Brainder** w aktach 2 i 8 wchodzi w F3 (usuwa ryzyko licencyjne)?
 4. Właściciel plików aktów poza 3 i 12: Wizualizator czy pomocnik?
+
+## 8. Rozstrzygnięcia Dyrygenta (2026-11-29; plan przyjęty, zapis w `ZESPOL.md`)
+
+1. **Wstawka T2 zastępuje część istniejącego ujęcia.** Akt zostaje 90 s, film 1080 s.
+2. **HUD w czasie wstawki** pokazuje licznik z faktu `checked_agent` z dopiskiem „W badaniu: …”; poza wstawką bez zmian.
+3. **Mózg Brainder w filmie wstrzymany** razem z ML (polecenie użytkownika z 29.11):
+   - F3 obejmuje tylko akt 2 (wstawka nadnerczy, IMPULS w stylu T3);
+   - OBSZAR w akcie 8 (wiersz tabeli §2) czeka na wznowienie ML;
+   - wiersz „akt 2, OBSZAR (T1, Brainder)” również czeka.
+4. **Właściciele:**
+   - Wizualizator: F0 (z integratorem), F1 (akt 3), F2 (akt 6), F3 (akt 2) i akt 7;
+   - pomocnik 3D: F4 (akty 5 i 11) oraz akty 1 i 4 (T3), po M8b-K3.
+
+**Kolejność:** M9 (Wizualizator) i M8b-K3 (pomocnik) → F0 → F1 → F2 → bramka u użytkownika → F3–F5. Reżyser ocenia nagrania F1 i F2.
