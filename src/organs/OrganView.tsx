@@ -18,6 +18,7 @@ import { stepDurationSec } from '../biomotion';
 import { OrganStage } from './core/OrganStage';
 import type { OrganConfig } from './core/types';
 import { loadOrganConfig } from './config';
+import { filmLinkHref } from '../core/filmLink';
 import { organLesson, type LessonQuiz } from './lesson';
 import './organs.css';
 
@@ -213,7 +214,8 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
         <span className="organ-crumb">Atlas › {cfg.systemNamePl} › <b>{cfg.namePl}</b></span>
         {lesson.goal && <span className="organ-goal">{lesson.goal}</span>}
         <span className="organ-chip">{level === 'extended' ? 'Rozszerzony' : 'Podstawowy'}</span>
-        <button type="button" className="organ-btn organ-back" onClick={onClose}>← Wróć do widoku 3D</button>
+        {cfg.filmLink && <a className="organ-btn organ-back" href={filmLinkHref(cfg.filmLink.actId, cfg.filmLink.offsetSec)}>{cfg.filmLink.labelPl}</a>}
+        <button type="button" className={`organ-btn${cfg.filmLink ? '' : ' organ-back'}`} onClick={onClose}>← Wróć do widoku 3D</button>
       </div>
 
       <div ref={hostRef} className="organ-stage"

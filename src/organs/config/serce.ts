@@ -299,6 +299,7 @@ export const organ: OrganConfig = {
   steps: STEPS,
   exploreFlags: F(true, false, true, true, false),
   quizFlags: F(true, true, true, true, false),
+  filmLink: { actId: 3, labelPl: 'Zobacz w filmie: akt III ›' },
   creditsPl: 'Model serca: HuBMAP / NIH Visible Human (CC BY 4.0); węzły i pęczek: schemat własny.',
   load,
 };
