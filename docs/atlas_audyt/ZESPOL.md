@@ -202,3 +202,5 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
   - pomocnik: M8b-K2 (teksty lekcji nerki do kontroli, nagranie), K3 (wątroba);
   - integrator: S6 link `#film/akt3`, S10 przezroczyste tło kontenera 3D, wyjście z gabloty mózgu do nerwowego, S4, S7, S12, tory limfy w Rozszerzonym;
   - M7: oddechowy, pokarmowy, moczowy, hormonalny, mięśniowy (WIP `355d8f2`), mózg; punkty kontrolne do Dyrygenta.
+- **2026-11-29: PRACA WSTRZYMANA.** Użytkownik na pytanie o wznowienie odpowiedział: „Jeszcze nie”. Wszyscy agenci dostali polecenie wstrzymania. Ruszamy dopiero na jego własne „wznów”.
+  - Niescalone: Wizualizator `b3a872d` (warunki quizu mózgu, B1, `blood_trunk`), pomocnik (barwy nerki WIP, lekcja nerki do kontroli), commity WIP agentów M7.
