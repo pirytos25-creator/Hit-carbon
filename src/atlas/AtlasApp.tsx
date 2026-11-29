@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
 import { isWarm3d, preload3d, warmAll, type Preload3DProgress } from './preload3d';
 import { licenseUrl } from '../credits/sources';
@@ -173,6 +173,38 @@ function fullCite(id: string): string {
   if (r.attributionPl) return r.attributionPl;
   const ids = [r.pmid ? `PMID ${r.pmid}` : '', r.doi ? `DOI ${r.doi}` : ''].filter(Boolean).join(', ');
   return `${r.authors} (${r.year}). ${r.title}. ${r.journal}${ids ? `. ${ids}` : ''}`;
+}
+
+/**
+ * M9 S4: napis kroku gabloty w belce pod sceną, nad przełącznikiem momentu (jak napisy w filmie). Najwyżej 2 linie;
+ * „Więcej” tylko wtedy, gdy tekst naprawdę się nie mieści. Belka jest wyśrodkowana nad sceną gabloty, bez panelu
+ * po prawej (.organ-panel, OrganView), żeby nie wchodziła na panel.
+ */
+function CaptionBelt({ caption, more, setMore }: { caption: { title?: string; text: string }; more: boolean; setMore: (f: (v: boolean) => boolean) => void }) {
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const [clamped, setClamped] = useState(false);
+  const [right, setRight] = useState(0);
+  useLayoutEffect(() => {
+    const el = textRef.current;
+    if (el && !more) setClamped(el.scrollHeight > el.clientHeight + 1);
+    const panel = document.querySelector('.organ-panel');
+    setRight(panel ? Math.round(panel.getBoundingClientRect().width) : 0);
+  }, [caption.text, more]);
+  return (
+    <div className="absolute left-0 bottom-16 z-20 flex justify-center px-4 pointer-events-none" style={{ right }} aria-live="polite">
+      <div className="pointer-events-auto max-w-2xl rounded-xl bg-slate-950/85 px-4 py-2 text-center shadow-lg shadow-black/40">
+        {caption.title && <p className="font-display text-sm font-semibold text-slate-100">{caption.title}</p>}
+        <p ref={textRef} className={`text-[15px] leading-snug text-slate-200 ${more ? '' : 'line-clamp-2'}`}>
+          {caption.text}
+        </p>
+        {(clamped || more) && (
+          <button type="button" onClick={() => setMore((v) => !v)} className="mt-0.5 text-[13px] text-slate-400 underline underline-offset-2 hover:text-slate-200">
+            {more ? 'Mniej' : 'Więcej'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /** Znacznik szkicu: widoczny tylko w podglądzie `?szkice=1` (zrzuty dla agenta sprawdzającego). */
@@ -969,20 +1001,7 @@ export function AtlasApp() {
                 back
               );
             })()}
-            {stepCaption && (
-              // M9 S4: napis kroku w belce pod sceną (najwyżej 2 linie, reszta po „Więcej”), nad przełącznikiem momentu
-              <div className="absolute inset-x-0 bottom-16 z-20 flex justify-center px-4 pointer-events-none" aria-live="polite">
-                <div className="pointer-events-auto max-w-3xl rounded-xl bg-slate-950/85 px-4 py-2 text-center shadow-lg shadow-black/40">
-                  {stepCaption.title && <p className="font-display text-sm font-semibold text-slate-100">{stepCaption.title}</p>}
-                  <p className={`text-[15px] leading-snug text-slate-200 ${captionMore ? '' : 'line-clamp-2'}`}>{stepCaption.text}</p>
-                  {stepCaption.text.length > 140 && (
-                    <button type="button" onClick={() => setCaptionMore((v) => !v)} className="mt-0.5 text-[13px] text-slate-400 underline underline-offset-2 hover:text-slate-200">
-                      {captionMore ? 'Mniej' : 'Więcej'}
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
+            {stepCaption && <CaptionBelt caption={stepCaption} more={captionMore} setMore={setCaptionMore} />}
             <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
