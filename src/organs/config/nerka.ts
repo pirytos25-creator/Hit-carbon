@@ -195,6 +195,10 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
 
   const applyCut = () => stage.setCut(cutOn, cutN, cutC);
   let urTarget: [number, number, number] = [0, -0.06, 0];
+  // zbliżenie na miedniczkę i kielichy (quiz „Wskaż miedniczkę”): środek obrysu miedniczki na płaszczyźnie przekroju
+  let pelvisTarget: [number, number, number] = [-0.01, -0.005, pj.cut.z];
+  const pel = K.get('renal_pelvis')?.[0];
+  if (pel) { pel.geometry.computeBoundingBox(); const c = pel.geometry.boundingBox!.clone().applyMatrix4(pel.matrixWorld).getCenter(new THREE.Vector3()); pelvisTarget = [c.x, c.y, pj.cut.z]; }
   if (ur) { const bb = ur.geometry.boundingBox!.clone().applyMatrix4(ur.matrixWorld); const c = bb.getCenter(new THREE.Vector3()); urTarget = [c.x, c.y, c.z]; }
 
   return {
@@ -202,16 +206,16 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       przekroj: { az: 0, el: 4, dist: 0.62, target: [0, -0.008, 0] },
       tyl: { az: 180, el: 4, dist: 0.62, target: [0, -0.008, 0] },
       moczowod: { az: 12, el: 6, dist: 0.48, target: urTarget },
+      miedniczka: { az: 0, el: 2, dist: 0.3, target: pelvisTarget },
       nefron: { az: 8, el: 6, dist: 0.74, target: [NEPH_OFF.x - 0.005, -0.005, NEPH_OFF.z] },
     },
     applyFlags(f) {
       Object.assign(flags, f);
       for (const fl of flows) fl.p.mesh.visible = fl.on();
       uPeri.value = flags.peristalsis ? 1 : 0;
-      // quiz zaczyna się od pytania o kłębuszek: ujęcie nefronu i przyciemniona torebka
+      // quiz: przyciemniona torebka i kula wyboru kłębuszka na całą torebkę (ujęcia pytań: config.quizShots)
       uCapDim.value = flags.quiz ? 1 : 0;
       setGlomPickR(flags.quiz ? 0.0158 : 0.0092);
-      if (flags.quiz) stage.goShot('nefron');
     },
     setToggle(id, on) {
       if (id === 'cut') { cutOn = on; applyCut(); }
@@ -258,6 +262,7 @@ export const organ: OrganConfig = {
   steps: STEPS,
   exploreFlags: F({ blood: true, urine: true, nephronBlood: true, filter: true, reabsorb: true }),
   quizFlags: F({ quiz: true }),
+  quizShots: { 'nerka.quiz.klebuszek': 'nefron', 'nerka.quiz.miedniczka': 'miedniczka' },
   creditsPl: 'Model nerki: HuBMAP / NIH Visible Human (CC BY 4.0), HuBMAP CCF 3D Reference Object Library (Browne i in. 2020); zmiany: bryły domknięte, kolumny scalone z korą, moczowód skrócony. Nefron: schemat własny.',
   load,
 };
