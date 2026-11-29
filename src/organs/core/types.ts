@@ -74,6 +74,8 @@ export interface OrganConfig {
   steps: OrganStep[];
   exploreFlags: Record<string, boolean>;
   quizFlags: Record<string, boolean>;
+  /** ujęcie dla pytania quizu (ID pytania z lesson.quiz → ID ujęcia z OrganContent.shots); bez wpisu kamera zostaje */
+  quizShots?: Record<string, string>;
   /** S6: most do filmu (akt i sekunda od początku aktu), przycisk „Zobacz w filmie” w pasku gabloty */
   filmLink?: { actId: number; offsetSec?: number; labelPl: string };
   /** stopka licencji modelu */
