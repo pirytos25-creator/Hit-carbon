@@ -22,6 +22,8 @@ import { PERIOD_S, byDegree, dropDegree, dropDensity, isDropTrack, isPortalTrack
 
 /** Promień kropli (m): ok. 6 mm średnicy, żeby była widoczna w kadrze tułowia (powiększenie, chip „powiększone”). */
 const DROP_R = 0.0032;
+const MIN_DROP_PX = 7;
+const scl = new THREE.Vector3(1, 1, 1);
 /** Odstęp kropli na torze przy pełnej gęstości (m). */
 const SPACING = 0.011;
 /** Odstęp pasów wzoru w żyle wrotnej (m) i długość pasa (ułamek odstępu). */
@@ -176,6 +178,9 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
   const place = (state01: number) => {
     const density = dropDensity(state01);
     ctx.camera.getWorldPosition(camPos);
+    const cam = ctx.camera as THREE.PerspectiveCamera;
+    const fovHalf = ((cam.fov ?? 16) * Math.PI) / 360;
+    const viewH = (typeof window !== 'undefined' ? window.innerHeight : 900) * 0.8; // wysokość obszaru 3D w px (przybliżenie)
     group.updateWorldMatrix(true, false);
     const inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
     camPos.applyMatrix4(inv); // kamera w układzie grupy (tory są w układzie sceny odbiorcy)
@@ -195,10 +200,15 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
         toCam.addScaledVector(dir, -toCam.dot(dir));
         if (toCam.lengthSq() < 1e-12) toCam.set(0, 0, 1);
         toCam.normalize();
-        const r = t.radius[i0] + DROP_R * 0.9;
+        // M9: najmniejszy rozmiar kropli na ekranie ok. 7 px (jak migotanie w mięśniowym), żeby MAGAZYN był widoczny
+        // na ujęciu całego ciała; w zbliżeniu skala 1 (prawdziwy rozmiar „powiększony” z chipu)
+        const px = (2 * DROP_R * viewH) / (2 * Math.tan(fovHalf) * Math.max(0.05, camPos.distanceTo(p)));
+        const sc = Math.min(4, Math.max(1, MIN_DROP_PX / Math.max(0.1, px)));
+        const r = t.radius[i0] + DROP_R * 0.9 * sc;
         p.addScaledVector(toCam, r);
         q.setFromUnitVectors(up, dir); // kropla wydłużona wzdłuż przepływu
-        m4.compose(p, q, one);
+        scl.setScalar(sc);
+        m4.compose(p, q, scl);
         drops.setMatrixAt(k++, m4);
       }
     }

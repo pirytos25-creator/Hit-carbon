@@ -69,6 +69,7 @@ export class SignatureHost {
         paths: this.paths(inView),
         meshes: (id) => this.meshes(id),
         setStructureAlpha: (ids, alpha) => this.setStructureAlpha(ids, alpha),
+        setStructureScale: (ids, scale) => this.setStructureScale(ids, scale),
         quality,
         tier: tierParams(quality),
         look: 'atlas',
@@ -173,7 +174,42 @@ export class SignatureHost {
     }
   }
 
+  /** pierwotne pozycje wierzchołków skalowanych struktur: atrybut pozycji → (meshId → indeksy, pozycje, środek) */
+  private scaleBase = new Map<THREE.BufferAttribute, Map<string, { idx: number[]; orig: Float32Array; c: THREE.Vector3 }>>();
+
+  setStructureScale(meshIds: readonly string[], scale: number | null) {
+    for (const f of this.files) {
+      for (const meshId of meshIds) {
+        const id = f.byMesh.get(meshId);
+        if (!id) continue;
+        for (const m of f.meshes) {
+          const idAttr = m.geometry.getAttribute('_id'), P = m.geometry.getAttribute('position') as THREE.BufferAttribute;
+          if (!idAttr) continue;
+          const per = this.scaleBase.get(P) ?? new Map<string, { idx: number[]; orig: Float32Array; c: THREE.Vector3 }>();
+          this.scaleBase.set(P, per);
+          let b = per.get(meshId);
+          if (!b) {
+            const idx: number[] = [];
+            for (let i = 0; i < P.count; i++) if (Math.round(idAttr.getX(i)) === id) idx.push(i);
+            if (!idx.length) continue;
+            const orig = new Float32Array(idx.length * 3), c = new THREE.Vector3();
+            idx.forEach((i, k) => { orig[k * 3] = P.getX(i); orig[k * 3 + 1] = P.getY(i); orig[k * 3 + 2] = P.getZ(i); c.x += orig[k * 3]; c.y += orig[k * 3 + 1]; c.z += orig[k * 3 + 2]; });
+            c.divideScalar(idx.length);
+            b = { idx, orig, c };
+            per.set(meshId, b);
+          }
+          const s = scale ?? 1;
+          b.idx.forEach((i, k) => P.setXYZ(i, b!.c.x + (b!.orig[k * 3] - b!.c.x) * s, b!.c.y + (b!.orig[k * 3 + 1] - b!.c.y) * s, b!.c.z + (b!.orig[k * 3 + 2] - b!.c.z) * s));
+          P.needsUpdate = true;
+          if (scale === null) per.delete(meshId);
+        }
+      }
+    }
+  }
+
   private restoreAlpha() {
+    for (const [P, per] of this.scaleBase) { for (const b of per.values()) b.idx.forEach((i, k) => P.setXYZ(i, b.orig[k * 3], b.orig[k * 3 + 1], b.orig[k * 3 + 2])); P.needsUpdate = true; }
+    this.scaleBase.clear();
     for (const [f, base] of this.alphaBase) { for (const [id, a] of base) f.state.setAlpha(id, a); f.state.commit(); }
     this.alphaBase.clear();
   }

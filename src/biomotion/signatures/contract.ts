@@ -45,6 +45,11 @@ export interface Signature3DContext {
    * Opcjonalne: odbiorca bez tej funkcji (np. film) nie przyciemnia; wtyczka musi działać i bez niej.
    */
   setStructureAlpha?: (meshIds: readonly string[], alpha: number | null) => void;
+  /**
+   * Skala struktury odbiorcy wokół środka jej siatki (np. śledziona ×0,76 w sprincie); null = kształt odbiorcy.
+   * Opcjonalne (film i gablota nie skalują). Wołaj przy zmianie wartości, nie co klatkę.
+   */
+  setStructureScale?: (meshIds: readonly string[], scale: number | null) => void;
   /** poziom jakości z QualityManager i parametry modułu dla niego (gęstość cząstek, przezroczystość, LOD) */
   quality: QualityTier;
   tier: BioTierParams;
