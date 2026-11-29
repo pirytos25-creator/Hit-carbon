@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite';
+import { defineConfig, searchForWorkspaceRoot } from 'vite';
+import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -41,12 +42,19 @@ const localDraco = (): Plugin => {
   };
 };
 
+// Repozytorium nadrzędne, gdy config leży w .claude/worktrees/<nazwa>/ (tylko wtedy poszerzamy fs.allow).
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+const WORKTREE_PARENT = /[\\/]\.claude[\\/]worktrees[\\/][^\\/]+[\\/]?$/.test(HERE) ? fileURLToPath(new URL('../../..', import.meta.url)) : null;
+
 export default defineConfig({
   plugins: [atlasPublicFacts(), localDraco(), react(), tailwindcss()],
   server: {
     port: 5173,
     strictPort: true,
     host: '127.0.0.1',
+    // Worktree (.claude/worktrees/…) korzysta z node_modules repozytorium nadrzędnego: czcionki @fontsource dawały 403
+    // w trybie dev (zgłoszenie Wizualizatora). Dopuszczamy katalog repo nadrzędnego; build tego nie dotyczy.
+    fs: { allow: [searchForWorkspaceRoot(process.cwd()), ...(WORKTREE_PARENT ? [WORKTREE_PARENT] : [])] },
   },
   build: {
     target: 'es2022',

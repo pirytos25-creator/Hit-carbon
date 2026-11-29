@@ -328,27 +328,32 @@
    "labelPl": "Ciśnienie skurczowe",
    "unit": "mmHg",
    "referenceIds": [
-    "kenney_2022"
+    "openstax_ap2e_b0058a7"
    ],
    "evidenceLevel": "established_human",
-   "quote": null,
-   "locator": null,
+   "quote": "Accompanying this will be an increase in blood pressure from about 120/80 to 185/75. However, well-trained aerobic athletes can increase these values substantially. […] blood pressure increases from 120/80 at rest to 200/90 at maximum values",
+   "locator": "OS 2e (b0058a7), m46603, 20.4 Homeostatic Regulation of the Vascular System",
    "conversionNote": null,
    "protocolMismatch": "wysiłek maksymalny",
    "measuredAt": null,
    "tier": "primary",
-   "value": "ok. 200",
-   "notePl": "Ciśnienie rozkurczowe zmienia się niewiele albo lekko spada.",
+   "value": "ok. 185",
+   "notePl": "U zdrowego młodego dorosłego, który nie trenuje, przy wysiłku maksymalnym; u wytrenowanych sportowców wytrzymałościowych ok. 200. Ciśnienie rozkurczowe: z ok. 80 do ok. 75 (u wytrenowanych sportowców wytrzymałościowych do ok. 90).",
    "seeAlsoPlate": null,
-   "status": "unverifiable",
-   "provenance": null,
-   "accessMode": null,
-   "auto": [
-    "accessMode"
-   ],
-   "checkedBy": null,
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "auto": [],
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "krwionosny.metric.cisnienie_skurczowe"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
+   },
    "order": 5,
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: kenney_2022",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46603/index.cnxml"
   },
   {
    "id": "krwionosny.metric.cisnienie_skurczowe.rest",
@@ -357,25 +362,30 @@
    "labelPl": "Ciśnienie skurczowe",
    "unit": "mmHg",
    "referenceIds": [
-    "kenney_2022"
+    "openstax_ap2e_b0058a7"
    ],
    "evidenceLevel": "established_human",
-   "quote": null,
-   "locator": null,
+   "quote": "The systolic pressure is the higher value (typically around 120 mm Hg)",
+   "locator": "OS 2e (b0058a7), m46635, 20.2 Blood Flow, Blood Pressure, and Resistance",
    "conversionNote": null,
    "protocolMismatch": "wysiłek maksymalny",
    "measuredAt": null,
    "tier": "primary",
    "value": "ok. 120",
-   "status": "unverifiable",
+   "status": "checked_agent",
    "restStatusExplicit": true,
-   "provenance": null,
-   "accessMode": null,
-   "auto": [
-    "accessMode"
-   ],
-   "checkedBy": null,
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "auto": [],
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "krwionosny.metric.cisnienie_skurczowe.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
+   },
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: kenney_2022",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46635/index.cnxml"
   },
   {
    "id": "krwionosny.metric.pobor_tlenu_z_krwi_roznica_tetniczo_zylna",

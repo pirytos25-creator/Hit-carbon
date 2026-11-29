@@ -39,6 +39,12 @@ export interface Signature3DContext {
    * wtyczka czyta z nich geometrię (własna kopia, własny materiał) i ich nie modyfikuje.
    */
   meshes: (meshId: string) => THREE.Mesh[] | null;
+  /**
+   * Krycie struktur odbiorcy (meshId z bindings.json), np. ściany naczyń w zbliżeniu, żeby było widać cząstki w środku.
+   * alpha 0..1 = półprzezroczystość ditheringiem (Bayer, jak reszta atlasu), null = przywróć stan odbiorcy.
+   * Opcjonalne: odbiorca bez tej funkcji (np. film) nie przyciemnia; wtyczka musi działać i bez niej.
+   */
+  setStructureAlpha?: (meshIds: readonly string[], alpha: number | null) => void;
   /** poziom jakości z QualityManager i parametry modułu dla niego (gęstość cząstek, przezroczystość, LOD) */
   quality: QualityTier;
   tier: BioTierParams;
