@@ -9,6 +9,12 @@ import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { applyBioPbrSurface } from '../shaders/bioPbrTextures';
 import { ImpulseBeads } from '../biomotion/r3f/ImpulseBeads';
 import { FilmHudWindow } from '../biomotion/r3f/heroHud';
+import { FilmSignature } from '../biomotion/r3f/FilmSignature';
+import { BRAIN_FILM_FRAME, brainRegionMeshes } from './brainFilmFrame';
+
+/** ML (m), T1: OBSZAR w ujęciu act02-s1-motor-cortex (u 0–0,38): kora ruchowa rozjaśnia się raz, krople mleczanu (wtyczka mózgu) */
+const AREA_U: [number, number] = [0.0, 0.37];
+const AREA_RAMP: [number, number] = [0.04, 0.1];
 
 /** F3 (M7, T3): IMPULS w ujęciu act02-s2-nmj-recruitment (u aktu 0,38–0,72): pakiety w bursztynie na rurach nerwów */
 const IMPULSE_U: [number, number] = [0.38, 0.72];
@@ -41,15 +47,12 @@ export function Act02NeuralMobilization() {
           m.transparent = true;
           m.opacity = 0.55;
         }
-        if (o.name === 'Motor_Cortex') {
-          m.emissive.set('#22d3ee');
-          m.emissiveIntensity = 1.25;
-        }
         o.material = m;
       }
     });
     return c;
   }, [brainScene]);
+  const brainMeshes = useMemo(() => brainRegionMeshes(miniBrain), [miniBrain]);
 
   const nmjBouton = useMemo(() => {
     const c = synScene.clone(true);
@@ -121,6 +124,7 @@ export function Act02NeuralMobilization() {
       <group position={[-0.75, 0.72, 0]}>
         <group position={[0, 0.72, 0]} scale={0.55}>
           <primitive object={miniBrain} />
+          <FilmSignature system="mozg" frame={BRAIN_FILM_FRAME} state01={1} uRange={AREA_U} state01Ramp={AREA_RAMP} meshes={brainMeshes} />
         </group>
         <mesh position={[0, -0.35, 0]}>
           <cylinderGeometry args={[0.075, 0.068, 1.38, 16]} />
