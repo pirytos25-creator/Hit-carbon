@@ -772,13 +772,15 @@ export function AtlasApp() {
         {show3d && (
           // Widok 3D zajmuje scenę nad przełącznikiem momentu (S4/S5: moment steruje też widokiem 3D, więc musi być widoczny).
           <div
-            className={`absolute inset-x-0 top-0 z-30 bg-[var(--atlas-bg)] ${isCard ? 'bottom-0' : 'bottom-16'}`}
+            // M9 S10: tło przezroczyste – plansza 2D zostaje pod spodem, a widok 3D (Wizualizator) robi przenikanie 2D → 3D;
+            // ekrany wczytywania i braku widoku mają własne tło
+            className={`absolute inset-x-0 top-0 z-30 bg-transparent ${isCard ? 'bottom-0' : 'bottom-16'}`}
             role="dialog"
             aria-label={`Widok 3D: ${content.titlePl}`}
           >
             {(() => {
               const unavailable = (
-                <div className="h-full flex flex-col items-center justify-center gap-3 text-slate-300">
+                <div className="h-full bg-[var(--atlas-bg)] flex flex-col items-center justify-center gap-3 text-slate-300">
                   <p>Widok 3D nie jest jeszcze dostępny w tej wersji.</p>
                   <button type="button" onClick={() => setShow3d(false)} className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm hover:bg-slate-700">
                     Wróć do planszy
@@ -787,7 +789,7 @@ export function AtlasApp() {
               );
               return Atlas3DView ? (
                 <View3DBoundary fallback={unavailable}>
-                  <Suspense fallback={<p className="h-full flex items-center justify-center text-slate-400">Wczytywanie widoku 3D…</p>}>
+                  <Suspense fallback={<p className="h-full flex items-center justify-center bg-[var(--atlas-bg)] text-slate-400">Wczytywanie widoku 3D…</p>}>
                     <Atlas3DView
                       system={systemId}
                       state={shownState}
