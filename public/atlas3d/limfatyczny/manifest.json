@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "plate": "limfatyczny",
+ "units": "m",
+ "card": false,
+ "frame": "Z-Anatomy (przód −Y, prawa strona ciała −X, Z w górę); w glTF/three: (x, z, −y)",
+ "files": [
+  {
+   "path": "_shared/za_skeleton.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 1595376,
+   "tris": 257237,
+   "layers": [
+    {
+     "layer": "bone",
+     "structures": 277,
+     "tris": 220841
+    },
+    {
+     "layer": "silhouette",
+     "structures": 1,
+     "tris": 36396
+    }
+   ],
+   "shared": true
+  },
+  {
+   "path": "hra_body.glb",
+   "license": "CC-BY-4.0",
+   "attribution": "HuBMAP Human Reference Atlas 3D (CC BY 4.0; NIH Visible Human / Indiana University). Dopasowanie: atlas_lib.align_hubmap. https://humanatlas.io",
+   "credits": [],
+   "frame": "body",
+   "bytes": 468828,
+   "tris": 69094,
+   "layers": [
+    {
+     "layer": "active|lymph|muscle|a100",
+     "structures": 2,
+     "tris": 8680
+    },
+    {
+     "layer": "ln_capsule|-|bone|a100",
+     "structures": 1,
+     "tris": 9442
+    },
+    {
+     "layer": "ln_layer|lymph|bone|a100",
+     "structures": 2,
+     "tris": 7318
+    },
+    {
+     "layer": "ln_layer|lymph|muscle|a100",
+     "structures": 1,
+     "tris": 43654
+    }
+   ]
+  },
+  {
+   "path": "za_body.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 833440,
+   "tris": 131746,
+   "layers": [
+    {
+     "layer": "active|artery|muscle|a100",
+     "structures": 4,
+     "tris": 468
+    },
+    {
+     "layer": "active|lymph|muscle|a100",
+     "structures": 159,
+     "tris": 113682
+    },
+    {
+     "layer": "active|vein|muscle|a100",
+     "structures": 11,
+     "tris": 1620
+    },
+    {
+     "layer": "ln_layer|lymph|muscle|a100",
+     "structures": 4,
+     "tris": 15976
+    }
+   ]
+  }
+ ],
+ "views": {
+  "front": {
+   "camera": {
+    "direction": "front",
+    "center": [
+     0,
+     -0.00359,
+     0.85701
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 1.80319
+   },
+   "frame": "body",
+   "resolution": [
+    1000,
+    1800
+   ]
+  },
+  "detail": {
+   "camera": {
+    "direction": "front",
+    "center": [
+     3,
+     0,
+     0
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 0.02152
+   },
+   "frame": "body",
+   "resolution": [
+    1000,
+    1800
+   ]
+  }
+ },
+ "roles": [
+  "active",
+  "context_bone",
+  "context_bone_ghost",
+  "context_skin",
+  "ln_capsule",
+  "ln_layer"
+ ],
+ "budget": {
+  "note": "model §3.2; „ciało” = pliki ładowane od razu, „całość” = z zbliżeniami (ładowane leniwie)",
+  "body": {
+   "bytes": 2897644,
+   "tris": 458077,
+   "calls": 10
+  },
+  "all": {
+   "bytes": 2897644,
+   "tris": 458077,
+   "calls": 10
+  },
+  "desktop": {
+   "bytes": 20000000,
+   "tris": 1500000,
+   "calls": 200
+  },
+  "phone": {
+   "bytes": 6000000,
+   "tris": 400000,
+   "calls": 50
+  },
+  "okDesktop": true,
+  "okPhone": false
+ },
+ "generatedBy": "blender/atlas/atlas_export_glb.py + scripts/atlas3d_pack.mjs"
+}

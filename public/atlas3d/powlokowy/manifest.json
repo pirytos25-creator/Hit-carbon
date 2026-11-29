@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "plate": "powlokowy",
+ "units": "m",
+ "card": false,
+ "frame": "Z-Anatomy (przód −Y, prawa strona ciała −X, Z w górę); w glTF/three: (x, z, −y)",
+ "files": [
+  {
+   "path": "_shared/za_muscles.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 2044460,
+   "tris": 324129,
+   "layers": [
+    {
+     "layer": "muscle",
+     "structures": 504,
+     "tris": 324129
+    }
+   ],
+   "shared": true
+  },
+  {
+   "path": "_shared/za_skeleton.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 1595376,
+   "tris": 257237,
+   "layers": [
+    {
+     "layer": "bone",
+     "structures": 277,
+     "tris": 220841
+    },
+    {
+     "layer": "silhouette",
+     "structures": 1,
+     "tris": 36396
+    }
+   ],
+   "shared": true
+  },
+  {
+   "path": "za_body.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 149696,
+   "tris": 21864,
+   "layers": [
+    {
+     "layer": "active|vein|muscle|a100",
+     "structures": 40,
+     "tris": 21864
+    }
+   ]
+  },
+  {
+   "path": "za_staging.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "staging",
+   "bytes": 395820,
+   "tris": 80988,
+   "layers": [
+    {
+     "layer": "active|artery|muscle|a100",
+     "structures": 26,
+     "tris": 6336
+    },
+    {
+     "layer": "active|vein|muscle|a100",
+     "structures": 24,
+     "tris": 5376
+    },
+    {
+     "layer": "fixed|-|bone|a100",
+     "structures": 21,
+     "tris": 69276
+    }
+   ]
+  }
+ ],
+ "views": {
+  "front": {
+   "camera": {
+    "direction": "front",
+    "center": [
+     0,
+     -0.00359,
+     0.85701
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 1.80319
+   },
+   "frame": "body",
+   "resolution": [
+    1000,
+    1800
+   ]
+  },
+  "back": {
+   "camera": {
+    "direction": "back",
+    "center": [
+     0,
+     -0.00359,
+     0.85701
+    ],
+    "right": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 1.80319
+   },
+   "frame": "body",
+   "resolution": [
+    1000,
+    1800
+   ]
+  },
+  "detail": {
+   "camera": {
+    "direction": [
+     0,
+     -0.9219821095466614,
+     0.3872324824333191
+    ],
+    "center": [
+     30,
+     0.1,
+     -0.47
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0.387232,
+     0.921982
+    ],
+    "orthoScale": 1.82
+   },
+   "frame": "staging",
+   "resolution": [
+    1000,
+    1800
+   ]
+  }
+ },
+ "roles": [
+  "active",
+  "context_bone",
+  "fixed",
+  "skin_layer"
+ ],
+ "budget": {
+  "note": "model §3.2; „ciało” = pliki ładowane od razu, „całość” = z zbliżeniami (ładowane leniwie)",
+  "body": {
+   "bytes": 3789532,
+   "tris": 603230,
+   "calls": 4
+  },
+  "all": {
+   "bytes": 4185352,
+   "tris": 684218,
+   "calls": 7
+  },
+  "desktop": {
+   "bytes": 20000000,
+   "tris": 1500000,
+   "calls": 200
+  },
+  "phone": {
+   "bytes": 6000000,
+   "tris": 400000,
+   "calls": 50
+  },
+  "okDesktop": true,
+  "okPhone": false
+ },
+ "generatedBy": "blender/atlas/atlas_export_glb.py + scripts/atlas3d_pack.mjs"
+}

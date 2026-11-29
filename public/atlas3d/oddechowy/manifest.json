@@ -1,0 +1,196 @@
+{
+ "schemaVersion": 1,
+ "plate": "oddechowy",
+ "units": "m",
+ "card": false,
+ "frame": "Z-Anatomy (przód −Y, prawa strona ciała −X, Z w górę); w glTF/three: (x, z, −y)",
+ "files": [
+  {
+   "path": "_shared/za_muscles.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 2044460,
+   "tris": 324129,
+   "layers": [
+    {
+     "layer": "muscle",
+     "structures": 504,
+     "tris": 324129
+    }
+   ],
+   "shared": true
+  },
+  {
+   "path": "_shared/za_skeleton.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 1595376,
+   "tris": 257237,
+   "layers": [
+    {
+     "layer": "bone",
+     "structures": 277,
+     "tris": 220841
+    },
+    {
+     "layer": "silhouette",
+     "structures": 1,
+     "tris": 36396
+    }
+   ],
+   "shared": true
+  },
+  {
+   "path": "hra_body.glb",
+   "license": "CC-BY-4.0",
+   "attribution": "HuBMAP Human Reference Atlas 3D (CC BY 4.0; NIH Visible Human / Indiana University). Dopasowanie: atlas_lib.align_hubmap. https://humanatlas.io",
+   "credits": [],
+   "frame": "body",
+   "bytes": 2878424,
+   "tris": 268616,
+   "layers": [
+    {
+     "layer": "active|resp|bone|a100",
+     "structures": 45,
+     "tris": 268616
+    }
+   ]
+  },
+  {
+   "path": "za_body.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 269184,
+   "tris": 42144,
+   "layers": [
+    {
+     "layer": "context_skin|-|bone|a100",
+     "structures": 5,
+     "tris": 42144
+    }
+   ]
+  },
+  {
+   "path": "za_staging.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "staging",
+   "bytes": 255260,
+   "tris": 38488,
+   "layers": [
+    {
+     "layer": "active|artery|muscle|a100",
+     "structures": 21,
+     "tris": 11592
+    },
+    {
+     "layer": "active|resp|bone|a100",
+     "structures": 1,
+     "tris": 15808
+    },
+    {
+     "layer": "active|resp|muscle|a100",
+     "structures": 1,
+     "tris": 72
+    },
+    {
+     "layer": "active|vein|muscle|a100",
+     "structures": 20,
+     "tris": 11016
+    }
+   ]
+  }
+ ],
+ "views": {
+  "front": {
+   "camera": {
+    "direction": "front",
+    "center": [
+     0,
+     0,
+     1.285
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 0.56
+   },
+   "frame": "body",
+   "resolution": [
+    1150,
+    1600
+   ]
+  },
+  "detail": {
+   "camera": {
+    "direction": "front",
+    "center": [
+     20,
+     0,
+     0.234
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 1.408
+   },
+   "frame": "staging",
+   "resolution": [
+    1150,
+    1600
+   ]
+  }
+ },
+ "roles": [
+  "active",
+  "context_bone",
+  "context_skin"
+ ],
+ "budget": {
+  "note": "model §3.2; „ciało” = pliki ładowane od razu, „całość” = z zbliżeniami (ładowane leniwie)",
+  "body": {
+   "bytes": 6787444,
+   "tris": 892126,
+   "calls": 5
+  },
+  "all": {
+   "bytes": 7042704,
+   "tris": 930614,
+   "calls": 9
+  },
+  "desktop": {
+   "bytes": 20000000,
+   "tris": 1500000,
+   "calls": 200
+  },
+  "phone": {
+   "bytes": 6000000,
+   "tris": 400000,
+   "calls": 50
+  },
+  "okDesktop": true,
+  "okPhone": false
+ },
+ "generatedBy": "blender/atlas/atlas_export_glb.py + scripts/atlas3d_pack.mjs"
+}

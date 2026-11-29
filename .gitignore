@@ -18,9 +18,6 @@ prototypes/atlas3d/_assets/
 # eksport 3D atlasu: pliki surowe (przed kompresją)
 .atlas3d_build/
 
-# atlas 3D: modele i manifest powstają przy eksporcie (npm run atlas:export3d), w Gicie tylko bindings.json
-public/atlas3d/**/*.glb
-public/atlas3d/**/manifest.json
-public/atlas3d/**/anchors3d.json
-public/atlas3d/**/flows3d.json
-public/atlas3d/_shared/
+# atlas 3D: modele, manifesty i tory powstają przy eksporcie (npm run atlas:export3d).
+# Od 2026-11-29 są w Gicie, bo GitHub Pages buduje stronę z repozytorium (bez nich atlas 3D i gabloty nie działały online).
+# Po każdym nowym eksporcie trzeba je zatwierdzić razem z kodem.

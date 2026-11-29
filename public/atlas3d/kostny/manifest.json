@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "plate": "kostny",
+ "units": "m",
+ "card": false,
+ "frame": "Z-Anatomy (przód −Y, prawa strona ciała −X, Z w górę); w glTF/three: (x, z, −y)",
+ "files": [
+  {
+   "path": "_shared/za_skeleton.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 1595376,
+   "tris": 257237,
+   "layers": [
+    {
+     "layer": "bone",
+     "structures": 277,
+     "tris": 220841
+    },
+    {
+     "layer": "silhouette",
+     "structures": 1,
+     "tris": 36396
+    }
+   ],
+   "shared": true
+  },
+  {
+   "path": "za_body.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [],
+   "frame": "body",
+   "bytes": 366520,
+   "tris": 56597,
+   "layers": [
+    {
+     "layer": "active|bone|bone|a100",
+     "structures": 29,
+     "tris": 50056
+    },
+    {
+     "layer": "section|cortex|bone|a100",
+     "structures": 1,
+     "tris": 3180
+    },
+    {
+     "layer": "section|edge|bone|a100",
+     "structures": 1,
+     "tris": 1944
+    },
+    {
+     "layer": "section|marrow|bone|a100",
+     "structures": 1,
+     "tris": 200
+    },
+    {
+     "layer": "section|spongy|bone|a100",
+     "structures": 1,
+     "tris": 241
+    },
+    {
+     "layer": "section|trab|bone|a100",
+     "structures": 3,
+     "tris": 976
+    }
+   ]
+  }
+ ],
+ "views": {
+  "front": {
+   "camera": {
+    "direction": "front",
+    "center": [
+     0,
+     -0.00359,
+     0.85701
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 1.80319
+   },
+   "frame": "body",
+   "resolution": [
+    1000,
+    1800
+   ]
+  },
+  "side": {
+   "camera": {
+    "direction": "right",
+    "center": [
+     0,
+     -0.00359,
+     0.85701
+    ],
+    "right": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 1.80319
+   },
+   "frame": "body",
+   "resolution": [
+    1000,
+    1800
+   ]
+  },
+  "detail": {
+   "camera": {
+    "direction": [
+     -0.17293892800807953,
+     -0.9848983287811279,
+     0.00820153672248125
+    ],
+    "center": [
+     -0.08174,
+     0.00486,
+     0.77331
+    ],
+    "right": [
+     0.984932,
+     -0.172945,
+     0
+    ],
+    "up": [
+     0.001418,
+     0.008078,
+     0.999966
+    ],
+    "orthoScale": 0.265
+   },
+   "frame": "body",
+   "resolution": [
+    1000,
+    1800
+   ]
+  }
+ },
+ "roles": [
+  "active",
+  "context_bone",
+  "context_skin",
+  "section"
+ ],
+ "budget": {
+  "note": "model §3.2; „ciało” = pliki ładowane od razu, „całość” = z zbliżeniami (ładowane leniwie)",
+  "body": {
+   "bytes": 1961896,
+   "tris": 313834,
+   "calls": 8
+  },
+  "all": {
+   "bytes": 1961896,
+   "tris": 313834,
+   "calls": 8
+  },
+  "desktop": {
+   "bytes": 20000000,
+   "tris": 1500000,
+   "calls": 200
+  },
+  "phone": {
+   "bytes": 6000000,
+   "tris": 400000,
+   "calls": 50
+  },
+  "okDesktop": true,
+  "okPhone": true
+ },
+ "generatedBy": "blender/atlas/atlas_export_glb.py + scripts/atlas3d_pack.mjs"
+}

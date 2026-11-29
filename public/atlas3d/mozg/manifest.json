@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "plate": "mozg",
+ "units": "m",
+ "card": false,
+ "frame": "Z-Anatomy (przód −Y, prawa strona ciała −X, Z w górę); w glTF/three: (x, z, −y)",
+ "files": [
+  {
+   "path": "za_body.glb",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0, z BodyParts3D). Utwór zależny: decymacja, scalenie siatek, rury z krzywych. https://www.z-anatomy.com",
+   "credits": [
+    "Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0"
+   ],
+   "frame": "body",
+   "bytes": 2775204,
+   "tris": 429635,
+   "layers": [
+    {
+     "layer": "active|brain|bone|a100",
+     "structures": 82,
+     "tris": 155575
+    },
+    {
+     "layer": "context_bone|-|bone|a100",
+     "structures": 178,
+     "tris": 274060
+    }
+   ]
+  }
+ ],
+ "views": {
+  "side": {
+   "camera": {
+    "direction": "side",
+    "center": [
+     0,
+     0.00878,
+     1.61922
+    ],
+    "right": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 0.18612
+   },
+   "frame": "body",
+   "resolution": [
+    1200,
+    1100
+   ]
+  },
+  "detail": {
+   "camera": {
+    "direction": "side",
+    "center": [
+     0,
+     0.00878,
+     1.61922
+    ],
+    "right": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "orthoScale": 0.18612
+   },
+   "frame": "body",
+   "resolution": [
+    1200,
+    1100
+   ]
+  }
+ },
+ "roles": [
+  "active",
+  "context_bone"
+ ],
+ "budget": {
+  "note": "model §3.2; „ciało” = pliki ładowane od razu, „całość” = z zbliżeniami (ładowane leniwie)",
+  "body": {
+   "bytes": 2775204,
+   "tris": 429635,
+   "calls": 2
+  },
+  "all": {
+   "bytes": 2775204,
+   "tris": 429635,
+   "calls": 2
+  },
+  "desktop": {
+   "bytes": 20000000,
+   "tris": 1500000,
+   "calls": 200
+  },
+  "phone": {
+   "bytes": 6000000,
+   "tris": 400000,
+   "calls": 50
+  },
+  "okDesktop": true,
+  "okPhone": false
+ },
+ "generatedBy": "blender/atlas/atlas_export_glb.py + scripts/atlas3d_pack.mjs"
+}
