@@ -6,6 +6,7 @@ import { MODEL_PATHS } from '../core/AssetManager';
 import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { MoleculeSwarm } from './MolecularSimulation';
 import { applyBioPbrSurface } from '../shaders/bioPbrTextures';
+import { createAct4Signatures, splitFascicles } from './act04Signatures';
 
 /**
  * Akt IV — Mięśnie: biologiczne silniki wieloskalowe:
@@ -18,8 +19,9 @@ export function Act04MuscleEngines() {
   const sarcomerePaused = useBiogenesisStore((s) => s.sarcomerePaused);
   const sarcomereStage = useBiogenesisStore((s) => s.sarcomereStage);
 
-  const cloned = useMemo(() => {
+  const { cloned, fascicles } = useMemo(() => {
     const c = scene.clone(true);
+    const fasc = splitFascicles(c); // F5 (T3): pęczki osobno, przed nadaniem materiałów (każdy pęczek ma własny)
     c.traverse((obj) => {
       if (obj instanceof THREE.Mesh && obj.material) {
         const mat = (obj.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
@@ -31,8 +33,14 @@ export function Act04MuscleEngines() {
         obj.material = mat;
       }
     });
-    return c;
+    return { cloned: c, fascicles: fasc };
   }, [scene]);
+  // F5 (M7_WPIECIE_DO_FILMU, T3): PRACA w ujęciu s1 – pęczki I, IIa, IIx migoczą według rekrutacji (moment sprintu)
+  const act4Sig = useMemo(() => createAct4Signatures(fascicles), [fascicles]);
+  useEffect(() => () => {
+    act4Sig.dispose();
+    for (const f of fascicles) if (f.mesh.name.match(/_\d+$/)) f.mesh.geometry.dispose();
+  }, [act4Sig, fascicles]);
 
   const parts = useMemo(() => {
     const zLeft = cloned.getObjectByName('Z_Disc_Left_Pivot') ?? null;
@@ -58,7 +66,9 @@ export function Act04MuscleEngines() {
     };
   }, [cloned]);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
+    const store = useBiogenesisStore.getState();
+    act4Sig.update(liveSimulationRef.actProgress, store.started && store.isPlaying ? Math.min(0.05, delta) * store.playbackSpeed : 0);
     const org = liveSimulationRef.organism;
     const phase = sarcomerePaused
       ? (sarcomereStage + 0.35) / 4.0
