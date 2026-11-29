@@ -394,8 +394,11 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
     const out: Record<string, { key: string; kind: AtlasFlowKind; label?: string; pts: [number, number][] }[]> = {};
     // Kontrakt wyróżnika §6: na planszy z wyróżnikiem strzałki i kreski są tylko w legendzie; tory (signature.flows)
     // rysuje sam wyróżnik (SignatureProps2D). Bez komponentu wyróżnika strzałki zostają jak dotąd.
-    if (content.signature && signatureComponent(content.id)) return out;
+    // M7 W8: w Rozszerzonym wyróżnik może zostawić wybrane rodzaje torów planszy (limfatyczny: limfa)
+    const keepKinds = content.signature && signatureComponent(content.id) ? (extended ? content.signature.keepFlowKindsExtended ?? [] : []) : null;
+    if (keepKinds && !keepKinds.length) return out;
     for (const f of content.flows ?? []) {
+      if (keepKinds && !keepKinds.includes(f.kind)) continue;
       if (f.states && !f.states.includes(state)) continue;
       (out[f.view] ??= []).push({ key: `px-${f.view}-${f.labelPl ?? ''}-${f.points[0]}`, kind: f.kind, label: f.labelPl, pts: f.points });
     }
@@ -403,6 +406,7 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
       if (f.states && !f.states.includes(state)) continue;
       // M6 (propozycja krwionośnego): tor wyróżnika to dane jego animacji, nigdy strzałka – także gdy komponentu 2D jeszcze nie ma
       if (content.signature?.flows.includes(f.id)) continue;
+      if (keepKinds && !keepKinds.includes(f.kind)) continue;
       for (const view of views) {
         const cam = anchors.views[view]?.camera;
         if (!cam || (f.views && !f.views.includes(view))) continue;
@@ -415,7 +419,7 @@ export function AtlasPlate({ content, anchors, state, baseUrl, onlyViews, fitHei
       }
     }
     return out;
-  }, [content.id, content.signature, content.flows, flows3d, views, anchors, state]);
+  }, [content.id, content.signature, content.flows, flows3d, views, anchors, state, extended]);
 
   // Tekst na kolorze układu (numery pinezek): kontrast ≥ 4,5:1 (palette.json onColor).
   const onColor = systemOfPlate(content.id)?.onColor ?? '#0b1020';

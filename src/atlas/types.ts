@@ -256,6 +256,11 @@ export interface AtlasSignature {
    */
   chips: ('powiększone' | 'ilustracja' | 'ruch poglądowy' | 'schemat · bez skali' | 'przerwa umowna' | `zwolnione ×${number}`)[];
   acts: number[];
+  /**
+   * M7 W8: rodzaje torów planszy (nie z `flows` wyróżnika), które w poziomie Rozszerzonym zostają jako strzałki
+   * mimo działającego wyróżnika (limfatyczny: tory limfy). W Podstawowym strzałek nie ma (kontrakt §6).
+   */
+  keepFlowKindsExtended?: AtlasFlowKind[];
 }
 
 /** Hasło podstawy programowej (liceum, biologia) z dosłownym cytatem. */

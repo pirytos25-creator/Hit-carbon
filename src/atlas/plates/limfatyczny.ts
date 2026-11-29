@@ -35,7 +35,9 @@ export const LIMFATYCZNY: AtlasPlateLayout = {
       { symbol: "glow", labelPl: "śledziona: mniejsza po wysiłku" }
     ],
     chips: ["powiększone"],
-    acts: [7]
+    acts: [7],
+    // W8 (Dyrygent): w Rozszerzonym tory limfy zostają jako strzałki obok PATROLU
+    keepFlowKindsExtended: ["lymph"]
   },
   scaleFreeViews: ["detail"],
   views: [
