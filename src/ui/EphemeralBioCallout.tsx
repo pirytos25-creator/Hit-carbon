@@ -96,6 +96,7 @@ export function EphemeralBioCallout() {
   const actProgress = useBiogenesisStore((s) => s.actProgress);
   const segId = useBiogenesisStore((s) => s.activeNarrationSegmentId);
   const organism = useBiogenesisStore((s) => s.organism);
+  const signatureHud = useBiogenesisStore((s) => s.signatureHud);
 
   if (mode !== 'cinematic') return null;
 
@@ -103,7 +104,7 @@ export function EphemeralBioCallout() {
   const isTimeLapse =
     (currentActId === 10 && actProgress >= 0.45) || currentActId === 12;
 
-  if (!callout && !isTimeLapse) return null;
+  if (!callout && !isTimeLapse && !signatureHud) return null;
 
   return (
     <div className="pointer-events-none fixed top-14 right-4 z-25 flex flex-col items-end gap-1.5">
@@ -118,7 +119,19 @@ export function EphemeralBioCallout() {
         </div>
       )}
 
-      {callout && (
+      {signatureHud && (
+        // M7 F0 (zasada 3.2): w czasie wstawki wyróżnika chip pokazuje licznik z faktu zamiast odczytu silnika filmu
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/65 backdrop-blur-md border border-cyan-400/25 shadow-lg">
+          <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+          <div className="text-right leading-tight">
+            <div className="text-[10px] font-semibold text-cyan-200 uppercase tracking-wider">{signatureHud.label}</div>
+            <div className="text-[11px] font-mono-tech text-slate-200">{signatureHud.value}</div>
+            {signatureHud.note && <div className="text-[10px] text-amber-200/90">W badaniu: {signatureHud.note}</div>}
+          </div>
+        </div>
+      )}
+
+      {callout && !signatureHud && (
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/65 backdrop-blur-md border border-cyan-400/25 shadow-lg transition-opacity duration-300">
           <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
           <div className="text-right leading-tight">
