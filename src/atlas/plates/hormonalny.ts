@@ -146,5 +146,29 @@ export const HORMONALNY: AtlasPlateLayout = {
       tier: "secondary"
     }
   ],
+  // Wyróżnik M7 (docs/atlas_rezyser/M7_SPECYFIKACJE_WYROZNIKOW.md W9, §13): src/atlas/signatures/hormonalny.tsx (2D),
+  // src/biomotion/signatures/hormonalny.ts (3D), reguła src/biomotion/signatures/hormonalny_rules.ts.
+  signature: {
+    id: "NADAWCA_ODBIORCA",
+    namePl: "Nadawca i odbiorca",
+    variable: {
+      kind: "metric", // gęstość kropli z faktu adrenaliny (1× → ponad 12×), ograniczona do stopnia 3 → chip „ilustracja”
+      factIds: [
+        "hormonalny.metric.adrenalina_we_krwi",
+        "hormonalny.metric.adrenalina_we_krwi.rest",
+        "hormonalny.metric.glukoza_wypuszczana_do_krwi_glownie_z_watroby",
+      ],
+      labelPl: "ile adrenaliny płynie z krwią i kto ją odbiera",
+    },
+    flows: ["adrenalina_nadnercze_prawe", "adrenalina_nadnercze_lewe", "hormony_do_miesni", "hormony_do_watroby"],
+    anchors: ["adrenal", "ivc", "liver", "pancreas"],
+    legend: [
+      { symbol: "particle", labelPl: "kropla hormonu: adrenalina płynie z krwią (powiększona)" },
+      { symbol: "glow", labelPl: "narząd, który odbiera sygnał" },
+      { symbol: "counter", labelPl: "ile razy więcej adrenaliny we krwi" },
+    ],
+    chips: ["powiększone", "ilustracja"],
+    acts: [2, 7, 8],
+  },
   creditsPl: "Modele: Z-Anatomy (gruczoły dokrewne, naczynia jako krzywe, szkielet; CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP), oraz HuBMAP Human Reference Atlas, VH Male (nerki; CC BY 4.0). Podział nadnercza na korę i rdzeń: schemat BIOGENESIS. Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."
 };
