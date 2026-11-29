@@ -35,6 +35,14 @@ const tunnelHero = (pos: THREE.Vector3, _look: THREE.Vector3, tangent: THREE.Vec
   erythrocyteCameraTarget.lookAt.copy(pos).addScaledVector(tangent, 1.35);
 };
 import { applyBioPbrSurface } from '../shaders/bioPbrTextures';
+import { FilmSignature } from '../biomotion/r3f/FilmSignature';
+
+/**
+ * F1 (M7_WPIECIE_DO_FILMU): rama ciała Z-Anatomy → scena aktu 3. Płuca filmu: HuBMAP (H) przesunięte o ANCHOR_OFFSET (A)
+ * i ×4,2 (gen_02_cardiopulmonary.py), grupa sceny ×2,1; atlas: ZA = T + s·H (atlas_lib.HUBMAP_ALIGN). W three (Y w górę):
+ * scena = (8,82 / s) · ciało + 8,82 · Yup(A − T / s), s = 0,98636, T = (0,00248; −0,00142; 0,80971), A = (−0,015; 0,032; −0,478).
+ */
+const LUNG_FRAME = new THREE.Matrix4().makeTranslation(-0.15447, -11.4565, -0.29494).multiply(new THREE.Matrix4().makeScale(8.942, 8.942, 8.942));
 
 export const BLOODSTREAM_STAGE_OFFSET = new THREE.Vector3(0, -24, 0);
 
@@ -205,6 +213,8 @@ export function Act03Cardiopulmonary() {
         <group scale={2.1} position={[0, 0.0, 0]}>
           <primitive object={clonedCardio} />
         </group>
+        {/* F1: OBJĘTOŚĆ (wyróżnik oddechowego) – powietrze w tchawicy i oskrzelach w tempie oddechu z faktu, przelot kamery w s3 */}
+        <FilmSignature system="oddechowy" frame={LUNG_FRAME} state01={1} uRange={[0.33, 0.45]} />
 
         {/* Passive thermal Brownian O2 & CO2 gas diffusion at offset Hero Alveolar Cluster (X = +2.48 after 2.1x scale) */}
         <MoleculeSwarm
