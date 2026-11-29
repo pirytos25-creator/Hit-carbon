@@ -80,7 +80,10 @@ function Cabinet({ cfg, organ, state, level, onClose, onReady }: OrganViewProps 
   const factById = useMemo(() => new Map<string, OrganPanelItem>([...panel.parts, ...panel.functions].map((f) => [f.id, f])), [panel]);
   const partsByKey = useMemo(() => {
     const m = new Map<string, OrganPanelItem[]>();
-    for (const f of panel.parts) { const k = f.part ? cfg.sceneKeyOfPanelPart(f.part) : null; if (k) m.set(k, [...(m.get(k) ?? []), f]); }
+    for (const f of panel.parts) {
+      const k = f.part ? cfg.sceneKeyOfPanelPart(f.part) : null;
+      for (const key of k === null ? [] : typeof k === 'string' ? [k] : k) m.set(key, [...(m.get(key) ?? []), f]);
+    }
     return m;
   }, [panel, cfg]);
 

@@ -8,12 +8,14 @@
  * Zbliżenie (kamera bliżej niż CLOSE_M od toru): strumień na tym torze gaśnie, a w jego miejscu płyną KRWINKI 3D
  *   (profil Evansa–Funga, średnica ok. 6,6 mm: powiększone ok. 900×, chip „powiększone”), na odcinku ±0,25 m wokół
  *   kamery. Low: pula 500, High: 4000, w torze najbliższym kamerze; gęstość widocznych 1× / 2× / 4× wg stopnia; prędkość z przekroju (v ~ 1/r²).
- *   Ścianę naczynia w zbliżeniu dithernuje odbiorca (stan struktury: alfa < 1); siatki do tego: ROZDZIAL_WALLS.
+ *   Ściany naczyń z ROZDZIAL_WALLS (tory w zbliżeniu) wtyczka przyciemnia u odbiorcy przez ctx.setStructureAlpha
+ *   (dithering Bayera, alfa WALL_ALPHA), raz przy wejściu w zbliżenie i z powrotem (null) przy wyjściu i dispose.
+ *   Odbiorca bez tej funkcji (film, gablota) nie przyciemnia: wtyczka działa dalej, krwinki są wtedy tylko przed ścianą.
  * Zmienna (test zmiennej): stopień przepływu na torze → tempo i jasność wzoru (i gęstość krwinek). Nic więcej się
  * nie zmienia. Pauza / prefers-reduced-motion: stopklatka (faza stoi, stopień widać po jasności i długości pasa).
  */
 import * as THREE from 'three';
-import type { CreateSignature3D, Signature3DFrame, Signature3DHandle, SignaturePath } from './contract';
+import type { CreateSignature3D, Signature3DContext, Signature3DFrame, Signature3DHandle, SignaturePath } from './contract';
 import { FlowPath } from '../particles/FlowPath';
 import { FlowParticles } from '../particles/FlowParticles';
 import { createErythrocyteGeometry } from '../particles/shapes';
@@ -25,6 +27,8 @@ const WAVE_M = 0.12;
 const CLOSE_M = 0.45;
 const CLOSE_SPAN_M = 0.25;
 const CELL_RADIUS_M = 0.0033;
+/** Krycie ściany naczynia w zbliżeniu (dithering odbiorcy): krwinki w środku widać, a ściana zostaje czytelna. */
+const WALL_ALPHA = 0.4;
 
 /** Siatki ścian naczyń (meshId z bindings.json) na torach: odbiorca dithernuje je w zbliżeniu, żeby krwinki były widać. */
 export const ROZDZIAL_WALLS: Record<string, string[]> = {
@@ -213,6 +217,21 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   // Gęstość 1×/2×/4×: instancja i jest widoczna, gdy keep[i] < gęstość (rozproszenie złotym podziałem, bez skupisk).
   const keep = Float32Array.from({ length: pool }, (_, i) => (i * 0.6180339887) % 1);
   const tmpM = new THREE.Matrix4();
+  // Pole kontraktu §4 (opcjonalne, od b282cc3 Wizualizatora); typ lokalny, żeby wtyczka działała też ze starszym kontraktem.
+  const setAlpha = (ctx as Signature3DContext & {
+    setStructureAlpha?: (meshIds: readonly string[], alpha: number | null) => void;
+  }).setStructureAlpha;
+  let dimmedKey = '';
+  let dimmed: string[] = [];
+  /** Przyciemnia ściany torów w zbliżeniu; wywołanie tylko przy zmianie zbioru (nie co klatkę). */
+  function dimWalls(ids: string[]) {
+    const key = ids.join('|');
+    if (!setAlpha || key === dimmedKey) return;
+    if (dimmed.length) setAlpha(dimmed, null);
+    if (ids.length) setAlpha(ids, WALL_ALPHA);
+    dimmed = ids;
+    dimmedKey = key;
+  }
 
   const handle: Signature3DHandle = {
     update(frame: Signature3DFrame) {
@@ -233,6 +252,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
         if (Math.sqrt(best) < CLOSE_M) near.set(t, bi);
         if (best < nearestD) { nearestD = best; nearest = t; }
       }
+      dimWalls([...near.keys()].flatMap((t) => ROZDZIAL_WALLS[t.id] ?? []));
       for (const t of tracks) {
         const deg = degreeAt(t.id, frame.state01);
         // faza: całkowana (płynna zmiana tempa w przejściu 0,9 s); przewinięcie = deterministycznie z czasu
@@ -273,6 +293,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
       handle.update({ timeSec: 0, dtSec: 0, seeked: true, state01: lastState, changeView: false, paused: true, beatPhase: 0 });
     },
     dispose() {
+      dimWalls([]);
       build([]);
       cellGeo.dispose();
       ctx.scene.remove(group);

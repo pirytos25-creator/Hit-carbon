@@ -106,6 +106,33 @@ def bevel_for(o):
 
 al.thicken_curves(veins, bevel=bevel_for, resolution=3)
 
+# M7 (wyróżnik PATROL): duże naczynia tułowia, w których krążą komórki NK. Krzywe Z-Anatomy, jak w plate_krwionosny.
+# Na planszy przygaszone (kontekst), bo układem planszy jest limfatyczny; tor blood_trunk biegnie ich środkiem.
+TRUNK_ART = ["Thoracic aorta", "Abdominal aorta", "Common iliac artery.r", "Common iliac artery.l"]
+TRUNK_VEIN = ["Common iliac vein.r", "Common iliac vein.l", "Inferior vena cava (abdominal part)",
+              "Inferior vena cava (thoracic part)"]
+trunk_art = [bpy.data.objects[n] for n in TRUNK_ART if n in bpy.data.objects]
+trunk_vein = [bpy.data.objects[n] for n in TRUNK_VEIN if n in bpy.data.objects]
+print("LYM_TRUNK", [o.name for o in trunk_art + trunk_vein])
+al.thicken_curves(trunk_art + trunk_vein, bevel=bevel_for, resolution=3)
+
+
+def blood_trunk_path():
+    """Tor krwi blood_trunk (metry): aorta piersiowa i brzuszna w dół (od serca), t. biodrowa wspólna prawa,
+    krótki łącznik w miednicy do ż. biodrowej wspólnej prawej (obieg przez nogę pominięty: schemat pętli),
+    ż. główna dolna w górę (do serca). Kierunek każdego odcinka z al.vessel_path (topologia drzewa)."""
+    art, rep_a = al.vessel_path(["Thoracic aorta", "Abdominal aorta", "Common iliac artery.r"])
+    ven, rep_v = al.vessel_path(["Common iliac vein.r", "Inferior vena cava (abdominal part)",
+                                 "Inferior vena cava (thoracic part)"], start_near=art[-1])
+    for line in rep_a + rep_v:
+        print("LYM_TRUNK_PATH", line)
+    a_end, v_start = art[-1], ven[0]
+    bridge = [a_end.lerp(v_start, t) + Vector((0, 0, -0.012 * (1 - (2 * t - 1) ** 2))) for t in (0.25, 0.5, 0.75)]
+    pts = art + bridge + ven
+    print("LYM_TRUNK_CHECK aorta z", round(art[0].z, 3), "->", round(art[-1].z, 3), "| ż. główna z", round(ven[0].z, 3),
+          "->", round(ven[-1].z, 3), "| łącznik", round((v_start - a_end).length * 1000, 1), "mm")
+    return pts
+
 
 # ============================================================ punkty pomocnicze
 def obj(name):
@@ -374,9 +401,11 @@ if DRY:
 
 
 # ============================================================ plansza
-# Śledziona w sprincie mniejsza: skala liniowa 0,88 = −32% objętości. Stewart 2003: −28 do −36% po 5-15 min przy
-# 60% VO₂max, −56% po wysiłku do wyczerpania. Wybrana wartość ostrożna (ilustracja, nie pomiar w protokole 45/45 s).
-SPLEEN_SPRINT_SCALE = 0.88
+# Śledziona w sprincie mniejsza. M7 (specyfikacja PATROL, Reżyser): skala z faktu limfatyczny.metric.objetosc_sledziony
+# (ok. 44% objętości spoczynkowej; Stewart 2003, zaraz po wysiłku do wyczerpania, protocolMismatch w fakcie):
+# 0,44^(1/3) = 0,76 w każdym wymiarze. Do K3 było 0,88 (−32%, ostrożnie wg 60% VO₂max); liczba na ekranie to 44%,
+# więc obraz ma się z nią zgadzać.
+SPLEEN_SPRINT_SCALE = 0.76
 
 
 class LymphPlate(al.Plate):
@@ -462,6 +491,8 @@ def build(out_dir=None, res=(1000, 1800)):
     plate.add(bones_ghost, role="context_bone_ghost", views=F)
     plate.add([hull], role="context_skin", views=F)
     plate.add(veins, role="active", system="vein", sprint_level="dim", ctx="muscle", views=F)
+    plate.add(trunk_art, role="active", system="artery", sprint_level="dim", ctx="muscle", views=F)
+    plate.add(trunk_vein, role="active", system="vein", sprint_level="dim", ctx="muscle", views=F)
     for g, objs in groups.items():
         if g in ("thymus", "tonsil"):
             # bez roli w ostrym wysiłku: ta sama, średnia jasność w obu stanach (rola lokalna "ln_layer")
@@ -538,7 +569,7 @@ def build(out_dir=None, res=(1000, 1800)):
         "mediastinal": {"point": surface_point([obj("Inferior tracheobronchial nodes")]), "views": ["front"]},
         # Dolny biegun śledziony (K3): na telefonie numerowana pinezka zakrywała środek narządu i jego zmniejszenie w sprincie.
         # Punkt na osi śledziony, 20% wysokości pod środkiem: w rzucie z przodu wewnątrz narządu w obu stanach
-        # (w sprincie śledziona ma skalę 0,88 wokół środka, więc jej dolny brzeg leży 44% wysokości pod środkiem).
+        # (w sprincie śledziona ma skalę 0,76 wokół środka, więc jej dolny brzeg leży 38% wysokości pod środkiem).
         "spleen": {"point": (lambda b: Vector(((b[0].x + b[1].x) / 2, b[0].y, (b[0].z + b[1].z) / 2 - 0.2 * (b[1].z - b[0].z))))(
             al.vert_bbox(groups["spleen"])), "views": ["front"]},
         "abdominal": {"point": surface_point([obj("Juxta-intestinal mesenteric nodes")]), "views": ["front"]},
@@ -584,6 +615,9 @@ def build(out_dir=None, res=(1000, 1800)):
          "views": ["front"], "points": smooth_path(duct, 1)},
         {"id": "lymph_node_through", "kind": "lymph", "labelPl": "Limfa przepływa przez węzeł", "views": ["detail"], "step": 0.0008,
          "points": smooth_path(node_path, 2)},
+        # M7: tor krwi dla wyróżnika PATROL (komórki NK krążą z krwią); dane dla cząstek, nie strzałka
+        {"id": "blood_trunk", "kind": "artery", "labelPl": "Krew w dużych naczyniach tułowia (aorta w dół, żyła główna w górę)",
+         "views": ["front"], "step": 0.01, "points": blood_trunk_path()},
     ]
     for f in flows3d:
         print("LYM_FLOW", f["id"], "z", round(f["points"][0].z, 3), "->", round(f["points"][-1].z, 3), len(f["points"]))

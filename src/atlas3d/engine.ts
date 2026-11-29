@@ -105,15 +105,15 @@ export function atlasMaterial(state: StateTex, transparent: boolean, opacity: nu
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
         uniform sampler2D uStateTex; uniform float uState; uniform float uTime; varying float vId;
-        float bayer4(vec2 p){ ivec2 q = ivec2(mod(p, 4.)); int i = q.x + q.y*4;
-          float m[16] = float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.); return (m[i]+.5)/16.; }`)
+        // S3 pokazu: szum IGN (Jimenez 2014) zamiast siatki Bayera 4×4 – drobny i nieregularny, bez widocznej „kraty” przy wjeździe
+        float ditherT(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         int sid = int(vId + .5);
         vec4 r0 = texelFetch(uStateTex, ivec2(sid, 0), 0);
         vec4 r1 = texelFetch(uStateTex, ivec2(sid, 1), 0);
         vec4 r2 = texelFetch(uStateTex, ivec2(sid, 2), 0);
         if (r0.a < .01) discard;                                   // struktura spoza tego widoku planszy
-        ${transparent ? '' : 'if (r2.b < .999 && r2.b <= bayer4(gl_FragCoord.xy)) discard; // półprzezroczysta w siatce nieprzezroczystej'}`)
+        ${transparent ? '' : 'if (r2.b < .999 && r2.b <= ditherT(gl_FragCoord.xy)) discard; // półprzezroczysta w siatce nieprzezroczystej'}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         float hi = r1.a; // wyróżnienie stałe: bez pulsu i bez emisji (karta Reżysera, S9); puls tylko w filmie, na strukturze z bieżącego zdania
         vec3 baseC = mix(r0.rgb, r1.rgb, uState);
