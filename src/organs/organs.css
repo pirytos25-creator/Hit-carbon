@@ -57,3 +57,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .organ-root * { transition: none !important; } }
 a.organ-btn { text-decoration: none; display: inline-block; }
+/* S4: w „Jak to działa” belka napisu kroku ramy zajmuje dół sceny – legenda nad nią */
+.organ-captioned .organ-legend { bottom: 150px; }
