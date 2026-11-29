@@ -28,8 +28,9 @@ export interface CinematicShot {
   lightingPreset: LightingPresetId;
   transitionType: 'continuous' | 'occlusion_dive' | 'match_cut';
   dynamicSampler?: (localU: number, outPos: THREE.Vector3, outTarget: THREE.Vector3) => void;
-  /** M7 F0 (T2): wstawka wyróżnika atlasu zastępuje scenę aktu na część ujęcia (docs/atlas_rezyser/M7_WPIECIE_DO_FILMU.md). */
-  signatureInset?: SignatureInset;
+  /** M7 F0 (T2): wstawka wyróżnika atlasu zastępuje scenę aktu na część ujęcia (docs/atlas_rezyser/M7_WPIECIE_DO_FILMU.md).
+   *  Lista: kilka wstawek w jednym ujęciu (rozłączne uRange, np. akt 11: nerka, potem wątroba). */
+  signatureInset?: SignatureInset | SignatureInset[];
 }
 
 /**
@@ -42,8 +43,11 @@ export interface SignatureInset {
   system: string;
   /** id wyróżnika (signature.id), np. 'CIEPLO' – kontrola zgodności z danymi planszy */
   signatureId: string;
-  /** scena wstawki: widok 3D układu ('atlas3d') albo gablota narządu ('organ', klucz w organ) */
-  scene: { type: 'atlas3d'; view?: string; focus?: { structures: string; dist: number; az?: number } } | { type: 'organ'; organ: string };
+  /** scena wstawki: widok 3D układu ('atlas3d') albo gablota narządu ('organ', klucz w organ; shot = ujęcie gabloty,
+   *  flags = flagi ruchu OrganContent.applyFlags, np. { xray, blood, glucoseOut }) */
+  scene:
+    | { type: 'atlas3d'; view?: string; focus?: { structures: string; dist: number; az?: number } }
+    | { type: 'organ'; organ: string; shot?: string; flags?: Record<string, boolean> };
   /** moment 0 = spoczynek, 1 = sprint (stały w ujęciu; nie z PhysiologyEngine, zasada 3.1) */
   state01: number;
   /** część ujęcia (0..1 lokalnego u), w której trwa wstawka; przejścia ok. 1,2 s wliczone */
@@ -55,8 +59,10 @@ export function activeSignatureInset(actId: ActId, u: number): { shot: Cinematic
   for (const shot of ACT_SHOT_CHOREOGRAPHY[actId] ?? []) {
     if (!shot.signatureInset || u < shot.startU || u > shot.endU) continue;
     const localU = (u - shot.startU) / Math.max(1e-6, shot.endU - shot.startU);
-    const [a, b] = shot.signatureInset.uRange;
-    if (localU >= a && localU <= b) return { shot, inset: shot.signatureInset, localU };
+    for (const inset of ([] as SignatureInset[]).concat(shot.signatureInset)) {
+      const [a, b] = inset.uRange;
+      if (localU >= a && localU <= b) return { shot, inset, localU };
+    }
   }
   return null;
 }
@@ -291,6 +297,9 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       educationalGoalPl: 'Noradrenalina lokalna vs adrenalina z rdzenia nadnerczy.',
       startU: 0.72,
       endU: 1.0,
+      // F3 (M7_WPIECIE_DO_FILMU, T2): wstawka NADAWCA → ODBIORCA (widok 3D hormonalnego atlasu, wysiłek) zamiast
+      // prostych nadnerczy: krople adrenaliny z nadnerczy do wątroby i mięśni; u aktu ok. 0,74–0,96
+      signatureInset: { kind: 'signature_inset', system: 'hormonalny', signatureId: 'NADAWCA_ODBIORCA', scene: { type: 'atlas3d', focus: { structures: '^za:(Liver|Suprarenal gland\\.[lr]|Common iliac artery\\.[lr])$', dist: 1.9 } }, state01: 1, uRange: [0.08, 0.86] },
       posPoints: [[-0.65, -0.45, 2.25], [-1.35, -0.78, 1.65]],
       targetPoints: [[-1.35, -0.88, 0.15], [-1.45, -0.92, 0.18]],
       fovStart: 38,

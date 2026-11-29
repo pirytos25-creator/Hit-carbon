@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { liveSimulationRef, useBiogenesisStore } from '../../core/SimulationCore';
 import { tierParams } from '../quality/tiers';
 import { compensateHexForAgX } from '../look/agx';
+import { loadHeroHud } from './heroHud';
 import { loadSignature3D, signaturePathFromPoints, type Signature3DHandle } from '../signatures';
 
 interface Props {
@@ -25,11 +26,15 @@ interface Props {
   uRange: [number, number];
   /** „prześwietlenie”: ruch wyróżnika rysowany na wierzchu (gdy w kadrze zasłania go bohater ujęcia, np. serce) */
   xray?: boolean;
+  /** tory w ramie SCENY aktu zamiast flows3d atlasu (np. linia środkowa tunelu w akcie 7 jako blood_trunk); id jak w planszy */
+  tracks?: { id: string; kind: string; points: THREE.Vector3[] }[];
+  /** widok z wnętrza naczynia: promień światła w ramie SCENY (przeliczany na ramę ciała); patrz contract.vesselRadius */
+  vesselRadius?: number;
 }
 
 const za = (p: readonly number[]) => new THREE.Vector3(p[0], p[2], -p[1]);
 
-export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
+export function FilmSignature({ system, frame, state01, uRange, xray, tracks, vesselRadius }: Props) {
   const { camera } = useThree();
   const group = useRef<THREE.Group>(null);
   const handle = useRef<Signature3DHandle | null>(null);
@@ -55,23 +60,22 @@ export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
       const sys = plates.ATLAS_SYSTEMS.find((s) => s.id === system);
       const sig = sys?.content?.signature;
       // licznik HUD: metryka-bohater planszy (sprawdzona), gdy wtyczka sama nie woła filmHud
-      const hero = sys?.content?.metrics.find((m) => m.id === sys.content?.heroMetricId);
-      const { isShown } = await import('../../atlas/palette');
-      heroHud.current = hero && isShown(hero.status)
-        ? { labelPl: hero.labelPl, value: `${hero.rest ?? '—'} → ${hero.sprint}${hero.unit ? ` ${hero.unit}` : ''}`, protocolNote: hero.protocolMismatch ?? undefined } // „W badaniu:” dopisuje chip filmu
-        : null;
+      heroHud.current = await loadHeroHud(system);
       if (!alive || !create || !sig) return;
       const { systemOfPlate } = await import('../../atlas/palette');
       const pal = systemOfPlate(sys!.id);
       const list = (flows.flows ?? []) as { id: string; kind: string; points: number[][] }[];
-      const paths = sig.flows.map((id) => list.find((f) => f.id === id)).filter((f): f is (typeof list)[number] => !!f && f.points.length > 1)
-        .map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map(za)));
+      const inv = new THREE.Matrix4().copy(frame).invert(); // tory sceny → rama ciała (grupa ma macierz frame)
+      const paths = tracks
+        ? tracks.filter((f) => sig.flows.includes(f.id) && f.points.length > 1).map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map((p) => p.clone().applyMatrix4(inv))))
+        : sig.flows.map((id) => list.find((f) => f.id === id)).filter((f): f is (typeof list)[number] => !!f && f.points.length > 1)
+          .map((f) => signaturePathFromPoints(f.id, f.kind, f.points.map(za)));
       handle.current = create({
         signature: sig, scene: g, camera, paths, meshes: () => null, quality, tier: tierParams(quality),
         look: 'film', color: (hex) => compensateHexForAgX(hex),
         colors: { system: pal?.color ?? '#e2e8f0', light: pal?.light ?? '#e2e8f0' },
         reducedMotion: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        frame, filmHud: (v) => useBiogenesisStore.getState().setSignatureHud(v),
+        frame, vesselRadius: vesselRadius ? vesselRadius / new THREE.Vector3().setFromMatrixScale(frame).x : undefined, filmHud: (v) => useBiogenesisStore.getState().setSignatureHud(v),
       });
       if (xray) g.traverse((o) => {
         const m = o as THREE.Mesh;
@@ -86,7 +90,7 @@ export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
       handle.current = null;
       useBiogenesisStore.getState().setSignatureHud(null);
     };
-  }, [system, quality, camera, frame]);
+  }, [system, quality, camera, frame, tracks, vesselRadius]);
 
   useFrame((_, dt) => {
     const g = group.current, h = handle.current;
