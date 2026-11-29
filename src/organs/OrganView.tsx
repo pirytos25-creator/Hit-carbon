@@ -213,6 +213,9 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
   const chips = cfg.chips(tab === 'film' && st ? st.flags : null);
   const selTexts = selected ? partsByKey.get(selected) ?? [] : [];
   const quiz: LessonQuiz | undefined = QUIZ[quizIdx];
+  // ujęcie pytania (np. kłębuszek → nefron, miedniczka → przekrój): kamera jedzie przy przejściu do pytania
+  const quizShot = tab === 'quiz' && quiz ? cfg.quizShots?.[quiz.id] : undefined;
+  useEffect(() => { if (quizShot && status === 'ready') sceneRef.current?.goShot(quizShot); }, [quizShot, quizIdx, status]);
   const nextQuiz = () => { setQuizResult(null); setSelected(null); setQuizIdx((i) => (i + 1 < QUIZ.length ? i + 1 : 0)); };
   const name = (p: string) => cfg.partNamePl[p] ?? p;
 
