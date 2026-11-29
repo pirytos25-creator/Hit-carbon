@@ -306,6 +306,26 @@ export class Controller {
     for (const p of proj) if (!p.ok) { const e = this.els.get(p.it.key)!; e.d.style.display = 'none'; e.line.style.display = e.dot.style.display = 'none'; }
   }
 
+  /**
+   * Zbliżenie na struktury (M9: „Zbliżenie: udo” krwionośnego, bliżej niż próg 0,45 m wyróżnika, który wtedy pokazuje
+   * krwinki w naczyniu). Kamera po torze do środka ramki struktur; widok główny zostaje (podpisy według odległości).
+   */
+  focusStructures(match: RegExp, dist: number, az = 0) {
+    if (!this.rail) return false;
+    const box = new THREE.Box3(), v = new THREE.Vector3();
+    for (const f of this.files) for (const m of f.meshes) {
+      const idAttr = m.geometry.getAttribute('_id'), pos = m.geometry.getAttribute('position');
+      if (!idAttr) continue;
+      m.updateWorldMatrix(true, false);
+      for (let i = 0; i < pos.count; i += 5) {
+        if (match.test(f.ids[Math.round(idAttr.getX(i)) - 1] ?? '')) box.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
+      }
+    }
+    if (box.isEmpty()) return false;
+    this.rail.go({ az, el: 0, target: box.getCenter(new THREE.Vector3()), dist }, this.reduced ? 0 : 1.0);
+    return true;
+  }
+
   // ------------------------------------------------ gabloty narządów (M5)
   /** Narząd pod pikselem (kliknięcie): promień na siatki, ID struktury z wierzchołka; narządy z src/organs/entries.ts. */
   organAt(x: number, y: number): string | null {

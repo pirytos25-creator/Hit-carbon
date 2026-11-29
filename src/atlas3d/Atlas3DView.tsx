@@ -197,6 +197,15 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
               ))}
             </div>
           )}
+          {system === 'krwionosny' && mode.kind === 'main' && (
+            <button type="button" className={`${btn} bg-slate-800 text-slate-100 hover:bg-slate-700`} disabled={diving}
+              title="Kamera przy tętnicy udowej: krwinki w naczyniu"
+              onClick={() => ctrl.focusStructures(/^za:(Femoral artery|Femoral vein)\.r$/, 0.3)}>Zbliżenie: udo</button>
+          )}
+          {system === 'rozrodczy' && content?.signature && (
+            <button type="button" className={`${btn} bg-slate-800 text-slate-100 hover:bg-slate-700`}
+              onClick={() => window.dispatchEvent(new CustomEvent('atlas:signature-play', { detail: { plate: system } }))}>▶ pokaż</button>
+          )}
           {onOpenOrgan && mode.kind === 'main' && entriesFor(system).map((en) => (
             <button key={en.organ} type="button" className={`${btn} bg-slate-800 text-slate-100 hover:bg-slate-700`} disabled={diving}
               onClick={() => openOrgan(en.organ)} title={`Wejdź do gabloty (albo kliknij narząd na modelu): ${en.labelPl}`}>Gablota: {en.labelPl} ›</button>
