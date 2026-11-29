@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
+import { entriesFor } from '../organs/entries';
 import { isWarm3d, preload3d, warmAll, type Preload3DProgress } from './preload3d';
 import { licenseUrl } from '../credits/sources';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
@@ -919,13 +920,31 @@ export function AtlasApp() {
           </div>
         )}
         {has3d && desktop && !show3d && (
-          <button
-            type="button"
-            onClick={() => setShow3d(true)}
-            className="absolute top-3 right-3 z-10 rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-display font-semibold text-slate-100 hover:bg-slate-700"
-          >
-            Obróć w 3D
-          </button>
+          // Decyzja użytkownika („Tak, dodaj przycisk”): z planszy jednym kliknięciem do gabloty narządu. Gablota otwiera się
+          // nad widokiem 3D, więc „Wróć do widoku 3D” działa jak dotąd. Kolejność Tab: „Obróć w 3D”, potem gabloty.
+          <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShow3d(true)}
+              className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-display font-semibold text-slate-100 hover:bg-slate-700"
+            >
+              Obróć w 3D
+            </button>
+            {OrganView &&
+              entriesFor(systemId).map((en) => (
+                <button
+                  key={en.organ}
+                  type="button"
+                  onClick={() => {
+                    setShow3d(true);
+                    openOrgan(en.organ);
+                  }}
+                  className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-display font-semibold text-slate-100 hover:bg-slate-700"
+                >
+                  Gablota: {en.labelPl} ›
+                </button>
+              ))}
+          </div>
         )}
         {show3d && (
           // Widok 3D zajmuje scenę nad przełącznikiem momentu (S4/S5: moment steruje też widokiem 3D, więc musi być widoczny).
