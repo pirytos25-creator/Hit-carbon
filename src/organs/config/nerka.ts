@@ -18,9 +18,9 @@ import { KIDNEY_NAME_PL, KIDNEY_PARTS, KIDNEY_SCHEMATIC, kidneySceneKey } from '
 const TOK = { artery: '#D93240', arteryLight: '#F07A84', vein: '#3E6FD8', urinary: '#276777', urinaryLight: '#88ABB4', bone: '#D8D1C4' };
 const mix = (a: string, b: string, t: number) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 const CORTEX = mix(TOK.artery, '#4a2a2e', 0.5);          // miąższ: jak ściana serca (artery + ciemny brąz), mat
-const CORTEX_CUT = mix(TOK.artery, '#8e6a6c', 0.45);     // przekrój kory: jaśniejszy
+const CORTEX_CUT = mix(CORTEX, '#b98a74', 0.38);         // przekrój kory: jaśniejszy, brązowawy (nie różowy)
 const PYRAMID = mix(CORTEX, '#24121a', 0.42);            // rdzeń ciemniejszy od kory
-const PYRAMID_CUT = mix(CORTEX_CUT, '#3a1a24', 0.45);
+const PYRAMID_CUT = mix(CORTEX, '#2a0f18', 0.45);        // rdzeń wyraźnie ciemniejszy od kory (kontrast przekroju)
 const COLLECT = TOK.urinary, COLLECT_CUT = mix(TOK.urinary, TOK.urinaryLight, 0.45);
 const NEPH = { tubules: TOK.urinaryLight, collecting_duct: TOK.urinary, glomerulus: TOK.arteryLight, bowman_capsule: TOK.bone, nephron_vessels: TOK.artery, nephron_venule: TOK.vein } as const;
 /** Scena nefronu stoi obok nerki (poza kadrem nerki), przejście skali = przejazd kamery między ujęciami. */
