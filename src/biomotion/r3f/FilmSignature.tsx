@@ -23,16 +23,20 @@ interface Props {
   state01: number;
   /** zakres postępu aktu (u), w którym wyróżnik jest widoczny; poza nim ukryty i bez HUD */
   uRange: [number, number];
+  /** „prześwietlenie”: ruch wyróżnika rysowany na wierzchu (gdy w kadrze zasłania go bohater ujęcia, np. serce) */
+  xray?: boolean;
 }
 
 const za = (p: readonly number[]) => new THREE.Vector3(p[0], p[2], -p[1]);
 
-export function FilmSignature({ system, frame, state01, uRange }: Props) {
+export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
   const { camera } = useThree();
   const group = useRef<THREE.Group>(null);
   const handle = useRef<Signature3DHandle | null>(null);
   const quality = useBiogenesisStore((s) => s.qualityTier);
   const last = useRef<number | null>(null);
+  const heroHud = useRef<{ labelPl: string; value: string; protocolNote?: string } | null>(null);
+  const hudShown = useRef<{ labelPl: string; value: string; protocolNote?: string } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -50,6 +54,12 @@ export function FilmSignature({ system, frame, state01, uRange }: Props) {
       ]);
       const sys = plates.ATLAS_SYSTEMS.find((s) => s.id === system);
       const sig = sys?.content?.signature;
+      // licznik HUD: metryka-bohater planszy (sprawdzona), gdy wtyczka sama nie woła filmHud
+      const hero = sys?.content?.metrics.find((m) => m.id === sys.content?.heroMetricId);
+      const { isShown } = await import('../../atlas/palette');
+      heroHud.current = hero && isShown(hero.status)
+        ? { labelPl: hero.labelPl, value: `${hero.rest ?? '—'} → ${hero.sprint}${hero.unit ? ` ${hero.unit}` : ''}`, protocolNote: hero.protocolMismatch ?? undefined } // „W badaniu:” dopisuje chip filmu
+        : null;
       if (!alive || !create || !sig) return;
       const { systemOfPlate } = await import('../../atlas/palette');
       const pal = systemOfPlate(sys!.id);
@@ -62,6 +72,12 @@ export function FilmSignature({ system, frame, state01, uRange }: Props) {
         colors: { system: pal?.color ?? '#e2e8f0', light: pal?.light ?? '#e2e8f0' },
         reducedMotion: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         frame, filmHud: (v) => useBiogenesisStore.getState().setSignatureHud(v),
+      });
+      if (xray) g.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh) return;
+        m.renderOrder = 50;
+        for (const mat of ([] as THREE.Material[]).concat(m.material)) { mat.depthTest = false; mat.depthWrite = false; }
       });
     })().catch((e) => console.error(`[film] wyróżnik ${system}:`, e));
     return () => {
@@ -77,7 +93,9 @@ export function FilmSignature({ system, frame, state01, uRange }: Props) {
     if (!g) return;
     const u = liveSimulationRef.actProgress;
     const on = u >= uRange[0] && u <= uRange[1];
-    if (g.visible !== on) { g.visible = on; if (!on) useBiogenesisStore.getState().setSignatureHud(null); }
+    g.visible = on;
+    const hudWant = on ? heroHud.current : null;
+    if (hudShown.current !== hudWant) { hudShown.current = hudWant; useBiogenesisStore.getState().setSignatureHud(hudWant); }
     if (!h || !on) return;
     const t = liveSimulationRef.masterTimeSec;
     const seeked = last.current === null || Math.abs(t - last.current) > 0.45;

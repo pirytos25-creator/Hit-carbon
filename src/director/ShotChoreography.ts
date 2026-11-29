@@ -334,10 +334,27 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       transitionType: 'continuous',
     },
     {
+      // F1 (M7_WPIECIE_DO_FILMU, decyzja Dyrygenta wariant a): ujęcie dróg oddechowych z tyłu i z góry; kamera prawie stoi
+      // (powolny najazd), jedynym nowym ruchem jest strumień powietrza wyróżnika OBJĘTOŚĆ; narracja s3 bez zmian
+      id: 'act03-s3a-airways-volume',
+      narrativeGoalPl: 'Strumień powietrza w tchawicy i oskrzelach w tempie oddechu z wysiłku.',
+      educationalGoalPl: 'Drogi oddechowe prowadzą powietrze do płuc; w wysiłku oddech jest częstszy i głębszy (wyróżnik OBJĘTOŚĆ).',
+      startU: 0.38,
+      endU: 0.46,
+      posPoints: [[0.3, 2.45, -3.15], [0.25, 2.25, -2.8]],
+      targetPoints: [[-0.08, 0.85, -0.35], [-0.08, 0.8, -0.35]],
+      fovStart: 34,
+      fovEnd: 32,
+      dofFocusDistance: 0.05,
+      dofBokehScale: 0.6,
+      lightingPreset: 'bloodstream_organic',
+      transitionType: 'continuous',
+    },
+    {
       id: 'act03-s3-alveoli-diffusion',
       narrativeGoalPl: 'Przeniknięcie przez oskrzela ku pęcherzykom płucnym i wymianie gazowej.',
       educationalGoalPl: 'Bierna dyfuzja O2 i CO2 przez barierę pęcherzykowo-włośniczkową.',
-      startU: 0.38,
+      startU: 0.46,
       endU: 0.56,
       posPoints: [[1.15, 0.22, 1.25], [2.42, 0.10, 0.68]],
       targetPoints: [[2.42, 0.04, 0.0], [2.45, 0.04, 0.0]],

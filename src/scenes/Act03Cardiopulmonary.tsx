@@ -42,6 +42,9 @@ import { FilmSignature } from '../biomotion/r3f/FilmSignature';
  * i ×4,2 (gen_02_cardiopulmonary.py), grupa sceny ×2,1; atlas: ZA = T + s·H (atlas_lib.HUBMAP_ALIGN). W three (Y w górę):
  * scena = (8,82 / s) · ciało + 8,82 · Yup(A − T / s), s = 0,98636, T = (0,00248; −0,00142; 0,80971), A = (−0,015; 0,032; −0,478).
  */
+/** zakres u wyróżnika OBJĘTOŚĆ: przelot kamery przez oskrzela na wejściu do s3 (narracja „strumieniem powietrza przez tchawicę
+ *  i oskrzela”). Czytelny kadr dróg oddechowych wymaga osobnego ujęcia (decyzja Reżysera/Dyrygenta, zob. raport F1). */
+const AIR_U: [number, number] = [0.38, 0.46]; // ujęcie act03-s3a-airways-volume
 const LUNG_FRAME = new THREE.Matrix4().makeTranslation(-0.15447, -11.4565, -0.29494).multiply(new THREE.Matrix4().makeScale(8.942, 8.942, 8.942));
 
 export const BLOODSTREAM_STAGE_OFFSET = new THREE.Vector3(0, -24, 0);
@@ -109,6 +112,7 @@ export function Act03Cardiopulmonary() {
       lungR: getMesh('Lungs_Parenchyma_R'),
       diaphragm: getMesh('Diaphragm_Dome'),
       alveoli: getMesh('Alveolar_Sacs_Mesh'),
+      airways: getMesh('Trachea_Bronchial_Tree'),
     };
   }, [clonedCardio]);
 
@@ -189,7 +193,13 @@ export function Act03Cardiopulmonary() {
         mat.depthWrite = opacity >= 0.95;
       }
     };
-    if (u < 0.34) {
+    // F1: w zakresie wyróżnika OBJĘTOŚĆ ściany dróg oddechowych półprzezroczyste (jak AIRWAY_WALLS w atlasie), cząstki widać w środku
+    {
+      const airOn = u >= AIR_U[0] && u <= AIR_U[1];
+      const m = parts.airways?.material as THREE.MeshStandardMaterial | undefined;
+      if (m) { m.transparent = airOn; m.opacity = airOn ? 0.3 : 1; m.depthWrite = !airOn; }
+    }
+    if (u < 0.34 || (u >= AIR_U[0] && u < AIR_U[1])) { // F1: w ujęciu dróg oddechowych płuca przezroczyste
       setLungOpacity(parts.lungL, 0.14);
       setLungOpacity(parts.lungR, 0.12);
     } else if (u < 0.58) {
@@ -214,7 +224,7 @@ export function Act03Cardiopulmonary() {
           <primitive object={clonedCardio} />
         </group>
         {/* F1: OBJĘTOŚĆ (wyróżnik oddechowego) – powietrze w tchawicy i oskrzelach w tempie oddechu z faktu, przelot kamery w s3 */}
-        <FilmSignature system="oddechowy" frame={LUNG_FRAME} state01={1} uRange={[0.33, 0.45]} />
+        <FilmSignature system="oddechowy" frame={LUNG_FRAME} state01={1} uRange={AIR_U} />
 
         {/* Passive thermal Brownian O2 & CO2 gas diffusion at offset Hero Alveolar Cluster (X = +2.48 after 2.1x scale) */}
         <MoleculeSwarm
