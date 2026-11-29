@@ -19,6 +19,7 @@ const MOL_SCALE = 0.0042;    // Å → m gabloty (cząsteczka ok. 4–5 cm, wyra
 const CYCLE = 2.6;           // s
 const N_NT = 22;             // cząsteczek na jedno opróżnienie pęcherzyka (poglądowo)
 const MOL_SEC = 6;           // s na jedną cząsteczkę w cyklu
+const LABEL_H = 0.0105, LABEL_W = LABEL_H * 512 / 112; // m; etykieta nazwy (512×112 px)
 
 export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mols: Molecule[], colors: { pre: string; post: string; nt: string; ntGlow: string }) {
   syn.updateMatrixWorld(true);
@@ -89,15 +90,39 @@ export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mols: Molec
     g.fillText(mol.namePl, 256, 58);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, toneMapped: false, depthWrite: false }));
-    sp.scale.set(0.06, 0.06 * 112 / 512, 1); sp.position.copy(molPos).add(new THREE.Vector3(-0.062, 0.006, 0)); // na lewo od cząsteczki (nad nią są przyciski gabloty) sp.renderOrder = 10; sp.visible = false;
+    sp.scale.set(LABEL_W, LABEL_H, 1); sp.renderOrder = 10; sp.visible = false;
     stage.scene.add(sp); mats.push(sp.material);
-    return { sp, tex };
+    // promień cząsteczki w kadrze (najdalszy atom + kulka): etykieta stoi tuż obok, nie na niej
+    const r = Math.max(...mol.atoms.map((a) => a.p.length())) * MOL_SCALE + 0.4 * MOL_SCALE;
+    return { sp, tex, r };
   });
   const pickMat = new THREE.MeshBasicMaterial({ visible: false }); mats.push(pickMat);
   stage.addSchematic(new THREE.SphereGeometry(0.027, 12, 8).translate(molPos.x, molPos.y, molPos.z), 'neurotransmitter', pickMat);
   let only: number[] | null = null; // podzbiór cząsteczek w cyklu (krok lekcji) albo wszystkie
 
   let t = 0;
+  // etykieta zawsze cała w kadrze (każda szerokość ekranu i telefon): z lewej od cząsteczki, a gdy się nie mieści,
+  // z prawej, a gdy i tam nie (telefon), pod cząsteczką, przesunięta do kadru; nie nad nią, bo tam leżą przyciski gabloty
+  const camR = new THREE.Vector3(), camU = new THREE.Vector3(), ndc = new THREE.Vector3(), cand = new THREE.Vector3();
+  const LIM = 0.96;
+  const fits = (c: THREE.Vector3, cam: THREE.Camera) => {
+    for (const [dx, dy] of [[-1, -1], [1, 1], [-1, 1], [1, -1]]) {
+      ndc.copy(c).addScaledVector(camR, dx * LABEL_W / 2).addScaledVector(camU, dy * LABEL_H / 2).project(cam);
+      if (Math.abs(ndc.x) > LIM || Math.abs(ndc.y) > LIM) return false;
+    }
+    return true;
+  };
+  const placeLabel = (sp: THREE.Sprite, r: number, cam: THREE.Camera) => {
+    camR.set(1, 0, 0).applyQuaternion(cam.quaternion); camU.set(0, 1, 0).applyQuaternion(cam.quaternion);
+    const side = r + LABEL_W / 2 + 0.003;
+    for (const k of [-1, 1]) { cand.copy(molPos).addScaledVector(camR, k * side); if (fits(cand, cam)) { sp.position.copy(cand); return; } }
+    cand.copy(molPos).addScaledVector(camU, -(r + LABEL_H / 2 + 0.002));
+    // pod cząsteczką: przesuń w poziomie do kadru (krok po kroku ku środkowi ekranu)
+    ndc.copy(cand).project(cam);
+    const dir = ndc.x > 0 ? -1 : 1;
+    for (let i = 0; i < 20 && !fits(cand, cam); i++) cand.addScaledVector(camR, dir * 0.004);
+    sp.position.copy(cand);
+  };
   const q = new THREE.Quaternion(), sc = new THREE.Vector3(), tmp = new THREE.Vector3(), camPos = new THREE.Vector3();
   const ease = (x: number) => x * x * (3 - 2 * x);
   const center = at(0, 0.34, 0);
@@ -119,7 +144,7 @@ export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mols: Molec
         b.group.visible = near && i === cur;
         if (i === cur) { b.group.rotation.y = run ? t * 0.45 : 0.6; b.group.scale.setScalar(Math.max(0.001, ease(run ? inT : 1))); }
       });
-      labels.forEach((l, i) => { l.sp.visible = near && i === cur; });
+      labels.forEach((l, i) => { l.sp.visible = near && i === cur; if (l.sp.visible) placeLabel(l.sp, l.r, camera); });
       if (!near) return;
       const c = run ? (t % CYCLE) / CYCLE : 0.44; // stopklatka: cząsteczki w połowie szczeliny
       // pęcherzyk 0 dochodzi do błony (0–0,25), opróżnia się (0,25–0,32), odtwarza na miejscu (0,8–1)
