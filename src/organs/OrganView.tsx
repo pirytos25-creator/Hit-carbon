@@ -216,7 +216,7 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
   const name = (p: string) => cfg.partNamePl[p] ?? p;
 
   return (
-    <div ref={rootRef} className="organ-root" role="application" tabIndex={0} onKeyDown={onKey}
+    <div ref={rootRef} className={`organ-root${tab === 'film' && onStepCaption ? ' organ-captioned' : ''}`} role="application" tabIndex={0} onKeyDown={onKey}
       aria-label={`Gablota: ${cfg.namePl.toLowerCase()}. Przeciągnij, aby obrócić; strzałki obracają, + i − przybliżają, 1–${cfg.shotButtons.length} ujęcia, Tab wybiera części, Esc wraca do widoku 3D.`}>
       <div className="organ-top">
         <span className="organ-crumb">Atlas › {cfg.systemNamePl} › <b>{cfg.namePl}</b></span>
