@@ -48,7 +48,7 @@ function Bridge({ ctrl }: { ctrl: Controller }) {
 
 type Phase = { kind: 'loading'; mb: number } | { kind: 'error'; missing: boolean; msg: string } | { kind: 'ready'; ctrl: Controller };
 
-export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan, changeView, returnFromOrgan }: Atlas3DViewProps) {
+export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan, changeView, returnFromOrgan, filmFocus }: Atlas3DViewProps) {
   const content = useMemo(() => ATLAS_SYSTEMS.find((s) => s.id === system)?.content ?? null, [system]);
   const reduced = usePrefersReducedMotion();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -150,6 +150,14 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
     wait();
     return () => cancelAnimationFrame(raf);
   }, [ctrl]); // eslint-disable-line react-hooks/exhaustive-deps
+  // film (wstawka F2): kadr na wskazane struktury, gdy scena jest podpięta (pod zasłoną, zanim wstawka się pokaże)
+  useEffect(() => {
+    if (!ctrl || !filmFocus) return;
+    let raf = 0;
+    const wait = () => { if (!ctrl.rail) { raf = requestAnimationFrame(wait); return; } ctrl.focusStructures(new RegExp(filmFocus.structures), filmFocus.dist, filmFocus.az ?? 0); };
+    wait();
+    return () => cancelAnimationFrame(raf);
+  }, [ctrl, filmFocus]);
   const onKey = (e: React.KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const handled = () => { e.preventDefault(); e.stopPropagation(); }; // nie dublować skrótów planszy (AtlasApp)

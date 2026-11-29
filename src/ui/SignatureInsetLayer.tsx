@@ -59,7 +59,7 @@ export function SignatureInsetLayer() {
       if (!alive) return;
       ownHud.current = m && isShown(m.status) ? m.labelPl : null;
       useBiogenesisStore.getState().setSignatureHud(m && isShown(m.status)
-        ? { labelPl: m.labelPl, value: `${m.rest ?? '—'} → ${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined }
+        ? { labelPl: m.labelPl, value: `${m.rest && m.rest !== '—' ? `${m.rest} → ` : ''}${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined }
         : null);
     })();
     return () => { alive = false; };
@@ -72,7 +72,7 @@ export function SignatureInsetLayer() {
       style={{ position: 'absolute', inset: 0, zIndex: 5, background: 'var(--atlas-bg, #070b14)', opacity: shown ? 1 : 0, transition: 'opacity .5s ease', pointerEvents: 'none' }}>
       <style>{'.film-inset .atlas3d-bar, .film-inset .atlas3d-labels, .film-inset .atlas3d-lines, .film-inset .atlas3d-lic, .film-inset .atlas3d-hint { display: none !important; }'}</style>
       <Suspense fallback={null}>
-        <Atlas3DView system={inset.system as AtlasSystemId} state={inset.state01 >= 0.5 ? 'sprint' : 'rest'} level="basic" onClose={() => {}} />
+        <Atlas3DView system={inset.system as AtlasSystemId} state={inset.state01 >= 0.5 ? 'sprint' : 'rest'} level="basic" onClose={() => {}} filmFocus={inset.scene.focus} />
       </Suspense>
     </div>
   );

@@ -8,6 +8,7 @@ import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { applyAthleteLayerVisibility, upgradeAthleteAndGymMaterials } from './AnatomySystem';
 import { MoleculeSwarm } from './MolecularSimulation';
 import { createCutawayUniforms } from '../shaders/cutawayShader';
+import { compensateHexForAgX } from '../biomotion/look/agx';
 
 interface AthleteGymSceneProps {
   modeVariant?: 'act1' | 'act6' | 'act11';
@@ -69,7 +70,8 @@ function computeGaitWeights(speedKmh: number, isRecoveryPhase: boolean): Record<
 }
 
 /** F2: barwa poświaty CIEPŁA (palette.json: skin.light) i licznik z faktu planszy powłokowej (metryka-bohater, sprawdzona). */
-const WARM_SKIN = new THREE.Color('#FCC4B6');
+/** F2 CIEPŁO: barwa układu powłokowego (palette.json skin.color #FA947A), skompensowana pod AgX filmu */
+const WARM_SKIN = new THREE.Color(compensateHexForAgX('#FA947A'));
 
 export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
   const { scene, animations } = useGLTF(MODEL_PATHS.athlete_gym);
@@ -124,7 +126,7 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
     void Promise.all([import('../atlas/plates'), import('../atlas/palette')]).then(([{ ATLAS_SYSTEMS }, { isShown }]) => {
       const c = ATLAS_SYSTEMS.find((x) => x.id === 'powlokowy')?.content;
       const m = c?.metrics.find((x) => x.id === c.heroMetricId);
-      if (alive && m && isShown(m.status)) warmHudData.current = { labelPl: m.labelPl, value: `${m.rest ?? '—'} → ${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined };
+      if (alive && m && isShown(m.status)) warmHudData.current = { labelPl: m.labelPl, value: `${m.rest && m.rest !== '—' ? `${m.rest} → ` : ''}${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined };
     });
     return () => { alive = false; if (warmHud.current) useBiogenesisStore.getState().setSignatureHud(null); };
   }, [modeVariant]);
@@ -214,12 +216,13 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
     });
 
     // F2 (M7_WPIECIE_DO_FILMU, T3): CIEPŁO w akcie 6, u 0,30–0,55 – ciepła poświata podpowierzchniowa na skórze w barwie
-    // układu powłokowego (palette.json skin.light #FCC4B6); jeden ruch: narasta raz (ok. 2 s) i trwa; licznik HUD z faktu
+    // układu powłokowego (palette.json skin.color #FA947A); jeden ruch: narasta raz (ok. 4,5 s) i trwa; licznik HUD z faktu.
+    // Przekrój tułowia zamyka się wcześniej, pod zasłoną wstawki ROZDZIAŁ (u 0,27–0,29), więc po powrocie widać skórę.
+    const WARM_A = 0.30, WARM_B = 0.55;
     {
-      const a = 0.30, b = 0.55;
-      const on = modeVariant === 'act6' && u >= a && u <= b;
-      const k = on ? THREE.MathUtils.smoothstep(u, a, a + 0.025) * (1 - THREE.MathUtils.smoothstep(u, b - 0.015, b)) : 0;
-      skinMaterials.forEach((m) => { m.emissive.copy(WARM_SKIN); m.emissiveIntensity = 0.42 * k; });
+      const on = modeVariant === 'act6' && u >= WARM_A && u <= WARM_B;
+      const k = on ? THREE.MathUtils.smoothstep(u, WARM_A, WARM_A + 0.05) * (1 - THREE.MathUtils.smoothstep(u, WARM_B - 0.015, WARM_B)) : 0;
+      skinMaterials.forEach((m) => { m.emissive.copy(WARM_SKIN); m.emissiveIntensity = 0.9 * k; });
       if (on !== warmHud.current && (!on || warmHudData.current)) { warmHud.current = on; useBiogenesisStore.getState().setSignatureHud(on ? warmHudData.current : null); }
     }
 
@@ -255,7 +258,9 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
       }
     } else if (modeVariant === 'act6') {
       cutawayUniforms.uCutCenter.value.set(0.0, 1.12, -0.02);
-      cutRadius = 0.36;
+      // przekrój zamknięty na czas CIEPŁA (zamyka się pod wstawką, otwiera na cięciu do ujęcia s2)
+      const closed = THREE.MathUtils.smoothstep(u, WARM_A - 0.03, WARM_A - 0.01) * (1 - THREE.MathUtils.smoothstep(u, WARM_B - 0.005, WARM_B + 0.005));
+      cutRadius = 0.36 * (1 - closed);
       autoSkinOpacity = 1.0;
       muscleOpacity = 0.72;
     } else {
