@@ -11,7 +11,7 @@ interface LessonText { id: string; status?: AtlasFactStatus }
 export interface LessonStep extends LessonText { titlePl: string }
 export type LessonQuiz =
   /** wskaż część na modelu; po odpowiedzi tekst faktu factId (rola części) */
-  | (LessonText & { kind: 'pick_part'; questionPl: string; answerPart: string; factId?: string })
+  | (LessonText & { kind: 'pick_part'; questionPl: string; answerPart: string; /** inne poprawne części (np. zakręt przedśrodkowy należy do płata czołowego) */ answerPartsAlso?: string[]; factId?: string })
   /** kierunek zmiany metryki planszy (↑/↓) przy przejściu spoczynek → moment; odpowiedź z danych metryki */
   | (LessonText & { kind: 'metric_direction'; questionPl: string; metricId: string });
 

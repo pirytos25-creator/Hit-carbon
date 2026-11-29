@@ -5,7 +5,7 @@
  * Brzmienie ostateczne: runda 2 (POPRAWKA) > runda 1 (POPRAWKA potwierdzona w rundzie 2) > tekst wyszukującego (OK).
  * ODRZUĆ (6) zostaje bez zmian (na planszy sama nazwa).
  * Fakty: checked_agent, provenance textbook_consensus, quote (dosłowny, bez zewnętrznych cudzysłowów ASCII, „ + ” łączy dwa
- * źródła), locator, url, referenceIds (OpenStax: openstax_ap2e; StatPearls: wpis z NBK i PMID), checkedBy z rundą.
+ * źródła), locator, url, referenceIds (OpenStax: openstax_ap2e_b0058a7; StatPearls: wpis z NBK i PMID), checkedBy z rundą.
  * Ogólny opis funkcji idzie też do drugiego stanu tej samej struktury, jeśli tam nie ma sprawdzonego opisu.
  * Uruchomienie: node scripts/atlas_k3_podpisy.mjs <katalog dyrygent/>
  */
@@ -95,7 +95,7 @@ for (const id of order) {
 }
 const referenceIdsOf = (src) => {
   const ids = [];
-  if (/\bOS\b/.test(src)) ids.push('openstax_ap2e');
+  if (/\bOS\b/.test(src)) ids.push('openstax_ap2e_b0058a7');
   for (const m of src.matchAll(/NBK(\d+)/g)) ids.push(spId(`NBK${m[1]}`));
   return [...new Set(ids)];
 };

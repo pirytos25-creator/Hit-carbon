@@ -80,7 +80,10 @@ function Cabinet({ cfg, organ, state, level, onClose, onReady }: OrganViewProps 
   const factById = useMemo(() => new Map<string, OrganPanelItem>([...panel.parts, ...panel.functions].map((f) => [f.id, f])), [panel]);
   const partsByKey = useMemo(() => {
     const m = new Map<string, OrganPanelItem[]>();
-    for (const f of panel.parts) { const k = f.part ? cfg.sceneKeyOfPanelPart(f.part) : null; if (k) m.set(k, [...(m.get(k) ?? []), f]); }
+    for (const f of panel.parts) {
+      const k = f.part ? cfg.sceneKeyOfPanelPart(f.part) : null;
+      for (const key of k === null ? [] : typeof k === 'string' ? [k] : k) m.set(key, [...(m.get(key) ?? []), f]);
+    }
     return m;
   }, [panel, cfg]);
 
@@ -158,7 +161,7 @@ function Cabinet({ cfg, organ, state, level, onClose, onReady }: OrganViewProps 
     const q = QUIZ[quizIdx];
     if (tab === 'quiz' && q?.kind === 'pick_part') {
       if (quizResult) return;
-      setQuizResult({ ok: h.part === q.answerPart, picked: h.part });
+      setQuizResult({ ok: h.part === q.answerPart || !!q.answerPartsAlso?.includes(h.part), picked: h.part });
       setSelected(q.answerPart);
       return;
     }
@@ -216,7 +219,7 @@ function Cabinet({ cfg, organ, state, level, onClose, onReady }: OrganViewProps 
         onPointerMove={onPointerMove}
         onPointerLeave={() => { setHover(null); sceneRef.current?.setHovered(null); }}
         onWheel={(e) => sceneRef.current?.zoom(e.deltaY > 0 ? 1.08 : 0.92)}>
-        {hover && (
+        {hover && !(tab === 'quiz' && !quizResult) && ( // w quizie bez nazw części: etykieta zdradzałaby odpowiedź
           <div className="organ-tip" style={{ left: hover.x + 14, top: hover.y + 10 }}>
             {name(hover.part)}{cfg.schematicParts.has(hover.part) ? ' · schemat' : ''}
           </div>

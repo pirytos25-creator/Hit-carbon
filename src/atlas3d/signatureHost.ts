@@ -21,7 +21,9 @@ import { za, type Flow3, type LoadedFile } from './engine';
 const QUALITIES: readonly QualityTier[] = ['Low', 'Medium', 'High', 'Ultra', 'Cinematic'];
 
 function qualityFromUrl(): QualityTier {
-  const q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('jakosc3d') : null;
+  const sp = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  if (sp?.has('pokaz')) return 'High'; // S9: jakość „Pokaz” na mocnym komputerze
+  const q = sp?.get('jakosc3d') ?? null;
   return (QUALITIES as readonly string[]).includes(q ?? '') ? (q as QualityTier) : 'Low';
 }
 
@@ -55,6 +57,7 @@ export class SignatureHost {
         camera,
         paths: this.paths(inView),
         meshes: (id) => this.meshes(id),
+        setStructureAlpha: (ids, alpha) => this.setStructureAlpha(ids, alpha),
         quality,
         tier: tierParams(quality),
         look: 'atlas',
@@ -122,6 +125,32 @@ export class SignatureHost {
     return res;
   }
 
+  /** stan krycia sprzed zmian wtyczki: (plik, id) → alfa odbiorcy */
+  private alphaBase = new Map<LoadedFile, Map<number, number>>();
+
+  setStructureAlpha(meshIds: readonly string[], alpha: number | null) {
+    for (const f of this.files) {
+      let touched = false;
+      for (const meshId of meshIds) {
+        const id = f.byMesh.get(meshId);
+        if (!id) continue;
+        const base = this.alphaBase.get(f) ?? new Map<number, number>();
+        this.alphaBase.set(f, base);
+        if (!base.has(id)) base.set(id, f.state.getAlpha(id));
+        const a0 = base.get(id)!;
+        f.state.setAlpha(id, alpha === null ? a0 : Math.min(a0, Math.max(0, alpha)));
+        if (alpha === null) base.delete(id);
+        touched = true;
+      }
+      if (touched) f.state.commit();
+    }
+  }
+
+  private restoreAlpha() {
+    for (const [f, base] of this.alphaBase) { for (const [id, a] of base) f.state.setAlpha(id, a); f.state.commit(); }
+    this.alphaBase.clear();
+  }
+
   update(timeSec: number, state01: number, changeView: boolean, paused: boolean, hidden: boolean) {
     if (!this.handle) return;
     this.group.visible = !hidden;
@@ -137,6 +166,7 @@ export class SignatureHost {
 
   dispose() {
     this.disposed = true;
+    this.restoreAlpha();
     try { this.handle?.dispose(); } catch (e) { console.error(e); }
     this.handle = null;
     this.group.removeFromParent();

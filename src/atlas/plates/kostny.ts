@@ -186,7 +186,7 @@ export const KOSTNY: AtlasPlateLayout = {
       { symbol: 'counter', labelPl: 'ile razy więcej niż ciężar ciała' },
       { symbol: 'flow', labelPl: 'kierunek przenoszenia nacisku' },
     ],
-    chips: ['zwolnione ×4'],
+    chips: ['zwolnione ×4', 'przerwa umowna'], // przerwa 0,8 s między falami: brak sprawdzonej kadencji dla naszego tempa
     acts: [1, 12],
   },
   creditsPl: "Modele: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Wnętrze kości w przekroju: schemat. W widoku z boku pominięto prawą kończynę górną (zasłaniała miednicę). Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."

@@ -27,7 +27,7 @@ import factsFile from '../data/facts/kostny.json';
 export const CONTACT_SEC = 0.25; // kontakt stopy ok. 0,24–0,27 s (fakt), środek zakresu
 export const SLOWDOWN = 4; // chip „zwolnione ×4”
 export const WAVE_SEC = CONTACT_SEC * SLOWDOWN; // 1 s
-export const GAP_SEC = 0.8; // umowna przerwa do następnego kroku tej nogi (bez informacji)
+export const GAP_SEC = 0.8; // umowna przerwa do następnego kroku tej nogi (bez informacji; chip „przerwa umowna”)
 export const PEAK_AT = 0.42; // szczyt nacisku w 35–50% czasu kontaktu (fakt) → środek przedziału
 const HERO_ID = 'kostny.metric.szczyt_nacisku_podloza_na_stope';
 const FREE_PX = 14; // wolne koło wokół kotwicy podpisu

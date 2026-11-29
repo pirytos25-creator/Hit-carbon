@@ -419,7 +419,7 @@
    "textPl": "Pomaga regulować temperaturę ciała; może oddawać nadmiar ciepła z krwi",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -479,7 +479,7 @@
    "textPl": "Pomaga regulować temperaturę ciała; może oddawać nadmiar ciepła z krwi",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -864,7 +864,7 @@
    "textPl": "Pomaga regulować temperaturę ciała; może oddawać nadmiar ciepła z krwi",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
@@ -1158,7 +1158,7 @@
    "textPl": "Rozszerzają się, by oddać ciepło; zwężają, by je zatrzymać",
    "status": "checked_agent",
    "referenceIds": [
-    "openstax_ap2e"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,

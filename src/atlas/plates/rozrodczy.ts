@@ -150,5 +150,25 @@ export const ROZRODCZY: AtlasPlateLayout = {
       tier: "secondary"
     }
   ],
+  // M7: wyróżnik DŁUGI CZAS (docs/atlas_rezyser/M7_SPECYFIKACJE_WYROZNIKOW.md W12, §13). Karta bez pętli ruchu:
+  // jedno rozjaśnienie jądra na żądanie (chwilowy wzrost testosteronu) i oś czasu z faktów (zaraz po, 12 h, tygodnie).
+  // Kotwica `epididymis` dopisana do §13 tylko po to, żeby rozjaśnienie jądra nie zasłaniało jej kropki (kontrakt §3).
+  signature: {
+    id: 'DLUGI_CZAS',
+    namePl: 'Długi czas',
+    variable: {
+      kind: 'metric',
+      labelPl: 'co zmienia się po jednym treningu, a co po tygodniach',
+      factIds: ['rozrodczy.metric.wolny_testosteron_we_krwi_mezczyzni', 'rozrodczy.metric.reds_dawniej_red_s_niedobor_energii_w_sporcie'],
+    },
+    flows: [],
+    anchors: ['testis', 'epididymis', 'ovary'],
+    legend: [
+      { symbol: 'glow', labelPl: 'chwilowa zmiana po treningu' },
+      { symbol: 'counter', labelPl: 'oś czasu: zaraz po treningu, kilka godzin później, po tygodniach' },
+    ],
+    chips: [],
+    acts: [12],
+  },
   creditsPl: "Modele: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP): miednica i narządy płciowe mężczyzny. HuBMAP Human Reference Atlas, VH Female (macica, jajniki, jajowody, pochwa, więzadła jajnika, naczynia maciczne, pęcherz moczowy, miednica, kręgi; CC BY 4.0). Render i opracowanie: BIOGENESIS, CC BY-SA 4.0."
 };

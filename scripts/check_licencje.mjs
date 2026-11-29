@@ -63,6 +63,10 @@ for (const p of dataFiles) {
     const cb = f.checkedBy;
     if (cb?.report && /\.md$/.test(cb.report)) probes.push({ what: `checkedBy.report faktu ${f.id}`, s: cb.report.split('/').pop() });
   }
+  // M5: teksty lekcji gablot (pole lesson) też nie niosą do bundla nazw raportów kontroli
+  const l = readJson(p).lesson;
+  for (const it of l ? [l.goal, ...(l.steps ?? []), ...(l.quiz ?? [])].filter(Boolean) : [])
+    if (it.checkedBy?.report) probes.push({ what: `checkedBy.report lekcji ${it.id}`, s: it.checkedBy.report.split('/').pop() });
 }
 const seen = new Set();
 for (const { what, s } of probes) {

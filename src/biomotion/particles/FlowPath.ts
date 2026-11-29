@@ -6,7 +6,7 @@ import * as THREE from 'three';
  * PRĘDKOŚĆ Z PRZEKROJU: czas przejścia odcinka du jest proporcjonalny do pola przekroju A(u),
  * bo przy stałym przepływie objętościowym Q prędkość v = Q / A (ciągłość przepływu).
  * Uwaga dydaktyczna: A(u) to przekrój CAŁEGO łożyska na danym poziomie (np. suma wszystkich naczyń włosowatych),
- * a nie promień jednej rurki. Dlatego w naczyniach włosowatych krew płynie najwolniej, choć każde z nich jest wąskie.
+ * a nie promień jednej rurki. Dlatego w naczyniach włosowatych krew płynie wolno (brzmienie B1), choć każde z nich jest wąskie.
  * Dla pojedynczego przewodu (jama serca, aorta) A(u) = π·r(u)² z geometrii.
  *
  * W pętli klatki nie liczy się krzywej: tylko interpolacja tablic (test M2: CPU 3,1 → 0,84 ms na 1500 krwinek).
