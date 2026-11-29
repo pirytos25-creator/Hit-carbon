@@ -264,10 +264,12 @@ def finish_bmesh_object(
     return obj
 
 
-def join_and_decimate(objs, name: str, material, target_polys: int, parent=None, collection=None, apply_world=True):
+def join_and_decimate(objs, name: str, material, target_polys: int, parent=None, collection=None, apply_world=True, weld: float = 0.0):
     """
     Cleanly joins imported anatomical mesh pieces, applies world transforms,
     decimates to target polygon count, adds box UVs, and assigns material.
+    weld > 0: po decymacji scala wierzchołki bliższe niż `weld` (zszywa brzegi osobnych części, np. parceli kory),
+    żeby normalne były gładkie także między częściami (bez tego każda część ma własne krawędzie: „płytki”).
     """
     valid = [o for o in objs if o is not None and o.type == 'MESH' and len(o.data.polygons) > 0]
     if not valid:
@@ -289,6 +291,16 @@ def join_and_decimate(objs, name: str, material, target_polys: int, parent=None,
         dec = joined.modifiers.new(name="Decimate", type='DECIMATE')
         dec.ratio = max(0.02, float(target_polys) / float(curr_polys))
         bpy.ops.object.modifier_apply(modifier=dec.name)
+
+    if weld > 0:
+        # PO decymacji (zszyta wcześniej siatka nie schodziła do budżetu): zszycie brzegów części
+        # i usunięcie zdegenerowanych ścianek; liczba ścianek nie rośnie
+        bm = bmesh.new()
+        bm.from_mesh(joined.data)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=weld)
+        bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=weld * 0.25)
+        bm.to_mesh(joined.data)
+        bm.free()
 
     for poly in joined.data.polygons:
         poly.use_smooth = True
