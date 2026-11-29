@@ -12,7 +12,8 @@ const SourcesPage = lazy(() => import('./credits/SourcesPage'));
 // ML5: wersja tekstowa filmu (#film-tekst) i ekran zastępczy na telefon.
 const FilmTextPage = lazy(() => import('./ui/FilmTextPage'));
 
-const isAtlas = () => window.location.hash.startsWith('#atlas');
+// M9 S7: #pokaz to atlas w trybie prezentera (src/atlas/AtlasApp.tsx)
+const isAtlas = () => window.location.hash.startsWith('#atlas') || window.location.hash.startsWith('#pokaz');
 const isSources = () => window.location.hash.startsWith('#zrodla');
 const isFilmText = () => window.location.hash.startsWith('#film-tekst');
 type Mode = 'atlas' | 'zrodla' | 'film-tekst' | 'film';

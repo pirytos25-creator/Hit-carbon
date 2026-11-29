@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
-import { isWarm3d, preload3d, type Preload3DProgress } from './preload3d';
+import { isWarm3d, preload3d, warmAll, type Preload3DProgress } from './preload3d';
 import { licenseUrl } from '../credits/sources';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
@@ -111,7 +111,13 @@ const BRAINDER_MARK = 'Brain for Blender';
 const BASIC_MAX_METRICS = 4; // model §3.5: najwyżej 4 liczby w poziomie podstawowym
 const STUDIO_BG = 'radial-gradient(120% 95% at 50% 36%, #13203A 0%, #070B14 74%)'; // S11 (Reżyser)
 
+/** M9 S7: tryb prezentera #pokaz – ścieżka pokazu z docs/atlas_rezyser/POKAZ_SCIEZKA.md §2 (część w atlasie). */
+const POKAZ = typeof window !== 'undefined' && window.location.hash.startsWith('#pokaz');
+const POKAZ_SYSTEM: AtlasSystemId = 'krwionosny';
+const POKAZ_STEPS = ['Spoczynek', 'Koniec 45 s pracy', 'Co się zmieniło', 'Widok 3D', 'Gablota serca', 'Wyjazd z gabloty', 'Film: akt III'];
+
 function systemFromHash(): AtlasSystemId {
+  if (window.location.hash.startsWith('#pokaz')) return POKAZ_SYSTEM;
   const id = window.location.hash.replace(/^#atlas\/?/, '') as AtlasSystemId;
   return ATLAS_SYSTEMS.some((s) => s.id === id && s.content) ? id : 'miesniowy';
 }
@@ -413,6 +419,65 @@ export function AtlasApp() {
     setOrgan(o);
   };
   const [level, setLevel] = useState<AtlasLevel>(readLevel);
+  // M9 S7: tryb prezentera – PageDown / PageUp (pilot do prezentacji) prowadzą przez ścieżkę pokazu
+  const [pokazStep, setPokazStep] = useState(0);
+  const [pokazHint, setPokazHint] = useState(false);
+  useEffect(() => {
+    if (!POKAZ) return;
+    document.documentElement.dataset.pokaz = '1';
+    setState('rest'); // krok 1 ścieżki: Spoczynek
+    // rozgrzewka: modele 3D planszy i gabloty serca w pamięci podręcznej, zanim prowadzący do nich dojdzie
+    void warmAll(BASE, [POKAZ_SYSTEM]);
+    for (const f of ['serce/serce.glb', 'serce/paths.json']) void fetch(`${BASE}atlas3d/_organs/${f}`).catch(() => undefined);
+    return () => {
+      delete document.documentElement.dataset.pokaz;
+    };
+  }, []);
+  const applyPokaz = (i: number) => {
+    if (i === 0) {
+      setOrgan(null);
+      setShow3d(false);
+      setChangeMode(false);
+      setState('rest');
+    } else if (i === 1) {
+      setChangeMode(false);
+      setState('sprint');
+    } else if (i === 2) {
+      setState('sprint');
+      setChangeMode(true);
+    } else if (i === 3) {
+      setChangeMode(false);
+      setOrgan(null);
+      setShow3d(true);
+    } else if (i === 4) {
+      setShow3d(true);
+      openOrgan('serce');
+    } else if (i === 5) {
+      closeOrgan();
+    } else if (i === 6) {
+      window.location.hash = 'film/akt3';
+    }
+  };
+  useEffect(() => {
+    if (!POKAZ) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'PageDown' && e.key !== 'PageUp') return;
+      e.preventDefault();
+      const n = Math.max(0, Math.min(POKAZ_STEPS.length - 1, pokazStep + (e.key === 'PageDown' ? 1 : -1)));
+      if (n !== pokazStep) {
+        setPokazStep(n);
+        applyPokaz(n);
+      }
+      setPokazHint(true);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  });
+  useEffect(() => {
+    if (!pokazHint) return;
+    const t = window.setTimeout(() => setPokazHint(false), 2500);
+    return () => window.clearTimeout(t);
+  }, [pokazHint, pokazStep]);
   const [anchors, setAnchors] = useState<AtlasAnchorsFile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 760px)').matches);
@@ -708,6 +773,12 @@ export function AtlasApp() {
       className="w-screen h-screen overflow-auto lg:overflow-hidden bg-[var(--atlas-bg)] text-slate-100 flex flex-col lg:flex-row pb-20 lg:pb-0"
       style={paletteCssVars() as CSSProperties}
     >
+      {POKAZ && pokazHint && (
+        // M9 S7: dyskretna plakietka kroku pokazu (znika po 2,5 s); tylko dla prowadzącego
+        <div className="fixed left-3 bottom-3 z-50 rounded-md bg-slate-950/80 px-2 py-1 text-[12px] text-slate-400 pointer-events-none" aria-live="polite">
+          Pokaz {pokazStep + 1}/{POKAZ_STEPS.length}: {POKAZ_STEPS[pokazStep]} · PageDown dalej, PageUp wstecz
+        </div>
+      )}
       {/* Nawigacja układów: ikona + nazwa (kolor nie jest jedynym nośnikiem informacji). Telefon (S3): pasek przewijany
           w bok ze wskazówką „›”, że układów jest więcej. */}
       {/* M9 S1: w czasie gabloty także menu układów znika (gablota na pełnym ekranie); "hidden" zamiast lg:contents, bo lg: wygrywa */}
