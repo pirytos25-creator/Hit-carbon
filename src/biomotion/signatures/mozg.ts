@@ -134,10 +134,10 @@ function glowMaterial(base: THREE.Color, light: THREE.Color) {
       void main(){
         if (vD > uReveal) discard;                     // nieprzezroczyste: poza frontem fali nic nie rysujemy
         vec3 n = normalize(vN);
-        float lam = .55 + .45 * max(dot(n, normalize(vec3(-.35, .55, .75))), 0.);
+        float lam = .82 + .3 * max(dot(n, normalize(vec3(-.35, .55, .75))), 0.);   // jaśniej niż kora pod spodem (rozjaśnienie)
         float rim = pow(1. - max(dot(n, normalize(vV)), 0.), 2.);
         float front = smoothstep(.1, 0., uReveal - vD) * step(uReveal, 1.);   // jasny brzeg fali, tylko w trakcie przejścia
-        vec3 c = mix(uBase, uLight, .55 + .35 * rim) * lam;
+        vec3 c = mix(uBase, uLight, .7 + .3 * rim) * lam;
         gl_FragColor = vec4(mix(c, vec3(1.), .55 * front), 1.);
       }`,
     polygonOffset: true,
