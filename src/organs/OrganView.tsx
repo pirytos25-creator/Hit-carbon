@@ -60,7 +60,7 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
   // wyjście ostatniego kroku: rama może przełączyć układ (np. gablota mózgu → widok nerwowy, ORGAN_EXIT_SYSTEM w AtlasApp)
   const onExit = (props as { onExit?: () => void }).onExit ?? onClose;
   // S4: napis kroku w belce ramy pod sceną (AtlasApp); bez tej funkcji napis zostaje w kolumnie panelu
-  const onStepCaption = (props as { onStepCaption?: (c: { title?: string; text: string } | null) => void }).onStepCaption;
+  const onStepCaption = (props as { onStepCaption?: (c: { title?: string; text: string; badge?: string } | null) => void }).onStepCaption;
   const hostRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OrganStage | null>(null);
@@ -138,8 +138,9 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
   const stepTitleNow = tab === 'film' && STEPS[step] ? lesson.stepTitle(STEPS[step].id) : null;
   useEffect(() => {
     if (!onStepCaption) return;
-    onStepCaption(tab === 'film' && (stepTitleNow || caption) ? { title: stepTitleNow ?? undefined, text: caption } : null);
-  }, [tab, stepTitleNow, caption]); // eslint-disable-line react-hooks/exhaustive-deps
+    // odznaka pochodzenia jak w panelu; przy kilku faktach: odznaka, gdy ma ją którykolwiek (dziś jedyna to „Wiedza podręcznikowa”)
+    onStepCaption(tab === 'film' && (stepTitleNow || caption) ? { title: stepTitleNow ?? undefined, text: caption, badge: captionBadge ?? undefined } : null);
+  }, [tab, stepTitleNow, caption, captionBadge]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => onStepCaption?.(null), []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (tab !== 'film' || !stepPlaying || reduced || paused || step >= STEPS.length - 1) return;
