@@ -171,7 +171,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
 
   return {
     shots: {
-      przod: { az: 0, el: 6, dist: D, target: [0, 0, 0] },
+      przod: { az: 0, el: 6, dist: D * 1.22, target: [0, 0, 0] }, // margines wokół płatów (jak kadr serca S2)
       dol: { az: 15, el: -30, dist: D * 0.85, target: [gb[0] * 0.5, gb[1] * 0.5, gb[2] * 0.5] },
       wrotna: { az: 25, el: -15, dist: D * 0.8, target: [pv[0], pv[1], pv[2]] },
       zrazik: { az: 10, el: 32, dist: 0.5, target: [LOB.x, LOB.y, LOB.z] },

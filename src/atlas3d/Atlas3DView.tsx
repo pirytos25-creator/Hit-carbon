@@ -140,6 +140,16 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
     const d = ctrl.details[0];
     if (d) go({ kind: 'detail', view: d.view });
   }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
+  // ... i raz przy wejściu do 3D, gdy plansza jest już w stanie wysiłku (bez przejścia)
+  useEffect(() => {
+    if (!ctrl || system !== 'pokarmowy' || st !== 'sprint' || changeView) return;
+    const d = ctrl.details[0];
+    if (!d) return;
+    let raf = 0;
+    const wait = () => { if (!ctrl.rail) { raf = requestAnimationFrame(wait); return; } go({ kind: 'detail', view: d.view }); }; // scena podpięta
+    wait();
+    return () => cancelAnimationFrame(raf);
+  }, [ctrl]); // eslint-disable-line react-hooks/exhaustive-deps
   const onKey = (e: React.KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const handled = () => { e.preventDefault(); e.stopPropagation(); }; // nie dublować skrótów planszy (AtlasApp)
