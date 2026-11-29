@@ -674,7 +674,8 @@ export function AtlasApp() {
     >
       {/* Nawigacja układów: ikona + nazwa (kolor nie jest jedynym nośnikiem informacji). Telefon (S3): pasek przewijany
           w bok ze wskazówką „›”, że układów jest więcej. */}
-      <div className="relative shrink-0 lg:contents">
+      {/* M9 S1: w czasie gabloty także menu układów znika (gablota na pełnym ekranie); "hidden" zamiast lg:contents, bo lg: wygrywa */}
+      <div className={organ && organReady ? "hidden" : "relative shrink-0 lg:contents"}>
         <nav
           aria-label="Układy"
           className="shrink-0 lg:w-[156px] border-b lg:border-b-0 lg:border-r border-slate-800 p-2 lg:p-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto bio-scroll relative max-lg:pr-12"

@@ -192,3 +192,13 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - Scalone `b45f124`: rejestr zasobów gablot (check:licencje zielony według integratora), `server.fs.allow`. **Kolejka integratora wyczerpana.** Następne zadania dla integratora: M9 (S1 rama pełnoekranowa, S4, S7, S12) oraz przełączenie układu przy wyjściu z gabloty mózgu (krok 6).
 - **M7 limfatyczny PATROL scalony** (`c1c85aa`); do usunięcia `__harness__` (agent). Prośby hosta i ramy w `ZLECENIA_otwarte.md`.
 - **M7 rozrodczy DŁUGI CZAS scalony** (`82a86b3`). Do M9: przycisk „▶ pokaż” w 3D (zdarzenie `atlas:signature-play`), opcjonalnie oś czasu w panelu.
+- **M8b-K1 gablota nerki scalona** (`de30cce`, pomocnik): przekrój domknięty wokselami, nefron jako schemat, 7 kroków, wejście z moczowego, 90–117 FPS. Dalej K2 (lekcja nerki, nagranie) i K3 (wątroba). Limfatyczny bez `__harness__`.
+
+## WZNOWIENIE 2026-11-29 (limit tygodniowy odnowiony; pracować oszczędnie do 6.12)
+- `atlas-uklady` = `1481d13`: M9 szlify Wizualizatora (S2 kadr, S3 dithering, S5 dźwięk serca, S9 Pokaz, S10, S11) i S1 integratora (gablota na pełnym ekranie). **Sprawdzone wzrokowo przez Dyrygenta** (headless, zbudowana wersja): gabloty serca i mózgu, konsola czysta.
+- Scalone przed przerwą: M8b-K1 (nerka), M7 limfatyczny i rozrodczy, krwionośny ściany, fakty 3a i 3b, lekcja mózgu, rejestr.
+- **Zadania (budzone sesje):**
+  - Wizualizator: 3 warunki quizu mózgu (bez tętna w kroku pnia, ukryte etykiety, `answerPartsAlso`), komentarz B1 w FlowPath, eksport `blood_trunk` (limfatyczny), przycisk S6 w gablocie serca (po linku integratora);
+  - pomocnik: M8b-K2 (teksty lekcji nerki do kontroli, nagranie), K3 (wątroba);
+  - integrator: S6 link `#film/akt3`, S10 przezroczyste tło kontenera 3D, wyjście z gabloty mózgu do nerwowego, S4, S7, S12, tory limfy w Rozszerzonym;
+  - M7: oddechowy, pokarmowy, moczowy, hormonalny, mięśniowy (WIP `355d8f2`), mózg; punkty kontrolne do Dyrygenta.
