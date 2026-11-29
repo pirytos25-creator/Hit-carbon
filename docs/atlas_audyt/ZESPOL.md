@@ -208,3 +208,4 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
 - Scalone `985ba95`: warunki quizu mózgu, B1, `blood_trunk`. Kontrola lekcji nerki w toku.
 - Scalone `b3b80ce`: barwy nerki (M8b-K2). Lekcja nerki zatwierdzona (`dyrygent/M8b_lesson_kontrola.md`); wpis integratora przy następnym wznowieniu. Hormonalny (`4cddc01`) i mięśniowy (`1652ad3`) wstrzymali się przed odebraniem polecenia „dokończ”.
 - **M7 moczowy FILTR scalony** (`a4b5e18`): gęstość krwinek −30% z faktu, w nefronie 19/20 kropli wraca do krwi. Pomiar GPU na Low niepotwierdzony (szum karty, szacunek ok. 0,4 ms): zmierzyć przy pokazie na wolnej karcie.
+- **M7 pokarmowy MAGAZYN scalony** (`047a800`): glukoza z wątroby 5×, przepływ wrotny ok. 4× mniejszy. Na ujęciu z przodu efekt słaby (żyły za wątrobą); do M9: dithering wątroby w hoście przy aktywnym wyróżniku albo ujęcie „zbliżenie wątroby”.
