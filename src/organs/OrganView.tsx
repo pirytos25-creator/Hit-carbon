@@ -59,6 +59,8 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
   const { cfg, organ, state, level, onClose, onReady } = props;
   // wyjście ostatniego kroku: rama może przełączyć układ (np. gablota mózgu → widok nerwowy, ORGAN_EXIT_SYSTEM w AtlasApp)
   const onExit = (props as { onExit?: () => void }).onExit ?? onClose;
+  // S4: napis kroku w belce ramy pod sceną (AtlasApp); bez tej funkcji napis zostaje w kolumnie panelu
+  const onStepCaption = (props as { onStepCaption?: (c: { title?: string; text: string } | null) => void }).onStepCaption;
   const hostRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OrganStage | null>(null);
@@ -133,6 +135,12 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
   const captionFacts = useMemo(() => (STEPS[step]?.facts ?? []).map((id) => factById.get(id)).filter((f): f is OrganPanelItem => !!f), [step, factById, STEPS]);
   const caption = captionFacts.map((f) => f.text).join(' ');
   const captionBadge = captionFacts.find((f) => f.badge)?.badge ?? null;
+  const stepTitleNow = tab === 'film' && STEPS[step] ? lesson.stepTitle(STEPS[step].id) : null;
+  useEffect(() => {
+    if (!onStepCaption) return;
+    onStepCaption(tab === 'film' && (stepTitleNow || caption) ? { title: stepTitleNow ?? undefined, text: caption } : null);
+  }, [tab, stepTitleNow, caption]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => onStepCaption?.(null), []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (tab !== 'film' || !stepPlaying || reduced || paused || step >= STEPS.length - 1) return;
     const t = setTimeout(() => setStep((s) => Math.min(STEPS.length - 1, s + 1)), stepDurationSec(caption || lesson.stepTitle(STEPS[step].id) || '') * 1000);
@@ -298,8 +306,8 @@ function Cabinet(props: OrganViewProps & { cfg: OrganConfig }) {
         {tab === 'film' && st && (
           <div className="organ-body" aria-live="polite">
             <p className="organ-small">Krok {step + 1} z {STEPS.length}</p>
-            {lesson.stepTitle(st.id) && <h3>{lesson.stepTitle(st.id)}</h3>}
-            {caption && <p>{caption} {captionBadge && <span className="organ-badge">{captionBadge}</span>}</p>}
+            {!onStepCaption && lesson.stepTitle(st.id) && <h3>{lesson.stepTitle(st.id)}</h3>}
+            {!onStepCaption && caption && <p>{caption} {captionBadge && <span className="organ-badge">{captionBadge}</span>}</p>}
             {shownMetrics.map((m) => (
               <div key={m.id} className="organ-metric">
                 <span>{m.labelPl}</span>
