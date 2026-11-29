@@ -60,20 +60,35 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
         const P = geo.getAttribute('position'), N = geo.getAttribute('normal'), I = geo.getIndex();
         const count = I ? I.count : P.count;
         stats[side] += Math.floor(count / 3);
+        // Lewa połowa modelu Z-Anatomy ma trójkąty (i normalne) skierowane do środka mięśnia, więc nakładka z FrontSide
+        // byłaby tam odrzucana (pomiar pikseli: 75 : 1). Zamiast DoubleSide (podwójna praca, +1,5 ms na Low) odwracamy
+        // obieg całej siatki, gdy większość jej trójkątów patrzy do środka (względem środka siatki).
+        const wp: THREE.Vector3[] = [];
+        const ctr = new THREE.Vector3();
+        for (let k = 0; k < count; k++) {
+          const p = new THREE.Vector3().fromBufferAttribute(P, I ? I.getX(k) : k).applyMatrix4(M);
+          wp.push(p);
+          ctr.add(p);
+        }
+        ctr.multiplyScalar(1 / Math.max(1, count));
+        let inward = 0;
+        for (let k = 0; k + 2 < count; k += 3) {
+          fn.crossVectors(e1.subVectors(wp[k + 1], wp[k]), e2.subVectors(wp[k + 2], wp[k]));
+          e1.copy(wp[k]).add(wp[k + 1]).add(wp[k + 2]).multiplyScalar(1 / 3).sub(ctr);
+          if (fn.dot(e1) < 0) inward++;
+        }
+        const flip = inward * 2 > count / 3;
+        if (flip) stats.flipped++;
+        const order = flip ? [0, 2, 1] : [0, 1, 2];
         for (let k = 0; k + 2 < count; k += 3) {
           for (let j = 0; j < 3; j++) {
             const i = I ? I.getX(k + j) : k + j;
-            vs[j].fromBufferAttribute(P, i).applyMatrix4(M);
+            vs[j].copy(wp[k + j]);
             if (N) ns[j].fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); else ns[j].set(0, 1, 0);
           }
-          // Odbite strony modelu mają obieg trójkątów odwrócony względem normalnych; nakładka z FrontSide byłaby wtedy
-          // odrzucana jako tył. Obieg ustawiamy według normalnych wierzchołków.
-          fn.crossVectors(e1.subVectors(vs[1], vs[0]), e2.subVectors(vs[2], vs[0]));
-          const order = N && fn.dot(e1.copy(ns[0]).add(ns[1]).add(ns[2])) < 0 ? [0, 2, 1] : [0, 1, 2];
-          if (order[1] === 2) stats.flipped++;
           for (const j of order) {
             pos.push(vs[j].x, vs[j].y, vs[j].z);
-            nor.push(ns[j].x, ns[j].y, ns[j].z);
+            nor.push(ns[j].x, ns[j].y, ns[j].z); // cieniowanie używa |n·z|, znak normalnej nie ma znaczenia
           }
         }
       }
@@ -101,9 +116,7 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
   // ok. 14 ms na High (pomiar CDP, UHD). Lekkie cieniowanie z normalnej daje objętość bez świateł sceny.
   const material = new THREE.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   material.depthFunc = THREE.LessEqualDepth;
-  // Lewa połowa modelu Z-Anatomy ma powierzchnie (i normalne) skierowane do środka: z FrontSide nakładka na lewej
-  // nodze byłaby odrzucana (pomiar pikseli: 75 : 1). Tył nakładki leży za przodem mięśnia, więc odrzuca go test głębi.
-  material.side = THREE.DoubleSide;
+  material.side = THREE.FrontSide; // obieg ustawiony w geometrii (wyżej), bez podwójnej pracy DoubleSide
   material.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
