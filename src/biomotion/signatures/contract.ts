@@ -29,6 +29,14 @@ export interface Signature3DContext {
   signature: AtlasSignature;
   /** grupa wyróżnika w scenie odbiorcy (widok układu, gablota, akt filmu); wtyczka dodaje obiekty tylko tu */
   scene: THREE.Group;
+  /**
+   * F0 (M7_WPIECIE_DO_FILMU §4): rama ciała → rama sceny odbiorcy (np. płuca i serce filmu ×4,2). Odbiorca ustawia ją
+   * jako macierz grupy `scene`, więc wtyczka buduje wszystko w RAMIE CIAŁA (Z-Anatomy w układzie three, metry):
+   * `paths` są w ramie ciała, a siatki z `meshes()` mają `matrixWorld` świata (rama × ciało), więc przeliczenie
+   * `inverse(scene.matrixWorld) × mesh.matrixWorld` daje ramę ciała bez wiedzy o `frame`. W atlasie 3D: jednostkowa.
+   * Rozmiary na ekranie (np. min. px) licz z odległości w ramie świata albo uwzględnij skalę `frame`.
+   */
+  frame?: THREE.Matrix4;
   camera: THREE.Camera;
   /** tory z signature.flows (tylko istniejące w flows3d.json i w bieżącym widoku) */
   paths: SignaturePath[];
@@ -59,6 +67,11 @@ export interface Signature3DContext {
   color: (tokenHex: string) => string;
   colors: { system: string; light: string };
   reducedMotion: boolean;
+  /**
+   * F0 (zasada 3.2 planu): licznik wyróżnika dla chipu HUD filmu w czasie wstawki (etykieta i wartość z metryki
+   * checked_agent, z dopiskiem „W badaniu: …”). Odbiorca bez HUD (atlas, gablota) nie podaje tej funkcji.
+   */
+  filmHud?: (hud: { labelPl: string; value: string; protocolNote?: string } | null) => void;
 }
 
 /** Klatka wyróżnika (co klatkę od odbiorcy). */
