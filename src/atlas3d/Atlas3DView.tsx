@@ -234,7 +234,8 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
             <button type="button" className={`${btn} bg-slate-800 text-slate-100 hover:bg-slate-700`}
               onClick={() => window.dispatchEvent(new CustomEvent('atlas:signature-play', { detail: { plate: system } }))}>▶ pokaż</button>
           )}
-          {onOpenOrgan && mode.kind === 'main' && entriesFor(system).map((en) => (
+          {/* wejście do gabloty także w zbliżeniach (pokarmowy w wysiłku sam przechodzi do „Wątroba i jej naczynia”) */}
+          {onOpenOrgan && entriesFor(system).map((en) => (
             <button key={en.organ} type="button" className={`${btn} bg-slate-800 text-slate-100 hover:bg-slate-700`} disabled={diving}
               onClick={() => openOrgan(en.organ)} title={`Wejdź do gabloty (albo kliknij narząd na modelu): ${en.labelPl}`}>Gablota: {en.labelPl} ›</button>
           ))}

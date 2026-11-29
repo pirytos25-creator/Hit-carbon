@@ -191,7 +191,8 @@ def main():
         "White_Matter_Tracts": bio.make_pbr_material("Brain_WhiteMatter", (0.92, 0.90, 0.86, 1.0), roughness=0.36),
     }
     for key, obs in picked.items():
-        joined = bio.join_and_decimate(obs, key, mats[key], target_polys=POLY_BUDGETS[key], parent=root, collection=work, apply_world=False)
+        joined = bio.join_and_decimate(obs, key, mats[key], target_polys=POLY_BUDGETS[key], parent=root, collection=work, apply_world=False,
+                                      weld=0.006)  # zszycie parceli kory po decymacji (jednostki ramy: ok. 0,6 mm anatomicznie)
         if joined and joined.data:
             joined.data.validate(verbose=False)
             print("BRAIN_ZA mesh", key, len(joined.data.polygons))
