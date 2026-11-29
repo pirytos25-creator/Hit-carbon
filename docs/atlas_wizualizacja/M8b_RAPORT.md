@@ -23,3 +23,34 @@ Data: 2026-11-27. Gałąź `claude/serene-jepsen-cb3db6` (bez push).
 - Cząstki w nefronie są słabo widoczne w trybie „Zwiedzaj” (sprawdzić w filmie). Krwinki na przekroju wyglądają jak „kropki”.
 - Nie zrobiono jeszcze nagrania wejścia i wyjścia ani zrzutów każdego kroku.
 - Wątroba (K3) nie jest zaczęta. Jest tylko podgląd segmentów HuBMAP.
+
+# K2 (nerka, dokończenie) i K3 (wątroba), 2026-11-29
+
+## Nerka (K2)
+- Barwy przekroju: kora brązowawa, rdzeń wyraźnie ciemniejszy.
+- Ściany rurek nefronu prześwitują ditheringiem (co drugi piksel; torebka zostaje pełna). Krwinki i przesącz w środku są teraz widoczne (kroki 2–4).
+- Draft lekcji: `side-session-notes/.../integrator/M8b/drafts_nerka.md`.
+
+## Wątroba (K3)
+- **Eksport:** `blender/biomotion/export_liver.py` (bez wokseli, bo scenariusz nie ma przekroju).
+  - Torebka HuBMAP podzielona na płat prawy i lewy (lewy = segmenty boczne lewe, granica więzadła sierpowatego).
+  - Żyła wrotna, tętnica wątrobowa (z pniem trzewnym), żyły wątrobowe, pęcherzyk i drogi żółciowe; bez przewodów trzustkowych.
+  - AO, rama ciała (środek = 0); 61 tys. trójkątów, 0,35 MB po meshopt.
+  - 10 torów z osi naczyń: wrotne, tętnicze, żył wątrobowych i żółci.
+- **Config:** `src/organs/config/watroba.ts` i `watroba.parts.ts`.
+  - 7 kroków według §B.
+  - Miąższ prześwituje ditheringiem w krokach z naczyniami (bez warstw przezroczystych). Przełącznik „Naczynia w środku”.
+  - **Zrazik to schemat-bryła w kodzie:** sześciokątna podstawa, żyła środkowa, 6 triad (gałązka żyły wrotnej, tętniczka, przewodzik żółciowy), 12 beleczek komórek.
+  - W zraziku krew płynie od triad do żyły środkowej, granulki glikogenu rosną na beleczkach, żółć płynie na obrzeże.
+  - Krotność wyrzutu glukozy w sprincie liczona z metryki `pokarmowy.metric.tempo_oddawania_glukozy_do_krwi`.
+- **Wejście:** `entries.ts`, plansza `pokarmowy` (wątroba i pęcherzyk HuBMAP).
+- **Draft lekcji:** `.../integrator/M8b/drafts_watroba.md`.
+
+## Pomiary i testy
+- `tsc`, `vite build`, `check:atlas` i `check:atlas3d`: OK. Konsola: 0 błędów i 0 ostrzeżeń.
+- FPS (Intel UHD, 1440×900) **zakłócony**: w tej samej przeglądarce renderowała strona innej sesji (:5211). Ta sama scena nerki dała 90 FPS przy K1, a teraz 40 FPS. Wątroba w tych warunkach: zwiedzanie 50 FPS, zrazik 26–58 FPS. Trójkątów jest mniej niż w nerce (160 tys. wobec 423 tys.), więc spodziewany czysty wynik jest powyżej 60. **Do powtórzenia na wolnej karcie.**
+
+## Braki
+- Nagranie wideo wejścia i kroków: są tylko zrzuty kroków (nerka 3 i 4, wątroba: zwiedzanie i kroki 2 i 4).
+- Granica płatów ma ząbkowaną krawędź (podział po trójkątach).
+- Teksty lekcji czekają na kontrolę; w obu plikach danych brakuje `legendBloodPl`.

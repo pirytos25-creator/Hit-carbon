@@ -14,6 +14,11 @@
 @import "@fontsource/noto-sans/400-italic.css";
 @import "tailwindcss";
 
+/* M9 S7: w trybie prezentera (#pokaz) bez podpowiedzi technicznych widoku 3D */
+[data-pokaz] .atlas3d-hint {
+  display: none;
+}
+
 :root {
   --bg-void: #04070d;
   --bg-glass: rgba(8, 13, 24, 0.78);

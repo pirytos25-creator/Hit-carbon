@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
+import { isWarm3d, preload3d, warmAll, type Preload3DProgress } from './preload3d';
 import { licenseUrl } from '../credits/sources';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
@@ -58,6 +59,11 @@ export interface OrganViewProps {
    */
   onExit?: () => void;
   /**
+   * M9 S4: napis bieżącego kroku „Jak to działa” do belki pod sceną (jak napisy w filmie). AtlasApp pokazuje najwyżej
+   * 2 linie, resztę po „Więcej”. null = brak napisu (np. tryb Zwiedzaj). Treść = sprawdzony tekst faktu, bez zmian.
+   */
+  onStepCaption?: (caption: { title?: string; text: string } | null) => void;
+  /**
    * Gablota gotowa (pierwsza klatka narysowana). AtlasApp montuje OrganView nad widokiem 3D z kryciem 0 i odsłania go
    * dopiero po onReady, więc kadr końcowy wjazdu i kadr startowy gabloty są identyczne (bez pustej klatki).
    */
@@ -110,7 +116,13 @@ const BRAINDER_MARK = 'Brain for Blender';
 const BASIC_MAX_METRICS = 4; // model §3.5: najwyżej 4 liczby w poziomie podstawowym
 const STUDIO_BG = 'radial-gradient(120% 95% at 50% 36%, #13203A 0%, #070B14 74%)'; // S11 (Reżyser)
 
+/** M9 S7: tryb prezentera #pokaz – ścieżka pokazu z docs/atlas_rezyser/POKAZ_SCIEZKA.md §2 (część w atlasie). */
+const POKAZ = typeof window !== 'undefined' && window.location.hash.startsWith('#pokaz');
+const POKAZ_SYSTEM: AtlasSystemId = 'krwionosny';
+const POKAZ_STEPS = ['Spoczynek', 'Koniec 45 s pracy', 'Co się zmieniło', 'Widok 3D', 'Gablota serca', 'Wyjazd z gabloty', 'Film: akt III'];
+
 function systemFromHash(): AtlasSystemId {
+  if (window.location.hash.startsWith('#pokaz')) return POKAZ_SYSTEM;
   const id = window.location.hash.replace(/^#atlas\/?/, '') as AtlasSystemId;
   return ATLAS_SYSTEMS.some((s) => s.id === id && s.content) ? id : 'miesniowy';
 }
@@ -393,6 +405,15 @@ export function AtlasApp() {
     const t = window.setTimeout(() => setOrganReady(true), 5000);
     return () => window.clearTimeout(t);
   }, [organ]);
+  // M9 S4: belka z napisem kroku gabloty pod sceną
+  const [stepCaption, setStepCaption] = useState<{ title?: string; text: string } | null>(null);
+  const [captionMore, setCaptionMore] = useState(false);
+  useEffect(() => {
+    setCaptionMore(false);
+  }, [stepCaption?.text]);
+  useEffect(() => {
+    if (!organ) setStepCaption(null);
+  }, [organ]);
   const closeOrgan = () => {
     setReturnFromOrgan(organ ?? undefined);
     setOrgan(null);
@@ -412,12 +433,83 @@ export function AtlasApp() {
     setOrgan(o);
   };
   const [level, setLevel] = useState<AtlasLevel>(readLevel);
+  // M9 S7: tryb prezentera – PageDown / PageUp (pilot do prezentacji) prowadzą przez ścieżkę pokazu
+  const [pokazStep, setPokazStep] = useState(0);
+  const [pokazHint, setPokazHint] = useState(false);
+  useEffect(() => {
+    if (!POKAZ) return;
+    document.documentElement.dataset.pokaz = '1';
+    setState('rest'); // krok 1 ścieżki: Spoczynek
+    // rozgrzewka: modele 3D planszy i gabloty serca w pamięci podręcznej, zanim prowadzący do nich dojdzie
+    void warmAll(BASE, [POKAZ_SYSTEM]);
+    for (const f of ['serce/serce.glb', 'serce/paths.json']) void fetch(`${BASE}atlas3d/_organs/${f}`).catch(() => undefined);
+    return () => {
+      delete document.documentElement.dataset.pokaz;
+    };
+  }, []);
+  const applyPokaz = (i: number) => {
+    if (i === 0) {
+      setOrgan(null);
+      setShow3d(false);
+      setChangeMode(false);
+      setState('rest');
+    } else if (i === 1) {
+      setChangeMode(false);
+      setState('sprint');
+    } else if (i === 2) {
+      setState('sprint');
+      setChangeMode(true);
+    } else if (i === 3) {
+      setChangeMode(false);
+      setOrgan(null);
+      setShow3d(true);
+    } else if (i === 4) {
+      setShow3d(true);
+      openOrgan('serce');
+    } else if (i === 5) {
+      closeOrgan();
+    } else if (i === 6) {
+      window.location.hash = 'film/akt3';
+    }
+  };
+  useEffect(() => {
+    if (!POKAZ) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'PageDown' && e.key !== 'PageUp') return;
+      e.preventDefault();
+      const n = Math.max(0, Math.min(POKAZ_STEPS.length - 1, pokazStep + (e.key === 'PageDown' ? 1 : -1)));
+      if (n !== pokazStep) {
+        setPokazStep(n);
+        applyPokaz(n);
+      }
+      setPokazHint(true);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  });
+  useEffect(() => {
+    if (!pokazHint) return;
+    const t = window.setTimeout(() => setPokazHint(false), 2500);
+    return () => window.clearTimeout(t);
+  }, [pokazHint, pokazStep]);
   const [anchors, setAnchors] = useState<AtlasAnchorsFile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 760px)').matches);
   // Widok 3D: przycisk tylko gdy plansza ma public/atlas3d/<uklad>/manifest.json i urządzenie to desktop.
   const [has3d, setHas3d] = useState(false);
   const [show3d, setShow3d] = useState(false);
+  // M9 S12: pliki 3D pobierane z paskiem postępu przed montażem widoku 3D (potem z pamięci podręcznej)
+  const [preload, setPreload] = useState<Preload3DProgress | 'done' | null>(null);
+  useEffect(() => {
+    if (!show3d) return setPreload(null);
+    if (isWarm3d(systemId)) return setPreload('done');
+    let alive = true;
+    setPreload({ loaded: 0, total: 0 });
+    preload3d(BASE, systemId, (pr) => alive && setPreload(pr)).then(() => alive && setPreload('done'));
+    return () => {
+      alive = false;
+    };
+  }, [show3d, systemId]);
   const desktop = !narrow && window.matchMedia('(pointer: fine)').matches;
   // „Całe ciało / Zbliżenie” (łatka sesji mięśniowej): na szerokim ekranie jedna skala naraz, żeby nic nie było za małe.
   const [panel, setPanel] = useState(0);
@@ -695,6 +787,12 @@ export function AtlasApp() {
       className="w-screen h-screen overflow-auto lg:overflow-hidden bg-[var(--atlas-bg)] text-slate-100 flex flex-col lg:flex-row pb-20 lg:pb-0"
       style={paletteCssVars() as CSSProperties}
     >
+      {POKAZ && pokazHint && (
+        // M9 S7: dyskretna plakietka kroku pokazu (znika po 2,5 s); tylko dla prowadzącego
+        <div className="fixed left-3 bottom-3 z-50 rounded-md bg-slate-950/80 px-2 py-1 text-[12px] text-slate-400 pointer-events-none" aria-live="polite">
+          Pokaz {pokazStep + 1}/{POKAZ_STEPS.length}: {POKAZ_STEPS[pokazStep]} · PageDown dalej, PageUp wstecz
+        </div>
+      )}
       {/* Nawigacja układów: ikona + nazwa (kolor nie jest jedynym nośnikiem informacji). Telefon (S3): pasek przewijany
           w bok ze wskazówką „›”, że układów jest więcej. */}
       {/* M9 S1: w czasie gabloty także menu układów znika (gablota na pełnym ekranie); "hidden" zamiast lg:contents, bo lg: wygrywa */}
@@ -810,6 +908,16 @@ export function AtlasApp() {
                   </button>
                 </div>
               );
+              const mb = (b: number) => (b / 1048576).toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+              if (Atlas3DView && preload && preload !== 'done')
+                return (
+                  <div className="h-full bg-[var(--atlas-bg)] flex flex-col items-center justify-center gap-3 text-slate-300" role="status">
+                    <p>Wczytywanie modeli 3D{preload.total > 0 ? `: ${mb(preload.loaded)} / ${mb(preload.total)} MB` : '…'}</p>
+                    <div className="h-2 w-64 max-w-[70%] rounded-full bg-slate-800 overflow-hidden" role="progressbar" aria-label="Wczytywanie modeli 3D" aria-valuemin={0} aria-valuemax={100} aria-valuenow={preload.total ? Math.round((100 * preload.loaded) / preload.total) : 0}>
+                      <div className="h-full rounded-full transition-[width] duration-200" style={{ width: `${preload.total ? (100 * preload.loaded) / preload.total : 0}%`, background: colorLight }} />
+                    </div>
+                  </div>
+                );
               return Atlas3DView ? (
                 <View3DBoundary fallback={unavailable}>
                   <Suspense fallback={<p className="h-full flex items-center justify-center bg-[var(--atlas-bg)] text-slate-400">Wczytywanie widoku 3D…</p>}>
@@ -854,13 +962,27 @@ export function AtlasApp() {
               return OrganView ? (
                 <View3DBoundary fallback={back}>
                   <Suspense fallback={<p className="h-full flex items-center justify-center text-slate-400">Wczytywanie gabloty…</p>}>
-                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={closeOrgan} onExit={exitOrgan} onReady={() => setOrganReady(true)} />
+                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={closeOrgan} onExit={exitOrgan} onStepCaption={setStepCaption} onReady={() => setOrganReady(true)} />
                   </Suspense>
                 </View3DBoundary>
               ) : (
                 back
               );
             })()}
+            {stepCaption && (
+              // M9 S4: napis kroku w belce pod sceną (najwyżej 2 linie, reszta po „Więcej”), nad przełącznikiem momentu
+              <div className="absolute inset-x-0 bottom-16 z-20 flex justify-center px-4 pointer-events-none" aria-live="polite">
+                <div className="pointer-events-auto max-w-3xl rounded-xl bg-slate-950/85 px-4 py-2 text-center shadow-lg shadow-black/40">
+                  {stepCaption.title && <p className="font-display text-sm font-semibold text-slate-100">{stepCaption.title}</p>}
+                  <p className={`text-[15px] leading-snug text-slate-200 ${captionMore ? '' : 'line-clamp-2'}`}>{stepCaption.text}</p>
+                  {stepCaption.text.length > 140 && (
+                    <button type="button" onClick={() => setCaptionMore((v) => !v)} className="mt-0.5 text-[13px] text-slate-400 underline underline-offset-2 hover:text-slate-200">
+                      {captionMore ? 'Mniej' : 'Więcej'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
             <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
