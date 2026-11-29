@@ -1138,7 +1138,7 @@
    "glyph": "nerve"
   },
   {
-   "id": "najszybsze_beztlenowe_ok_23",
+   "id": "wlokno_typu_2x",
    "namePl": "Włókno typu IIx",
    "nameLa": "najszybsze, beztlenowe · ok. 23%",
    "systems": [
@@ -1572,7 +1572,7 @@
    "glyph": "bone"
   },
   {
-   "id": "szybkie_mieszane_ok_35",
+   "id": "wlokno_typu_2a",
    "namePl": "Włókno typu IIa",
    "nameLa": "szybkie, mieszane · ok. 35%",
    "systems": [
@@ -2120,7 +2120,7 @@
    "glyph": "digest"
   },
   {
-   "id": "wolne_tlenowe_ok_42",
+   "id": "wlokno_typu_1",
    "namePl": "Włókno typu I",
    "nameLa": "wolne, tlenowe · ok. 42%",
    "systems": [
