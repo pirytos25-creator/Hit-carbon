@@ -7,6 +7,14 @@ import { NeuralPathwayTube } from './NeuralSimulation';
 import { MoleculeSwarm } from './MolecularSimulation';
 import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { applyBioPbrSurface } from '../shaders/bioPbrTextures';
+import { ImpulseBeads } from '../biomotion/r3f/ImpulseBeads';
+import { FilmHudWindow } from '../biomotion/r3f/heroHud';
+
+/** F3 (M7, T3): IMPULS w ujęciu act02-s2-nmj-recruitment (u aktu 0,38–0,72): pakiety w bursztynie na rurach nerwów */
+const IMPULSE_U: [number, number] = [0.38, 0.72];
+const TUBE_L: [number, number, number][] = [[-0.14, 0.78, 0.1], [-0.04, 0.35, 0.05], [0.02, -0.2, 0.03], [0.05, -0.95, 0.04]];
+const TUBE_R: [number, number, number][] = [[0.14, 0.76, -0.05], [0.05, 0.32, 0.02], [-0.02, -0.25, 0.04], [0.06, -0.98, 0.02]];
+const TUBE_NMJ: [number, number, number][] = [[0.05, -0.95, 0.04], [0.65, -1.05, 0.08], [1.45, -1.15, 0.0]];
 
 /**
  * Akt II — Mobilizacja układu nerwowego (używa realnego modelu kory i złącza zamiast prymitywów):
@@ -106,6 +114,7 @@ export function Act02NeuralMobilization() {
   return (
     <group>
       <pointLight position={[0, 2.2, 2.5]} intensity={2.4} color="#bae6fd" />
+      <FilmHudWindow system="nerwowy" uRange={[IMPULSE_U[0] + 0.01, IMPULSE_U[1] - 0.01]} />
       <pointLight position={[1.8, -1.2, 1.5]} intensity={2.2} color="#fbbf24" />
 
       {/* 1. Górny układ: Kora ruchowa (realny model Allen Brain) + Rdzeń kręgowy */}
@@ -117,9 +126,12 @@ export function Act02NeuralMobilization() {
           <cylinderGeometry args={[0.075, 0.068, 1.38, 16]} />
           <meshPhysicalMaterial color="#475569" roughness={0.42} clearcoat={0.25} transparent opacity={0.68} />
         </mesh>
-        <NeuralPathwayTube points={[[-0.14, 0.78, 0.1], [-0.04, 0.35, 0.05], [0.02, -0.2, 0.03], [0.05, -0.95, 0.04]]} radius={0.022} waveColor="#38f5ff" speed={2.2} />
-        <NeuralPathwayTube points={[[0.14, 0.76, -0.05], [0.05, 0.32, 0.02], [-0.02, -0.25, 0.04], [0.06, -0.98, 0.02]]} radius={0.020} waveColor="#22d3ee" speed={1.9} />
-        <NeuralPathwayTube points={[[0.05, -0.95, 0.04], [0.65, -1.05, 0.08], [1.45, -1.15, 0.0]]} radius={0.024} waveColor="#38bdf8" speed={2.4} />
+        <NeuralPathwayTube points={TUBE_L} radius={0.022} waveColor="#38f5ff" speed={2.2} />
+        <NeuralPathwayTube points={TUBE_R} radius={0.020} waveColor="#22d3ee" speed={1.9} />
+        <NeuralPathwayTube points={TUBE_NMJ} radius={0.024} waveColor="#38bdf8" speed={2.4} />
+        <ImpulseBeads points={TUBE_L} uRange={IMPULSE_U} radius={0.03} />
+        <ImpulseBeads points={TUBE_R} uRange={IMPULSE_U} radius={0.028} phaseSec={0.13} />
+        <ImpulseBeads points={TUBE_NMJ} uRange={IMPULSE_U} radius={0.033} phaseSec={0.06} />
       </group>
 
       {/* 2. Złącze nerwowo-mięśniowe (NMJ) + Rekrutacja jednostek motorycznych */}

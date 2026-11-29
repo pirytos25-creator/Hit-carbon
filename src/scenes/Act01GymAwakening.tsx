@@ -9,6 +9,7 @@ import { applyAthleteLayerVisibility, upgradeAthleteAndGymMaterials } from './An
 import { MoleculeSwarm } from './MolecularSimulation';
 import { createCutawayUniforms } from '../shaders/cutawayShader';
 import { compensateHexForAgX } from '../biomotion/look/agx';
+import { loadHeroHud } from '../biomotion/r3f/heroHud';
 
 interface AthleteGymSceneProps {
   modeVariant?: 'act1' | 'act6' | 'act11';
@@ -123,11 +124,7 @@ export function AthleteGymRig({ modeVariant = 'act1' }: AthleteGymSceneProps) {
   useEffect(() => {
     if (modeVariant !== 'act6') return;
     let alive = true;
-    void Promise.all([import('../atlas/plates'), import('../atlas/palette')]).then(([{ ATLAS_SYSTEMS }, { isShown }]) => {
-      const c = ATLAS_SYSTEMS.find((x) => x.id === 'powlokowy')?.content;
-      const m = c?.metrics.find((x) => x.id === c.heroMetricId);
-      if (alive && m && isShown(m.status)) warmHudData.current = { labelPl: m.labelPl, value: `${m.rest && m.rest !== '—' ? `${m.rest} → ` : ''}${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined };
-    });
+    void loadHeroHud('powlokowy').then((h) => { if (alive) warmHudData.current = h; });
     return () => { alive = false; if (warmHud.current) useBiogenesisStore.getState().setSignatureHud(null); };
   }, [modeVariant]);
   const beltTravelRef = useRef(0);

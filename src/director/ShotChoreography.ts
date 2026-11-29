@@ -290,6 +290,9 @@ export const ACT_SHOT_CHOREOGRAPHY: Record<ActId, CinematicShot[]> = {
       educationalGoalPl: 'Noradrenalina lokalna vs adrenalina z rdzenia nadnerczy.',
       startU: 0.72,
       endU: 1.0,
+      // F3 (M7_WPIECIE_DO_FILMU, T2): wstawka NADAWCA → ODBIORCA (widok 3D hormonalnego atlasu, wysiłek) zamiast
+      // prostych nadnerczy: krople adrenaliny z nadnerczy do wątroby i mięśni; u aktu ok. 0,74–0,96
+      signatureInset: { kind: 'signature_inset', system: 'hormonalny', signatureId: 'NADAWCA_ODBIORCA', scene: { type: 'atlas3d', focus: { structures: '^za:(Liver|Suprarenal gland\\.[lr]|Common iliac artery\\.[lr])$', dist: 1.9 } }, state01: 1, uRange: [0.08, 0.86] },
       posPoints: [[-0.65, -0.45, 2.25], [-1.35, -0.78, 1.65]],
       targetPoints: [[-1.35, -0.88, 0.15], [-1.45, -0.92, 0.18]],
       fovStart: 38,
