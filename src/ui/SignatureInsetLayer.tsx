@@ -11,6 +11,7 @@ import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { activeSignatureInset, type SignatureInset } from '../director/ShotChoreography';
 import type { ActId } from '../types/biogenesis';
 import type { AtlasSystemId } from '../atlas/types';
+import { loadHeroHud } from '../biomotion/r3f/heroHud';
 
 const Atlas3DView = lazy(() => import('../atlas3d/Atlas3DView'));
 
@@ -52,16 +53,11 @@ export function SignatureInsetLayer() {
   useEffect(() => {
     let alive = true;
     if (!inset || !shown) { clearOwn(); return; }
-    void (async () => {
-      const [{ ATLAS_SYSTEMS }, { isShown }] = await Promise.all([import('../atlas/plates'), import('../atlas/palette')]);
-      const c = ATLAS_SYSTEMS.find((s) => s.id === inset.system)?.content;
-      const m = c?.metrics.find((x) => x.id === c.heroMetricId);
+    void loadHeroHud(inset.system).then((h) => {
       if (!alive) return;
-      ownHud.current = m && isShown(m.status) ? m.labelPl : null;
-      useBiogenesisStore.getState().setSignatureHud(m && isShown(m.status)
-        ? { labelPl: m.labelPl, value: `${m.rest && m.rest !== '—' ? `${m.rest} → ` : ''}${m.sprint}${m.unit ? ` ${m.unit}` : ''}`, protocolNote: m.protocolMismatch ?? undefined }
-        : null);
-    })();
+      ownHud.current = h?.labelPl ?? null;
+      useBiogenesisStore.getState().setSignatureHud(h);
+    });
     return () => { alive = false; };
   }, [inset, shown]);
   useEffect(() => () => clearOwn(), []); // eslint-disable-line react-hooks/exhaustive-deps

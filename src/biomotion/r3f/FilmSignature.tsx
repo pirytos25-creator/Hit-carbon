@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { liveSimulationRef, useBiogenesisStore } from '../../core/SimulationCore';
 import { tierParams } from '../quality/tiers';
 import { compensateHexForAgX } from '../look/agx';
+import { loadHeroHud } from './heroHud';
 import { loadSignature3D, signaturePathFromPoints, type Signature3DHandle } from '../signatures';
 
 interface Props {
@@ -55,11 +56,7 @@ export function FilmSignature({ system, frame, state01, uRange, xray }: Props) {
       const sys = plates.ATLAS_SYSTEMS.find((s) => s.id === system);
       const sig = sys?.content?.signature;
       // licznik HUD: metryka-bohater planszy (sprawdzona), gdy wtyczka sama nie woła filmHud
-      const hero = sys?.content?.metrics.find((m) => m.id === sys.content?.heroMetricId);
-      const { isShown } = await import('../../atlas/palette');
-      heroHud.current = hero && isShown(hero.status)
-        ? { labelPl: hero.labelPl, value: `${hero.rest ?? '—'} → ${hero.sprint}${hero.unit ? ` ${hero.unit}` : ''}`, protocolNote: hero.protocolMismatch ?? undefined } // „W badaniu:” dopisuje chip filmu
-        : null;
+      heroHud.current = await loadHeroHud(system);
       if (!alive || !create || !sig) return;
       const { systemOfPlate } = await import('../../atlas/palette');
       const pal = systemOfPlate(sys!.id);
