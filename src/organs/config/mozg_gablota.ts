@@ -12,7 +12,7 @@ import type { OrganStage } from '../core/OrganStage';
 import type { OrganConfig, OrganContent, OrganStep } from '../core/types';
 import { BRAIN_NAME_PL, BRAIN_PARTS, BRAIN_SCHEMATIC, brainSceneKey, type BrainPart } from './mozg_gablota.parts';
 import { buildSynapse } from './mozg_synapsa';
-import { ACETYLCHOLINE } from '../../molecules/neurotransmitters';
+import { NEUROTRANSMITTERS } from '../../molecules/neurotransmitters';
 
 // barwy z tokenów palety (src/atlas/data/palette.json): odcienie `brain`, impuls i kora ruchowa w `nerve`, istota biała `context.bone`
 const BRAIN = '#9B7BEA', BRAIN_L = '#C3AEF5', NERVE = '#E8B23A', NERVE_L = '#F6D27A', WHITE = '#D8D1C4', STEM = '#9AA4B5';
@@ -30,9 +30,9 @@ const OTHER_COLOR: Partial<Record<BrainPart, string>> = {
 
 interface PathsFile { size: [number, number, number]; motorPath: [number, number, number][]; centers: Record<string, [number, number, number]> }
 
-type Flag = 'lobes' | 'lobeSeq' | 'orbit' | 'motorSweep' | 'motorLit' | 'dim' | 'pathway' | 'wave' | 'loop' | 'cut';
+type Flag = 'lobes' | 'lobeSeq' | 'orbit' | 'motorSweep' | 'motorLit' | 'dim' | 'pathway' | 'wave' | 'loop' | 'cut' | 'catechol';
 const F = (o: Partial<Record<Flag, boolean>>): Record<Flag, boolean> =>
-  ({ lobes: false, lobeSeq: false, orbit: false, motorSweep: false, motorLit: false, dim: false, pathway: false, wave: false, loop: false, cut: false, ...o });
+  ({ lobes: false, lobeSeq: false, orbit: false, motorSweep: false, motorLit: false, dim: false, pathway: false, wave: false, loop: false, cut: false, catechol: false, ...o });
 
 const STEPS: OrganStep[] = [
   { id: 'kresomozgowie', facts: ['mozg_gablota.role.hemispheres', 'mozg_gablota.role.cerebrum'], shot: 'gora', flags: F({ orbit: true }) },
@@ -44,8 +44,12 @@ const STEPS: OrganStep[] = [
     shot: 'przekroj', sprint: true, flags: F({ lobes: true, cut: true, motorLit: true, pathway: true, wave: true }) },
   { id: 'mozdzek', facts: ['mozg_gablota.role.cerebellum'], shot: 'przekroj', sprint: true,
     flags: F({ lobes: true, cut: true, motorLit: true, pathway: true, wave: true, loop: true }) },
-  { id: 'do_nogi', facts: ['mozg_gablota.role.spinal_cord'], shot: 'przekroj', sprint: true, exit: true,
+  { id: 'do_nogi', facts: ['mozg_gablota.role.spinal_cord'], shot: 'przekroj', sprint: true,
     flags: F({ lobes: true, cut: true, pathway: true, wave: true }) },
+  // neuroprzekaźniki (etap 2): synapsa i cząsteczki noradrenaliny i adrenaliny; liczby to stężenia WE KRWI (osocze)
+  // z planszy nerwowej (etykieta metryki mówi „w osoczu”), z dopiskiem badania; tytuł kroku z danych lekcji (integrator)
+  { id: 'neuroprzekazniki', facts: [], metrics: ['nerwowy.metric.noradrenalina_w_osoczu', 'nerwowy.metric.adrenalina_w_osoczu'],
+    shot: 'synapsa', sprint: true, exit: true, flags: F({ lobes: true, catechol: true }) },
 ];
 
 async function load(stage: OrganStage, base: string): Promise<OrganContent> {
@@ -140,8 +144,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   const ty = fr.target[1];
   void R;
   const stem = c.pons ?? [0, 0, 0];
-  // synapsa z przejściem acetylocholiny przez szczelinę (ujęcie „Synapsa”, schemat obok mózgu)
-  const synapse = synGltf ? buildSynapse(stage, synGltf.scene, ACETYLCHOLINE, { pre: mix(NERVE_L, TISSUE, 0.45), post: mix(BRAIN, TISSUE, 0.35), nt: '#f4f6ff', ntGlow: '#cfe6ff' }) : null;
+  // synapsa z przejściem neuroprzekaźnika przez szczelinę i cząsteczkami kolejno (ujęcie „Synapsa”, schemat obok mózgu)
+  const synapse = synGltf ? buildSynapse(stage, synGltf.scene, NEUROTRANSMITTERS, { pre: mix(NERVE_L, TISSUE, 0.45), post: mix(BRAIN, TISSUE, 0.35), nt: '#f4f6ff', ntGlow: '#cfe6ff' }) : null;
 
   return {
     shots: {
@@ -166,6 +170,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       uGlowIds.value = [0, 0, 0, 0];
       applyCut();
       applyColors();
+      synapse?.setMolecules(flags.catechol ? [1, 2] : null); // NEUROTRANSMITTERS: 1 noradrenalina, 2 adrenalina
     },
     setToggle(id, on) {
       if (id === 'cut') { toggleCut = on; applyCut(); }

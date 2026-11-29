@@ -1,6 +1,7 @@
 /**
  * Gablota mózgu: SYNAPSA jako schemat-bryła obok mózgu (poza jego kadrem, ujęcie „Synapsa”), z przejściem
- * neuroprzekaźnika przez szczelinę i obracającą się cząsteczką (kulki i wiązania, CPK) nad synapsą.
+ * neuroprzekaźnika przez szczelinę i obracającą się cząsteczką (kulki i wiązania, CPK) nad synapsą; cząsteczki
+ * zmieniają się kolejno co ok. 6 s (acetylocholina → noradrenalina → adrenalina), nad każdą jej nazwa (etykieta).
  * Geometria kolbki i kolca: public/models/synapse_hero.glb z aktu 9 filmu (CC0 1.0, geometria własna na danych PDB;
  * docs/ASSET_REGISTRY.json); plik aktu 9 bez zmian. Pęcherzyki, cząsteczki w szczelinie i receptory: schemat w kodzie.
  * Cykl (ruch poglądowy, zwolniony; liczby czasu nie są danymi): pęcherzyk dochodzi do błony → opróżnia się →
@@ -17,8 +18,9 @@ const S = 0.07;              // skala modelu synapsy (jednostki modelu → m gab
 const MOL_SCALE = 0.0042;    // Å → m gabloty (cząsteczka ok. 4–5 cm, wyraźnie „bez skali”)
 const CYCLE = 2.6;           // s
 const N_NT = 22;             // cząsteczek na jedno opróżnienie pęcherzyka (poglądowo)
+const MOL_SEC = 6;           // s na jedną cząsteczkę w cyklu
 
-export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mol: Molecule, colors: { pre: string; post: string; nt: string; ntGlow: string }) {
+export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mols: Molecule[], colors: { pre: string; post: string; nt: string; ntGlow: string }) {
   syn.updateMatrixWorld(true);
   const place = new THREE.Matrix4().makeTranslation(SYN_ORIGIN.x, SYN_ORIGIN.y, SYN_ORIGIN.z).multiply(new THREE.Matrix4().makeScale(S, S, S));
   const lam = (c: string) => new THREE.MeshLambertMaterial({ color: c, flatShading: false });
@@ -72,32 +74,54 @@ export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mol: Molecu
     rec: RECS[i % RECS.length], wob: ((i * 29) % 17) / 17, lag: ((i * 7) % 10) / 10 * 0.12,
   }));
 
-  // cząsteczka nad szczeliną (obrót), kula wyboru (niewidoczna) w tym samym miejscu
+  // cząsteczki nad szczeliną (obrót, kolejno), nazwa nad każdą (etykieta, nie twierdzenie); kula wyboru niewidoczna
   const molPos = at(0, 0.62, 0);
-  const ball = createBallStick(mol, MOL_SCALE, { detail: 1, segments: 8 });
-  ball.group.position.copy(molPos);
-  ball.group.renderOrder = 8;
-  stage.scene.add(ball.group);
+  const balls = mols.map((mol) => {
+    const b = createBallStick(mol, MOL_SCALE, { detail: 1, segments: 8 });
+    b.group.position.copy(molPos); b.group.visible = false; stage.scene.add(b.group);
+    return b;
+  });
+  const labels = mols.map((mol) => {
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 112;
+    const g = cv.getContext('2d')!;
+    g.fillStyle = 'rgba(7,11,20,0.78)'; g.beginPath(); g.roundRect(4, 4, 504, 104, 26); g.fill();
+    g.fillStyle = '#f4f6ff'; g.font = '600 58px system-ui, "Segoe UI", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(mol.namePl, 256, 58);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, toneMapped: false, depthWrite: false }));
+    sp.scale.set(0.06, 0.06 * 112 / 512, 1); sp.position.copy(molPos).add(new THREE.Vector3(-0.062, 0.006, 0)); // na lewo od cząsteczki (nad nią są przyciski gabloty) sp.renderOrder = 10; sp.visible = false;
+    stage.scene.add(sp); mats.push(sp.material);
+    return { sp, tex };
+  });
   const pickMat = new THREE.MeshBasicMaterial({ visible: false }); mats.push(pickMat);
-  stage.addSchematic(new THREE.SphereGeometry(0.027, 12, 8).translate(molPos.x, molPos.y, molPos.z), mol.id, pickMat);
+  stage.addSchematic(new THREE.SphereGeometry(0.027, 12, 8).translate(molPos.x, molPos.y, molPos.z), 'neurotransmitter', pickMat);
+  let only: number[] | null = null; // podzbiór cząsteczek w cyklu (krok lekcji) albo wszystkie
 
   let t = 0;
   const q = new THREE.Quaternion(), sc = new THREE.Vector3(), tmp = new THREE.Vector3(), camPos = new THREE.Vector3();
   const ease = (x: number) => x * x * (3 - 2 * x);
-  const center = at(0, 0.24, 0);
+  const center = at(0, 0.34, 0);
 
   return {
     /** ujęcie „Synapsa”: szczelina w środku kadru, cząsteczka nad nią */
-    shot: { az: 0, el: 6, dist: 0.38, target: [center.x, center.y, center.z] as [number, number, number] },
+    shot: { az: 0, el: 6, dist: 0.42, target: [center.x, center.y, center.z] as [number, number, number] },
     step(dt: number, run: boolean, camera: THREE.Camera) {
       // poziom szczegółu: daleko (inne ujęcia gabloty) nic nie liczymy i nie rysujemy
       camera.getWorldPosition(camPos);
       const near = camPos.distanceTo(center) < 0.9;
-      ves.visible = nt.visible = rec.visible = ball.group.visible = near;
-      if (!near) return;
+      ves.visible = nt.visible = rec.visible = near;
       if (run) t += dt;
+      // która cząsteczka: kolejno co MOL_SEC (wszystkie albo podzbiór kroku lekcji); wejście nowej skalą w 0,35 s
+      const list = only ?? mols.map((_, i) => i);
+      const cur = list[Math.floor(t / MOL_SEC) % list.length];
+      const inT = list.length < 2 ? 1 : Math.min(1, (t % MOL_SEC) / 0.35);
+      balls.forEach((b, i) => {
+        b.group.visible = near && i === cur;
+        if (i === cur) { b.group.rotation.y = run ? t * 0.45 : 0.6; b.group.scale.setScalar(Math.max(0.001, ease(run ? inT : 1))); }
+      });
+      labels.forEach((l, i) => { l.sp.visible = near && i === cur; });
+      if (!near) return;
       const c = run ? (t % CYCLE) / CYCLE : 0.44; // stopklatka: cząsteczki w połowie szczeliny
-      ball.group.rotation.y = run ? t * 0.45 : 0.6;
       // pęcherzyk 0 dochodzi do błony (0–0,25), opróżnia się (0,25–0,32), odtwarza na miejscu (0,8–1)
       VES.forEach((p, i) => {
         let pos = p, k = 1;
@@ -128,6 +152,8 @@ export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mol: Molecu
       nt.instanceMatrix.needsUpdate = true;
       recMat.emissiveIntensity = Math.min(1, hit / 8) * (c < 0.8 ? 1 : 0) * 0.9;
     },
-    dispose() { ball.dispose(); mats.forEach((m) => m.dispose()); vesGeo.dispose(); ntGeo.dispose(); recGeo.dispose(); },
+    /** podzbiór cząsteczek w cyklu (indeksy w `mols`) albo null = wszystkie */
+    setMolecules(list: number[] | null) { only = list && list.length ? list : null; },
+    dispose() { balls.forEach((b) => b.dispose()); labels.forEach((l) => l.tex.dispose()); mats.forEach((m) => m.dispose()); vesGeo.dispose(); ntGeo.dispose(); recGeo.dispose(); },
   };
 }
