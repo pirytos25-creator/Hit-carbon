@@ -205,7 +205,7 @@
    ],
    "license": "CC BY-SA 4.0",
    "changes": "decymacja, scalenie siatek, rury z krzywych, kompresja meshopt",
-   "note": "manifest.json mózgu nie podaje jeszcze autora kory (Winkler) – zadanie Wizualizatora; ekran #zrodla dopisuje go do czasu poprawki.",
+   "note": "manifest.json podaje autora kory (pole credits: Brain for Blender, A. M. Winkler) od eksportu 2026-11-29 (wykrywanie kory po kolekcjach nadrzędnych w atlas_export_glb.py); stopka widoku 3D i ekran #zrodla.",
    "attributionIn": "manifest.json (attribution), #zrodla",
    "inProduct": true,
    "status": "ok",
@@ -320,15 +320,17 @@
    "paths": [
     "public/models/brain_macro.glb"
    ],
-   "what": "Film: mózg (akty 2, 8, 10)",
+   "what": "Film: mózg (akty 2, 8, 10, 12)",
    "sources": [
-    "allen_v12"
+    "z_anatomy",
+    "bodyparts3d",
+    "brainder"
    ],
-   "license": "warunki Allen v1.2 (bez użytku komercyjnego)",
+   "license": "CC BY-SA 4.0",
    "inProduct": true,
-   "status": "do_wymiany",
-   "decision": "(m) przebudowa z kory Brain for Blender (Z-Anatomy, CC BY-SA), Wizualizator, pierwsza pozycja ML po M5",
-   "checked": "2026-11-27"
+   "status": "ok",
+   "checked": "2026-11-29",
+   "changes": "wybór i scalenie struktur Z-Anatomy, decymacja, skalowanie do ramy filmu; jądra VTA, LC, szwu i półleżące schematyczne (blender/gen_05_brain_macro_za.py)"
   },
   {
    "paths": [

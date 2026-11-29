@@ -67,7 +67,7 @@ CORTEX_COLS = {"Neo-cortex", "Telencephalon", "Limbic lobe", "Cerebrum", "Left c
                "Interlobular sulci", "Fornicate gyrus", "Occipitotemporal gyri", "Insula"}
 
 POLY_BUDGETS = {
-    "Cortex_Hemisphere_L": 11000, "Cortex_Hemisphere_R": 11000, "Prefrontal_Cortex": 5000, "Motor_Cortex": 2600,
+    "Cortex_Hemisphere_L": 10000, "Cortex_Hemisphere_R": 10000, "Prefrontal_Cortex": 5000, "Motor_Cortex": 2600,
     "Cerebellum": 7000, "Brainstem": 4000, "White_Matter_Tracts": 3000, "Hippocampus": 1800, "Thalamus": 1200,
     "Amygdala": 600, "Hypothalamus": 900,
 }

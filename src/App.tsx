@@ -12,6 +12,7 @@ import { Labels3DOverlay } from './ui/Labels3DOverlay';
 import { DiegeticHUD } from './ui/DiegeticHUD';
 import { SignatureInsetLayer } from './ui/SignatureInsetLayer';
 import { LongTimeAxis } from './ui/LongTimeAxis';
+import { FilmModelCredits } from './ui/FilmModelCredits';
 import { parseFilmLink } from './core/filmLink';
 import { getActById } from './core/TimelineEngine';
 import { ActId, ExperienceMode, QualityTier } from './types/biogenesis';
@@ -165,6 +166,7 @@ export function App() {
 
       <SignatureInsetLayer />
       <LongTimeAxis />
+      <FilmModelCredits />
       <DiegeticHUD />
     </div>
   );

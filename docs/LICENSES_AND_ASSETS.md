@@ -1,6 +1,6 @@
 # Źródła otwartych zasobów 3D, danych naukowych i licencje (BIOGENESIS Overdrive)
 
-Wszystkie zasoby zewnętrzne użyte w projekcie pochodzą z bezpłatnych, otwartych repozytoriów naukowych i projektowych (0 PLN kosztów). **Poprawki ML6 (2026-11-27, audyt komercyjny `docs/atlas_audyt/AUDYT_KOMERCYJNY.md`):** mózg filmu (Allen v1.2) i lektor (Edge) nie mają potwierdzonego prawa do użytku komercyjnego i są do wymiany (decyzje użytkownika (m) i (n)); rejestr plików produktu: `docs/ASSET_REGISTRY.json`; zbiorcze podpisy: `NOTICE`; ekran w aplikacji: `#zrodla`. Dane surowe przed przetworzeniem znajdują się tymczasowo w `assets_raw/` (ignorowanym przez Git), natomiast zoptymalizowane zasoby scenowe w `public/models/` i `public/textures/`.
+Wszystkie zasoby zewnętrzne użyte w projekcie pochodzą z bezpłatnych, otwartych repozytoriów naukowych i projektowych (0 PLN kosztów). **Poprawki ML6 (2026-11-27, audyt komercyjny `docs/atlas_audyt/AUDYT_KOMERCYJNY.md`):** lektor (Edge) nie ma potwierdzonego prawa do użytku komercyjnego i jest do wymiany (decyzja (n)); mózg filmu (dawniej Allen v1.2) wymieniony 2026-11-29 na model z Z-Anatomy i kory Brainder (decyzja (m)); rejestr plików produktu: `docs/ASSET_REGISTRY.json`; zbiorcze podpisy: `NOTICE`; ekran w aplikacji: `#zrodla`. Dane surowe przed przetworzeniem znajdują się tymczasowo w `assets_raw/` (ignorowanym przez Git), natomiast zoptymalizowane zasoby scenowe w `public/models/` i `public/textures/`.
 
 ---
 
@@ -16,7 +16,7 @@ Wszystkie zasoby zewnętrzne użyte w projekcie pochodzą z bezpłatnych, otwart
   - `VH_Male/v1.2/VH_M_Heart.glb` (serce dorosłego człowieka)
   - `VH_Male/v1.2/VH_M_Blood_Vasculature_Heart.glb` (naczynia wieńcowe i pnie naczyniowe serca)
   - `VH_Male/v1.2/VH_M_Lung.glb` (płuca i drzewo oskrzelowe)
-  - `VH_Male/v1.2/Allen_M_Brain.glb` (mózg z zakrętami, bruzdami, móżdżkiem, hipokampem i strukturami podkorowymi na bazie Allen Human Brain Atlas & Visible Human). **Uwaga (ML6):** wersja **v1.2** tego modelu **nie** była na CC BY 4.0; warunki Allen Institute dla tej wersji nie dopuszczają użytku komercyjnego. Licencję CC BY 4.0 Allen podaje dopiero od 1.09.2022 (HRA v1.3, https://3d.nih.gov/entries/20960). `public/models/brain_macro.glb` z v1.2 jest **do wymiany**: decyzja użytkownika (m) – przebudowa z kory Brain for Blender (Z-Anatomy, CC BY-SA).
+  - ~~`VH_Male/v1.2/Allen_M_Brain.glb`~~ **zastąpiony (decyzja (m), 2026-11-29):** `public/models/brain_macro.glb` jest teraz budowany z Z-Anatomy (kora Brain for Blender, A. M. Winkler, CC BY-SA 3.0; BodyParts3D © DBCLS, CC BY-SA 2.1 JP) skryptem `blender/gen_05_brain_macro_za.py`; licencja wyniku CC BY-SA 4.0, atrybucja w stopce filmu (akty 2, 8, 10, 12) i na ekranie `#zrodla`. Model Allen v1.2 (bez użytku komercyjnego) nie jest już używany.
 - **Źródło:** https://github.com/hubmapconsortium/ccf-3d-reference-object-library
 - **Licencja:** **Creative Commons Attribution 4.0 International (CC BY 4.0)** dla serca, naczyń serca i płuc (z wyjątkiem Allen_M_Brain v1.2, wyżej).
 - **Atrybucja wymagana:** Human Biomolecular Atlas Program (HuBMAP) / Indiana University Cyberscience & DBCLS / NIH Visible Human / Allen Institute for Brain Science (modyfikacja: decymacja, nadanie shape keys skurczu/oddechu/przekroju oraz tekstur PBR w Blenderze 5.2).
