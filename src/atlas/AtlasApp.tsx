@@ -59,6 +59,11 @@ export interface OrganViewProps {
    */
   onExit?: () => void;
   /**
+   * M9 S4: napis bieżącego kroku „Jak to działa” do belki pod sceną (jak napisy w filmie). AtlasApp pokazuje najwyżej
+   * 2 linie, resztę po „Więcej”. null = brak napisu (np. tryb Zwiedzaj). Treść = sprawdzony tekst faktu, bez zmian.
+   */
+  onStepCaption?: (caption: { title?: string; text: string } | null) => void;
+  /**
    * Gablota gotowa (pierwsza klatka narysowana). AtlasApp montuje OrganView nad widokiem 3D z kryciem 0 i odsłania go
    * dopiero po onReady, więc kadr końcowy wjazdu i kadr startowy gabloty są identyczne (bez pustej klatki).
    */
@@ -399,6 +404,15 @@ export function AtlasApp() {
     }
     const t = window.setTimeout(() => setOrganReady(true), 5000);
     return () => window.clearTimeout(t);
+  }, [organ]);
+  // M9 S4: belka z napisem kroku gabloty pod sceną
+  const [stepCaption, setStepCaption] = useState<{ title?: string; text: string } | null>(null);
+  const [captionMore, setCaptionMore] = useState(false);
+  useEffect(() => {
+    setCaptionMore(false);
+  }, [stepCaption?.text]);
+  useEffect(() => {
+    if (!organ) setStepCaption(null);
   }, [organ]);
   const closeOrgan = () => {
     setReturnFromOrgan(organ ?? undefined);
@@ -948,13 +962,27 @@ export function AtlasApp() {
               return OrganView ? (
                 <View3DBoundary fallback={back}>
                   <Suspense fallback={<p className="h-full flex items-center justify-center text-slate-400">Wczytywanie gabloty…</p>}>
-                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={closeOrgan} onExit={exitOrgan} onReady={() => setOrganReady(true)} />
+                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={closeOrgan} onExit={exitOrgan} onStepCaption={setStepCaption} onReady={() => setOrganReady(true)} />
                   </Suspense>
                 </View3DBoundary>
               ) : (
                 back
               );
             })()}
+            {stepCaption && (
+              // M9 S4: napis kroku w belce pod sceną (najwyżej 2 linie, reszta po „Więcej”), nad przełącznikiem momentu
+              <div className="absolute inset-x-0 bottom-16 z-20 flex justify-center px-4 pointer-events-none" aria-live="polite">
+                <div className="pointer-events-auto max-w-3xl rounded-xl bg-slate-950/85 px-4 py-2 text-center shadow-lg shadow-black/40">
+                  {stepCaption.title && <p className="font-display text-sm font-semibold text-slate-100">{stepCaption.title}</p>}
+                  <p className={`text-[15px] leading-snug text-slate-200 ${captionMore ? '' : 'line-clamp-2'}`}>{stepCaption.text}</p>
+                  {stepCaption.text.length > 140 && (
+                    <button type="button" onClick={() => setCaptionMore((v) => !v)} className="mt-0.5 text-[13px] text-slate-400 underline underline-offset-2 hover:text-slate-200">
+                      {captionMore ? 'Mniej' : 'Więcej'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
             <SourcesLink className="absolute right-3 bottom-1 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[12px] text-slate-300" />
           </div>
         )}
