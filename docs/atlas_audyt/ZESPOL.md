@@ -264,3 +264,19 @@ Decyzja Dyrygenta: sceny zbliżeń oddechowego, moczowego i powłokowego poza ra
   - **Ad 1, neuroprzekaźniki w 3D. Właściciel: pomocnik 3D.** Przybliżenie synapsy z przejściem neuroprzekaźnika przez szczelinę i obok obracająca się cząsteczka (kulki i wiązania) z jednym sprawdzonym zdaniem o roli w sprincie i dopiskiem badania jak w HUD. Minimum: noradrenalina, adrenalina, acetylocholina; dopamina i serotonina opcjonalnie. Podstawa: synapsa z aktu 9 (import, bez zmian w `Act09InsideSynapse.tsx`). Struktury z PubChem (domena publiczna): pobieranie plików tylko za zgodą użytkownika (najpierw lista: nazwa, źródło, rozmiar, do Dyrygenta i koordynatora); preferowane współrzędne kilku małych cząsteczek wpisane ręcznie. Budżet: ≤ 1 ms GPU na Low, LOD cząsteczek.
   - **Rozdział plików:** pomocnik: nowe pliki (np. `src/molecules/*`) i ujęcie/krok synapsy w `src/organs/config/mozg_gablota*.ts`; nie rusza scen filmu (`Act02`, `Act08`, `Act09`) ani kontraktów. Wizualizator: sceny filmu z mózgiem, zasób mózgu filmu, kontrakty wspólnego kodu (OrganView, wtyczki, wstawki); nie rusza `mozg_gablota*.ts` w tym etapie. Zmiany kontraktów na prośbę pomocnika robi Wizualizator. Zdania o roli cząsteczek tylko z faktów `checked_agent`; brakujące jako draft do integratora, potem kontrola Dyrygenta.
   - Start obu prac po zakończeniu pomiaru FPS. Bez push, najwyżej 3 rundy poprawek wizualnych na zadanie, tylko darmowe narzędzia, oszczędnie (limit do 6.12).
+- **POMIAR PŁYNNOŚCI (2026-11-29, Dyrygent)** po „Zamknięte, mierzcie”. Widoczne okno Chrome 1456×1000 (ekran 1536×864, skala 1,25), bez dławienia tła, build sprzed rundy przeglądu (`f16f635`), `autoAdaptQuality` wyłączone. **Renderowała zintegrowana karta: ANGLE Intel UHD Graphics (0xA7A8), D3D11** (domyślna dla Chrome w tym laptopie, zgodnie z budżetem „≥ 50 FPS na Intel UHD”). Na akt 4 okna po 5 s (u 0,1 / 0,35 / 0,6 / 0,85). Karta NVIDIA przez większość pomiaru 0%; pod koniec High (akty 9–12) inny proces obciążał NVIDIA (17–72%), na wynik Intel wpływ niepewny, ale wnioski bez zmian. Surowe dane: `docs/atlas_audyt/fps/fps_2026-11-29_intel_uhd.json`.
+  | Akt | Low średnio | Low najgorsza 1 s | High średnio | High najgorsza 1 s |
+  |---|---|---|---|---|
+  | 1 | 41,7 | 26,8 | 7,4 | 5,7 |
+  | 2 | 50,5 | 18,5 | 9,7 | 1,5 |
+  | 3 | 22,2 | 5,2 | 6,4 | 3,7 |
+  | 4 | 32,5 | 22,9 | 8,2 | 7,0 |
+  | 5 | 22,4 | 18,4 | 7,8 | 5,6 |
+  | 6 | 22,9 | 14,4 | 6,3 | 1,4 |
+  | 7 | 29,8 | 24,5 | 8,2 | 6,9 |
+  | 8 | 26,0 | 4,3 | 7,6 | 2,4 |
+  | 9 | 29,1 | 18,8 | 8,9 | 7,5 |
+  | 10 | 50,6 | 28,0 | 9,3 | 7,4 |
+  | 11 | 21,3 | 13,7 | 6,2 | 0,8 |
+  | 12 | 57,1 | 50,6 | 12,5 | 5,6 |
+  **Wniosek:** na Low średnio ≥ 50 FPS tylko akty 2, 10 i 12, a w całości (także najgorsza sekunda) tylko akt 12. Poniżej 50: akty 1, 3, 4, 5, 6, 7, 8, 9, 11; najgorsze 3, 5, 6, 8 i 11 (ok. 21–26 średnio, spadki do 4–5 FPS w aktach 3 i 8). High na Intel UHD jest nieużywalny (6–12 FPS). Gabloty (Low strony, rAF / `__organBench`): mózg 74,8 / 66,5; nerka 52,5 / 51,2; **serce 38,3 / 41,3** (ok. 950 tys. trójkątów); wątroba niezmierzona (skrypt nie trafił w przycisk gabloty, wynik 20 FPS dotyczy widoku 3D pokarmowego). Bez poprawek wydajności do decyzji.

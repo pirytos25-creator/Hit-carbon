@@ -1,0 +1,481 @@
+{
+ "gpuBefore": "0",
+ "film": {
+  "Low": {
+   "1": {
+    "mean": 41.7,
+    "min1s": 26.8,
+    "p95ms": 42.1,
+    "maxms": 132.1,
+    "windows": [
+     43.1,
+     49.9,
+     45,
+     28.8
+    ],
+    "state": {
+     "act": 1,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "2": {
+    "mean": 50.5,
+    "min1s": 18.5,
+    "p95ms": 42.1,
+    "maxms": 201.3,
+    "windows": [
+     60.7,
+     57.7,
+     60.5,
+     23.4
+    ],
+    "state": {
+     "act": 2,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "3": {
+    "mean": 22.2,
+    "min1s": 5.2,
+    "p95ms": 83.5,
+    "maxms": 1041.8,
+    "windows": [
+     16,
+     9.9,
+     28.3,
+     34.4
+    ],
+    "state": {
+     "act": 3,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "4": {
+    "mean": 32.5,
+    "min1s": 22.9,
+    "p95ms": 48.6,
+    "maxms": 69.6,
+    "windows": [
+     30.9,
+     24.4,
+     38.5,
+     36.2
+    ],
+    "state": {
+     "act": 4,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "5": {
+    "mean": 22.4,
+    "min1s": 18.4,
+    "p95ms": 62.6,
+    "maxms": 83.3,
+    "windows": [
+     23.9,
+     24.2,
+     22.7,
+     18.8
+    ],
+    "state": {
+     "act": 5,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "6": {
+    "mean": 22.9,
+    "min1s": 14.4,
+    "p95ms": 69.5,
+    "maxms": 118,
+    "windows": [
+     15.7,
+     26.4,
+     24.7,
+     24.9
+    ],
+    "state": {
+     "act": 6,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "7": {
+    "mean": 29.8,
+    "min1s": 24.5,
+    "p95ms": 48.7,
+    "maxms": 76.4,
+    "windows": [
+     29.8,
+     28.3,
+     27,
+     33.9
+    ],
+    "state": {
+     "act": 7,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "8": {
+    "mean": 26,
+    "min1s": 4.3,
+    "p95ms": 97,
+    "maxms": 513.8,
+    "windows": [
+     24.4,
+     9.8,
+     13,
+     56.7
+    ],
+    "state": {
+     "act": 8,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "9": {
+    "mean": 29.1,
+    "min1s": 18.8,
+    "p95ms": 62.1,
+    "maxms": 83.4,
+    "windows": [
+     35.3,
+     21.5,
+     30.4,
+     29.1
+    ],
+    "state": {
+     "act": 9,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "10": {
+    "mean": 50.6,
+    "min1s": 28,
+    "p95ms": 41.5,
+    "maxms": 97,
+    "windows": [
+     47.5,
+     31.8,
+     34.9,
+     88.4
+    ],
+    "state": {
+     "act": 10,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "11": {
+    "mean": 21.3,
+    "min1s": 13.7,
+    "p95ms": 62.6,
+    "maxms": 812.2,
+    "windows": [
+     20.8,
+     18.6,
+     20.7,
+     25.3
+    ],
+    "state": {
+     "act": 11,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "15"
+   },
+   "12": {
+    "mean": 57.1,
+    "min1s": 50.6,
+    "p95ms": 34.4,
+    "maxms": 55.6,
+    "windows": [
+     56.7,
+     54.5,
+     56.8,
+     60.6
+    ],
+    "state": {
+     "act": 12,
+     "q": "Low",
+     "auto": false
+    },
+    "gpu": "4"
+   }
+  },
+  "High": {
+   "1": {
+    "mean": 7.4,
+    "min1s": 5.7,
+    "p95ms": 201.4,
+    "maxms": 486.1,
+    "windows": [
+     6.4,
+     6.5,
+     6.5,
+     10.1
+    ],
+    "state": {
+     "act": 1,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "2": {
+    "mean": 9.7,
+    "min1s": 1.5,
+    "p95ms": 159.7,
+    "maxms": 1270.5,
+    "windows": [
+     9.3,
+     9.8,
+     12,
+     7.8
+    ],
+    "state": {
+     "act": 2,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "3": {
+    "mean": 6.4,
+    "min1s": 3.7,
+    "p95ms": 254.9,
+    "maxms": 736.5,
+    "windows": [
+     4.8,
+     4.3,
+     8.3,
+     8.4
+    ],
+    "state": {
+     "act": 3,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "4": {
+    "mean": 8.2,
+    "min1s": 7,
+    "p95ms": 153.5,
+    "maxms": 180.4,
+    "windows": [
+     8.4,
+     8.1,
+     8,
+     8.2
+    ],
+    "state": {
+     "act": 4,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "5": {
+    "mean": 7.8,
+    "min1s": 5.6,
+    "p95ms": 187.6,
+    "maxms": 201.6,
+    "windows": [
+     11.8,
+     6.9,
+     6.2,
+     6.3
+    ],
+    "state": {
+     "act": 5,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "6": {
+    "mean": 6.3,
+    "min1s": 1.4,
+    "p95ms": 242.9,
+    "maxms": 1215.3,
+    "windows": [
+     3.6,
+     7.1,
+     7.7,
+     6.9
+    ],
+    "state": {
+     "act": 6,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "7": {
+    "mean": 8.2,
+    "min1s": 6.9,
+    "p95ms": 159.2,
+    "maxms": 187.7,
+    "windows": [
+     8.4,
+     7.4,
+     7.8,
+     9.3
+    ],
+    "state": {
+     "act": 7,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "8": {
+    "mean": 7.6,
+    "min1s": 2.4,
+    "p95ms": 222.3,
+    "maxms": 1208.3,
+    "windows": [
+     8,
+     5.2,
+     5,
+     12.4
+    ],
+    "state": {
+     "act": 8,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "0"
+   },
+   "9": {
+    "mean": 8.9,
+    "min1s": 7.5,
+    "p95ms": 146,
+    "maxms": 465.3,
+    "windows": [
+     10.2,
+     8.2,
+     8.4,
+     8.8
+    ],
+    "state": {
+     "act": 9,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "17"
+   },
+   "10": {
+    "mean": 9.3,
+    "min1s": 7.4,
+    "p95ms": 146,
+    "maxms": 201.1,
+    "windows": [
+     9.3,
+     8.3,
+     8.9,
+     10.6
+    ],
+    "state": {
+     "act": 10,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "72"
+   },
+   "11": {
+    "mean": 6.2,
+    "min1s": 0.8,
+    "p95ms": 202,
+    "maxms": 1277.9,
+    "windows": [
+     3.4,
+     6.8,
+     7.1,
+     7.4
+    ],
+    "state": {
+     "act": 11,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "3"
+   },
+   "12": {
+    "mean": 12.5,
+    "min1s": 5.6,
+    "p95ms": 104.4,
+    "maxms": 1463.6,
+    "windows": [
+     10.4,
+     13.7,
+     13.4,
+     12.6
+    ],
+    "state": {
+     "act": 12,
+     "q": "High",
+     "auto": false
+    },
+    "gpu": "29"
+   }
+  }
+ },
+ "organs": {
+  "serce": {
+   "entered": "Gablota: serce ›",
+   "mean": 38.3,
+   "min1s": 34.5,
+   "p95ms": 48.8,
+   "maxms": 75.5,
+   "bench": "{\"msPerFrame\":24.19,\"fps\":41.3,\"calls\":21,\"triangles\":948509}",
+   "gpu": "5"
+  },
+  "nerka": {
+   "entered": "Gablota: nerka ›",
+   "mean": 52.5,
+   "min1s": 51.4,
+   "p95ms": 34.6,
+   "maxms": 41.7,
+   "bench": "{\"msPerFrame\":19.52,\"fps\":51.2,\"calls\":45,\"triangles\":423164}",
+   "gpu": "0"
+  },
+  "watroba": {
+   "entered": false,
+   "mean": 20,
+   "min1s": 17,
+   "p95ms": 76.8,
+   "maxms": 111.7,
+   "bench": "brak",
+   "gpu": "0"
+  },
+  "mozg": {
+   "entered": "Gablota: mózg ›",
+   "mean": 74.8,
+   "min1s": 72.4,
+   "p95ms": 21,
+   "maxms": 34.7,
+   "bench": "{\"msPerFrame\":15.03,\"fps\":66.5,\"calls\":15,\"triangles\":150944}",
+   "gpu": "6"
+  }
+ },
+ "logs": [],
+ "gpuAfter": "0"
+}
