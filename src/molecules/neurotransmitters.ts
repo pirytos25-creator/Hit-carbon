@@ -1,6 +1,7 @@
 /**
  * Neuroprzekaźniki jako macierze Z wpisane ręcznie (zmatrix.ts). Wzory: acetylocholina C7H16NO2+ (kation),
- * noradrenalina C8H11NO3 i adrenalina C9H13NO3 (postać obojętna, pierścień katecholowy w wiązaniach Kekulégo).
+ * noradrenalina C8H11NO3, adrenalina C9H13NO3 i dopamina C8H11NO2 (postać obojętna, pierścień katecholowy w wiązaniach
+ * Kekulégo), serotonina C10H12N2O (5-hydroksytryptamina, pierścień indolu w wiązaniach Kekulégo).
  * Konformacja N–C–C–O gauche (ok. 80°), typowa dla acetylocholiny; grupa estrowa płaska (trans).
  */
 import { buildMolecule, type ZRow } from './zmatrix';
@@ -58,5 +59,39 @@ const A: ZRow[] = [...CATECHOL_CHAIN, ['H', 11, 1.01, 9, 109.5, 6, -60], ['C', 1
 export const NORADRENALINE = buildMolecule('noradrenaline', 'Noradrenalina', NA, RING_DOUBLES);
 export const ADRENALINE = buildMolecule('adrenaline', 'Adrenalina', A, RING_DOUBLES);
 
-/** Kolejność w gablocie (cykl przy synapsie). */
-export const NEUROTRANSMITTERS = [ACETYLCHOLINE, NORADRENALINE, ADRENALINE];
+/** Dopamina: pierścień katecholowy i –CH2–CH2–NH2 (bez OH przy Cβ). */
+const DA: ZRow[] = [
+  ...CATECHOL_CHAIN.slice(0, 10),        // pierścień, Cβ (6), O przy C3 i C4 (7, 8), Cα (9)
+  ['N', 9, 1.47, 6, 111, 0, 180],        // 10 N
+  ['H', 1, 1.08, 0, 120, 2, 180], ['H', 4, 1.08, 3, 120, 2, 180], ['H', 5, 1.08, 4, 120, 3, 180],
+  ['H', 7, 0.96, 2, 109, 1, 180], ['H', 8, 0.96, 3, 109, 2, 180],
+  ...CH2_H(6, 0, 9), ...CH2_H(9, 6, 10),
+  ['H', 10, 1.01, 9, 109.5, 6, 60], ['H', 10, 1.01, 9, 109.5, 6, -60],
+];
+
+/** Serotonina: indol (C3a, C7a, C4–C7, N1, C3, C2), OH przy C5, –CH2–CH2–NH2 przy C3. Pierścienie domykają się na 1,39 Å. */
+const SER: ZRow[] = [
+  ['C', -1, 0, -1, 0, -1, 0],        // 0 C3a
+  ['C', 0, 1.41, -1, 0, -1, 0],      // 1 C7a
+  ['C', 0, 1.40, 1, 120, -1, 0],     // 2 C4
+  ['C', 2, 1.39, 0, 120, 1, 0],      // 3 C5
+  ['C', 3, 1.40, 2, 120, 0, 0],      // 4 C6
+  ['C', 4, 1.39, 3, 120, 2, 0],      // 5 C7
+  ['N', 1, 1.38, 0, 108, 2, 180],    // 6 N1
+  ['C', 0, 1.43, 1, 107, 6, 0],      // 7 C3
+  ['C', 7, 1.37, 0, 107, 1, 0],      // 8 C2
+  ['O', 3, 1.37, 2, 120, 0, 180],    // 9 O przy C5
+  ['C', 7, 1.50, 0, 127, 1, 180],    // 10 Cβ
+  ['C', 10, 1.53, 7, 112, 0, 90],    // 11 Cα
+  ['N', 11, 1.47, 10, 111, 7, 180],  // 12 N aminy
+  ['H', 2, 1.08, 0, 120, 1, 180], ['H', 4, 1.08, 3, 120, 2, 180], ['H', 5, 1.08, 4, 120, 3, 180],
+  ['H', 6, 1.01, 1, 126, 0, 180], ['H', 8, 1.08, 7, 126, 0, 180], ['H', 9, 0.96, 3, 109, 2, 0],
+  ...CH2_H(10, 7, 11), ...CH2_H(11, 10, 12),
+  ['H', 12, 1.01, 11, 109.5, 10, 60], ['H', 12, 1.01, 11, 109.5, 10, -60],
+];
+
+export const DOPAMINE = buildMolecule('dopamine', 'Dopamina', DA, RING_DOUBLES);
+export const SEROTONIN = buildMolecule('serotonin', 'Serotonina', SER, [[8, 7], [0, 2], [3, 4], [5, 1]]);
+
+/** Kolejność w gablocie (cykl przy synapsie): 0 ACh, 1 noradrenalina, 2 adrenalina, 3 dopamina, 4 serotonina. */
+export const NEUROTRANSMITTERS = [ACETYLCHOLINE, NORADRENALINE, ADRENALINE, DOPAMINE, SEROTONIN];
