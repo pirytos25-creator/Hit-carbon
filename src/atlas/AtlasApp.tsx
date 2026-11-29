@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
 import { licenseUrl } from '../credits/sources';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
@@ -53,6 +53,11 @@ export interface OrganViewProps {
   level: AtlasLevel;
   onClose: () => void;
   /**
+   * M9: wyjście z ostatniego kroku (krok z `exit: true`), inne niż „Wróć”. AtlasApp przełącza wtedy układ według
+   * ORGAN_EXIT_SYSTEM (gablota mózgu -> widok 3D nerwowy, scenariusz §C krok 6) z otwartym widokiem 3D. Brak = onClose.
+   */
+  onExit?: () => void;
+  /**
    * Gablota gotowa (pierwsza klatka narysowana). AtlasApp montuje OrganView nad widokiem 3D z kryciem 0 i odsłania go
    * dopiero po onReady, więc kadr końcowy wjazdu i kadr startowy gabloty są identyczne (bez pustej klatki).
    */
@@ -98,6 +103,8 @@ class View3DBoundary extends Component<{ children: ReactNode; fallback: ReactNod
 
 const BASE = import.meta.env.BASE_URL;
 const LEVEL_KEY = 'atlas.level';
+/** M9: dokąd prowadzi wyjście z gabloty (krok `exit`): układ, którego widok 3D otwiera się po odjeździe. */
+const ORGAN_EXIT_SYSTEM: Record<string, AtlasSystemId> = { mozg_gablota: 'nerwowy' };
 /** Plansza z korą mózgu Brainder (siatki Destrieux w Z-Anatomy) ma w creditsPl ten znacznik; stopka dodaje link (decyzja k′). */
 const BRAINDER_MARK = 'Brain for Blender';
 const BASIC_MAX_METRICS = 4; // model §3.5: najwyżej 4 liczby w poziomie podstawowym
@@ -390,6 +397,16 @@ export function AtlasApp() {
     setReturnFromOrgan(organ ?? undefined);
     setOrgan(null);
   };
+  // M9: wyjście z gabloty do innego układu (np. mózg -> nerwowy): po zmianie układu widok 3D zostaje otwarty
+  const keep3dAfterSwitch = useRef(false);
+  const exitOrgan = () => {
+    const target = organ ? ORGAN_EXIT_SYSTEM[organ] : undefined;
+    if (!target || target === systemId) return closeOrgan();
+    keep3dAfterSwitch.current = true;
+    setReturnFromOrgan(undefined);
+    setOrgan(null);
+    window.location.hash = `atlas/${target}`;
+  };
   const openOrgan = (o: string) => {
     setReturnFromOrgan(undefined);
     setOrgan(o);
@@ -477,11 +494,17 @@ export function AtlasApp() {
   }, [systemId]);
   useEffect(() => {
     let alive = true;
+    const keep = keep3dAfterSwitch.current;
+    keep3dAfterSwitch.current = false;
     setShow3d(false);
     setHas3d(false);
     fetch(`${BASE}atlas3d/${systemId}/manifest.json`)
       .then((r) => (r.ok && (r.headers.get('content-type') ?? '').includes('json') ? r.json() : null))
-      .then((m) => alive && setHas3d(!!m))
+      .then((m) => {
+        if (!alive) return;
+        setHas3d(!!m);
+        if (keep && m) setShow3d(true);
+      })
       .catch(() => alive && setHas3d(false));
     return () => {
       alive = false;
@@ -772,13 +795,15 @@ export function AtlasApp() {
         {show3d && (
           // Widok 3D zajmuje scenę nad przełącznikiem momentu (S4/S5: moment steruje też widokiem 3D, więc musi być widoczny).
           <div
-            className={`absolute inset-x-0 top-0 z-30 bg-[var(--atlas-bg)] ${isCard ? 'bottom-0' : 'bottom-16'}`}
+            // M9 S10: tło przezroczyste – plansza 2D zostaje pod spodem, a widok 3D (Wizualizator) robi przenikanie 2D → 3D;
+            // ekrany wczytywania i braku widoku mają własne tło
+            className={`absolute inset-x-0 top-0 z-30 bg-transparent ${isCard ? 'bottom-0' : 'bottom-16'}`}
             role="dialog"
             aria-label={`Widok 3D: ${content.titlePl}`}
           >
             {(() => {
               const unavailable = (
-                <div className="h-full flex flex-col items-center justify-center gap-3 text-slate-300">
+                <div className="h-full bg-[var(--atlas-bg)] flex flex-col items-center justify-center gap-3 text-slate-300">
                   <p>Widok 3D nie jest jeszcze dostępny w tej wersji.</p>
                   <button type="button" onClick={() => setShow3d(false)} className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm hover:bg-slate-700">
                     Wróć do planszy
@@ -787,7 +812,7 @@ export function AtlasApp() {
               );
               return Atlas3DView ? (
                 <View3DBoundary fallback={unavailable}>
-                  <Suspense fallback={<p className="h-full flex items-center justify-center text-slate-400">Wczytywanie widoku 3D…</p>}>
+                  <Suspense fallback={<p className="h-full flex items-center justify-center bg-[var(--atlas-bg)] text-slate-400">Wczytywanie widoku 3D…</p>}>
                     <Atlas3DView
                       system={systemId}
                       state={shownState}
@@ -829,7 +854,7 @@ export function AtlasApp() {
               return OrganView ? (
                 <View3DBoundary fallback={back}>
                   <Suspense fallback={<p className="h-full flex items-center justify-center text-slate-400">Wczytywanie gabloty…</p>}>
-                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={closeOrgan} onReady={() => setOrganReady(true)} />
+                    <OrganView organ={organ} system={systemId} state={shownState} level={level} onClose={closeOrgan} onExit={exitOrgan} onReady={() => setOrganReady(true)} />
                   </Suspense>
                 </View3DBoundary>
               ) : (

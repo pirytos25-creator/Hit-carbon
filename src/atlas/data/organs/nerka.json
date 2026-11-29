@@ -3,6 +3,193 @@
  "plate": null,
  "organ": "nerka",
  "description": "Gablota nerki (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres P V.5.3). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”.",
+ "interface": {
+  "legendBloodPl": "Krew uboga w tlen jest tu niebieska (kolor umowny)."
+ },
+ "lesson": {
+  "goal": {
+   "id": "nerka.lesson.goal",
+   "textPl": "Jak nerka tworzy mocz z krwi?",
+   "status": "checked_agent",
+   "derivedFrom": [
+    "nerka.funkcja.filtracja",
+    "nerka.funkcja.tworzenie_moczu"
+   ],
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+    "rows": [
+     "nerka.lesson.goal"
+    ],
+    "note": "M8b_lesson_kontrola.md nerka.lesson.goal: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+   }
+  },
+  "steps": [
+   {
+    "id": "czysci_krew",
+    "titlePl": "Nerka czyści krew",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "nerka.role.nephron",
+     "nerka.role.renal_vein",
+     "nerka.role.kidney"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "czysci_krew"
+     ],
+     "note": "M8b_lesson_kontrola.md czysci_krew: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "nefron",
+    "titlePl": "Nefron: tu powstaje mocz",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "nerka.role.nephron",
+     "nerka.funkcja.tworzenie_moczu"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "nefron"
+     ],
+     "note": "M8b_lesson_kontrola.md nefron: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "filtracja",
+    "titlePl": "Filtracja",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "nerka.funkcja.tworzenie_moczu",
+     "nerka.funkcja.filtracja"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "filtracja"
+     ],
+     "note": "M8b_lesson_kontrola.md filtracja: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "resorpcja",
+    "titlePl": "Resorpcja: prawie cały przesącz wraca do krwi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "nerka.funkcja.resorpcja"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "resorpcja"
+     ],
+     "note": "M8b_lesson_kontrola.md resorpcja: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "mocz_miedniczka",
+    "titlePl": "Mocz spływa do miedniczki",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "nerka.role.renal_pelvis"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "mocz_miedniczka"
+     ],
+     "note": "M8b_lesson_kontrola.md mocz_miedniczka: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "moczowod",
+    "titlePl": "Moczowód: fala skurczów",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "nerka.role.ureter"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "moczowod"
+     ],
+     "note": "M8b_lesson_kontrola.md moczowod: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "sprint",
+    "titlePl": "Ciężki wysiłek: nerki dostają mniej krwi",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "wydalniczy.metric.przeplyw_krwi_przez_nerki"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "sprint"
+     ],
+     "note": "M8b_lesson_kontrola.md sprint: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "id": "nerka.quiz.klebuszek",
+    "kind": "pick_part",
+    "questionPl": "Wskaż kłębuszek nerkowy.",
+    "answerPart": "glomerulus",
+    "factId": "nerka.role.glomerulus",
+    "status": "draft",
+    "derivedFrom": [
+     "nerka.role.glomerulus"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "quiz kłębuszek (OK z warunkiem wzrokowym)"
+     ],
+     "note": "M8b_lesson_kontrola.md quiz kłębuszek (OK z warunkiem wzrokowym): zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "nerka.quiz.miedniczka",
+    "kind": "pick_part",
+    "questionPl": "Wskaż miedniczkę nerkową.",
+    "answerPart": "renal_pelvis",
+    "factId": "nerka.role.renal_pelvis",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "nerka.role.renal_pelvis"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "quiz miedniczka"
+     ],
+     "note": "M8b_lesson_kontrola.md quiz miedniczka: zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   },
+   {
+    "id": "nerka.quiz.przeplyw_sprint",
+    "kind": "metric_direction",
+    "questionPl": "Jak zmienia się przepływ krwi przez nerki kilka minut po ciężkim wysiłku na rowerze, w którym obciążenie rośnie co 4 minuty?",
+    "metricId": "wydalniczy.metric.przeplyw_krwi_przez_nerki",
+    "status": "checked_agent",
+    "derivedFrom": [
+     "wydalniczy.metric.przeplyw_krwi_przez_nerki"
+    ],
+    "checkedBy": {
+     "report": "side-session-notes/dyrygent/M8b_lesson_kontrola.md",
+     "rows": [
+      "quiz przepływ (POPRAWKA, brzmienie wydalniczy.quiz)"
+     ],
+     "note": "M8b_lesson_kontrola.md quiz przepływ (POPRAWKA, brzmienie wydalniczy.quiz): zatwierdzone (kontrola + decyzja Dyrygenta, 2026-11-29)"
+    }
+   }
+  ]
+ },
  "facts": [
   {
    "id": "nerka.role.kidney",
