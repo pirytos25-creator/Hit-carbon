@@ -130,6 +130,16 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
   }, []);
 
   const go = (m: Mode) => { setMode(m); ctrl?.setMode(m); };
+  // M9 (MAGAZYN): w pokarmowym ruch wyróżnika (glukoza z wątroby) leży za wątrobą i jest mały na ujęciu całego ciała;
+  // po przejściu Spoczynek → „Koniec 45 s pracy” widok sam przechodzi do zbliżenia wątroby (raz na przejście, tylko z ujęcia głównego)
+  const prevSt = useRef(st);
+  useEffect(() => {
+    const was = prevSt.current;
+    prevSt.current = st;
+    if (!ctrl || system !== 'pokarmowy' || was !== 'rest' || st !== 'sprint' || mode.kind !== 'main' || changeView) return;
+    const d = ctrl.details[0];
+    if (d) go({ kind: 'detail', view: d.view });
+  }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
   const onKey = (e: React.KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const handled = () => { e.preventDefault(); e.stopPropagation(); }; // nie dublować skrótów planszy (AtlasApp)

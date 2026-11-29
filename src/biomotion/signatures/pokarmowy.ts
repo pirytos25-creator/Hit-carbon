@@ -22,7 +22,7 @@ import { PERIOD_S, byDegree, dropDegree, dropDensity, isDropTrack, isPortalTrack
 
 /** Promień kropli (m): ok. 6 mm średnicy, żeby była widoczna w kadrze tułowia (powiększenie, chip „powiększone”). */
 const DROP_R = 0.0032;
-const MIN_DROP_PX = 7;
+const MIN_DROP_PX = 12;
 const scl = new THREE.Vector3(1, 1, 1);
 /** Odstęp kropli na torze przy pełnej gęstości (m). */
 const SPACING = 0.011;
@@ -87,7 +87,7 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
   const dropGeo = createDropletGeometry(DROP_R, low ? 0 : 1);
   const glucose = ctx.color('#D6D6B3'); // jasny wariant koloru układu (palette.json → digest.light), też kolor strzałki „glucose”
   const dropMat = low
-    ? new THREE.MeshLambertMaterial({ color: glucose, emissive: new THREE.Color(glucose).multiplyScalar(0.25) })
+    ? new THREE.MeshLambertMaterial({ color: glucose, emissive: new THREE.Color(glucose).multiplyScalar(0.7) }) // M9: jaśniej, widoczne na ujęciu całego ciała
     : new THREE.MeshStandardMaterial({ color: glucose, roughness: 0.22, metalness: 0, emissive: new THREE.Color(glucose).multiplyScalar(0.15) });
   const drops = new THREE.InstancedMesh(dropGeo, dropMat, pool);
   drops.name = 'drops:glukoza';
@@ -203,7 +203,7 @@ export const createSignature3D: CreateSignature3D = (ctx: Signature3DContext): S
         // M9: najmniejszy rozmiar kropli na ekranie ok. 7 px (jak migotanie w mięśniowym), żeby MAGAZYN był widoczny
         // na ujęciu całego ciała; w zbliżeniu skala 1 (prawdziwy rozmiar „powiększony” z chipu)
         const px = (2 * DROP_R * viewH) / (2 * Math.tan(fovHalf) * Math.max(0.05, camPos.distanceTo(p)));
-        const sc = Math.min(4, Math.max(1, MIN_DROP_PX / Math.max(0.1, px)));
+        const sc = Math.min(6, Math.max(1, MIN_DROP_PX / Math.max(0.1, px)));
         const r = t.radius[i0] + DROP_R * 0.9 * sc;
         p.addScaledVector(toCam, r);
         q.setFromUnitVectors(up, dir); // kropla wydłużona wzdłuż przepływu
