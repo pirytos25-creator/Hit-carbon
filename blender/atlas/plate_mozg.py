@@ -168,6 +168,163 @@ print("ATLAS_MATCH brain", len(brain), "l", len(left), "r", len(right), "mid", l
 print("ATLAS_MATCH active", sorted({base_name(o.name) for o in brain if sprint_level(o.name)}))
 print("ATLAS_MATCH mid", sorted(o.name for o in mid))
 
+
+# ---------------------------------------------------------------- M7: wyróżnik OBSZAR (tor blood_brain, sprite kropli)
+# Tor krwi do kory ruchowej, lewa strona (widok `side` patrzy na lewą półkulę), krzywe Z-Anatomy `5: Cardiovascular system`:
+# t. szyjna wewnętrzna (od rozwidlenia t. szyjnej wspólnej) → t. środkowa mózgu M1 → M2 (gałęzie wyspowe) →
+# tętnica bruzdy środkowej (biegnie w górę między zakrętem przedśrodkowym (kora ruchowa) a zaśrodkowym).
+# Odcinki w głębi (ICA, M1, M2) zostają na prawdziwym przebiegu: w 3D chowa je kora (test głębi), krople znikają w podstawie mózgu
+# i wychodzą w szczelinie bocznej. Tętnica bruzdy środkowej leży w bruździe: jej punkty odsuwamy na powierzchnię kory
+# (+1,5 mm), żeby krople nie ginęły w nieprzezroczystej korze (wniosek M6 nr 4). Tor jest danymi, nie strzałką.
+BLOOD_BRAIN = [
+    "Internal carotid artery.l",
+    "Middle cerebral artery (M1-segment).l",
+    "Insular branches of middle cerebral artery (M2-segment).l",
+    "Artery of central sulcus.l",
+]
+SURFACE_SEGMENTS = {"Artery of central sulcus.l"}
+SURFACE_LIFT_M = 0.0015
+
+
+def _cortex_bvh(objs):
+    from mathutils.bvhtree import BVHTree
+    verts, polys = [], []
+    for o in objs:
+        mw = o.matrix_world
+        off = len(verts)
+        verts += [mw @ v.co for v in o.data.vertices]
+        polys += [[off + i for i in p.vertices] for p in o.data.polygons]
+    return BVHTree.FromPolygons(verts, polys)
+
+
+def blood_brain_points():
+    pts = []
+    bvh = None
+    center = Vector((0.005, 0.01, 1.60))  # środek lewej półkuli przesunięty ku linii pośrodkowej: kierunek „na zewnątrz kory”
+    for name in BLOOD_BRAIN:
+        seg = al.curve_points(name, start_near=pts[-1] if pts else Vector((0.03, 0.0, 1.48)))
+        if name in SURFACE_SEGMENTS:
+            bvh = bvh or _cortex_bvh(left)
+            lifted = []
+            for p in seg:
+                d = (p - center).normalized()
+                hit = bvh.ray_cast(p + d * 0.06, -d, 0.07)
+                lifted.append(hit[0] + d * SURFACE_LIFT_M if hit[0] is not None else p)
+            seg = lifted
+        if pts and (seg[0] - pts[-1]).length < 1e-4:
+            seg = seg[1:]
+        pts += seg
+    return pts
+
+
+def blood_brain_flow():
+    return {"id": "blood_brain", "kind": "artery", "views": ["side"],
+            "labelPl": "Krew do kory ruchowej: t. szyjna wewnętrzna → t. środkowa mózgu → t. bruzdy środkowej",
+            "points": blood_brain_points()}
+
+
+def bake_lactate_sprite(size=96):
+    """Kropla mleczanu do planszy 2D: kulka z objętością (jasny środek, ciemniejszy brzeg w kolorze mózgu, odblask)
+    i cienką ciemną obwódką, żeby była czytelna na jasnej korze. Osobna, czysta scena, przezroczyste tło.
+    Wynik: public/atlas/mozg/signature/lactate.webp (geometria własna, bez modeli; CC BY-SA 4.0 jak plansza)."""
+    sc = bpy.data.scenes.new("ATL_lactate_sprite")
+    for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            sc.render.engine = eng
+            break
+        except TypeError:
+            continue
+    sc.render.resolution_x = sc.render.resolution_y = size
+    sc.render.film_transparent = True
+    sc.render.use_freestyle = False
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.image_settings.color_mode = 'RGBA'
+    sc.view_settings.view_transform = 'Standard'
+    try:
+        sc.view_settings.look = 'None'
+    except TypeError:
+        pass
+    sc.world = bpy.data.worlds.new("ATL_lactate_world")
+
+    def sphere(name, r, mat, loc=(0, 0, 0), squash=1.0):
+        me = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=r)
+        bm.to_mesh(me)
+        bm.free()
+        for p in me.polygons:
+            p.use_smooth = True
+        o = bpy.data.objects.new(name, me)
+        o.location = loc
+        o.scale.z = squash
+        me.materials.append(mat)
+        sc.collection.objects.link(o)
+        return o
+
+    def flat(name, hexcol):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs[0].default_value = al.hex_to_linear(hexcol)
+        em.inputs[1].default_value = 1.0
+        nt.links.new(em.outputs[0], out.inputs[0])
+        return m
+
+    def body(name):
+        # „objętość” bez świateł: barwa od jasnego środka (#C3AEF5) do brzegu w kolorze układu (#9B7BEA), współczynnik Facing
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        em = nt.nodes.new("ShaderNodeEmission")
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs[0].default_value = 0.45
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.0
+        ramp.color_ramp.elements[0].color = al.hex_to_linear(al.SYSTEM_COLORS["brain"])
+        ramp.color_ramp.elements[1].position = 0.85
+        ramp.color_ramp.elements[1].color = al.hex_to_linear("#C3AEF5")
+        nt.links.new(lw.outputs["Facing"], ramp.inputs[0])
+        nt.links.new(ramp.outputs[0], em.inputs[0])
+        em.inputs[1].default_value = 1.0
+        nt.links.new(em.outputs[0], out.inputs[0])
+        return m
+
+    sphere("ATL_lac_outline", 0.46, flat("ATL_lac_outline_m", "#0D1526"), loc=(0, 0.4, 0), squash=0.86)
+    sphere("ATL_lac_body", 0.40, body("ATL_lac_body_m"), squash=0.86)
+    sphere("ATL_lac_spec", 0.09, flat("ATL_lac_spec_m", "#F4F0FF"), loc=(-0.15, -0.5, 0.13))
+    cam_d = bpy.data.cameras.new("ATL_lac_cam")
+    cam_d.type = 'ORTHO'
+    cam_d.ortho_scale = 1.0
+    cam = bpy.data.objects.new("ATL_lac_cam", cam_d)
+    cam.location = (0, -3, 0)
+    cam.rotation_euler = (Vector((0, 0, 0)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    out_dir = os.path.join(al.OUT_ROOT, "mozg", "signature")
+    os.makedirs(out_dir, exist_ok=True)
+    png = os.path.join(out_dir, "lactate.png")
+    sc.render.filepath = png
+    bpy.ops.render.render(write_still=True, scene=sc.name)
+    subprocess.run(["magick", png, "-quality", "92", png[:-4] + ".webp"], check=True)
+    os.remove(png)
+    print("ATLAS_SPRITE", png[:-4] + ".webp")
+
+
+if os.environ.get("MOZG_SIGNATURE"):  # tryb osobny: tor blood_brain do flows3d.json i sprite kropli, bez renderu planszy
+    fl = blood_brain_flow()
+    print("ATLAS_TRACK blood_brain", len(fl["points"]), "pkt", tuple(round(v, 3) for v in fl["points"][0]), "→",
+          tuple(round(v, 3) for v in fl["points"][-1]))
+    al.Plate("mozg", resolution=(1200, 1100)).write_flows3d([fl], step=0.004)
+    bake_lactate_sprite()
+    raise SystemExit(0)
+
 if os.environ.get("ATLAS_DRY"):
     for c in bpy.data.collections:
         if c.name[:2].strip().rstrip(":").isdigit():
@@ -321,5 +478,6 @@ if missing:
     A = {k: a for k, a in A.items() if k not in missing}
 
 meta = plate.render(views=("side", "detail"), states=("rest", "sprint"), anchors=A)
+plate.write_flows3d([blood_brain_flow()], step=0.004)  # M7: tor wyróżnika OBSZAR (ten sam co w trybie MOZG_SIGNATURE)
 if not os.environ.get("ATLAS_ANCHORS_ONLY"):
     plate.ghost_overlay()
