@@ -1,0 +1,502 @@
+{
+ "schemaVersion": 1,
+ "plate": null,
+ "organ": "nerka",
+ "description": "Gablota nerki (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres P V.5.3). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”.",
+ "facts": [
+  {
+   "id": "nerka.role.kidney",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "kidney",
+   "textPl": "Nerka nie tylko wytwarza mocz. Najlepiej myśleć o niej jako o narządzie, który reguluje skład osocza krwi.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "It is best to think of the kidney as a regulator of plasma makeup rather than simply a urine producer.",
+   "locator": "OS 2e (b0058a7), m46430, 25.0 Introduction › wstęp sekcji (przed 1. nagłówkiem)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46430/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.kidney"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.cortex",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "cortex",
+   "textPl": "Kora nerki to jej zewnętrzna warstwa. Leżą w niej wszystkie ciałka nerkowe oraz kanaliki kręte bliższe i dalsze.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "A frontal section through the kidney reveals an outer region called the renal cortex and an inner region called the medulla […] All of the renal corpuscles as well as both the proximal convoluted tubules (PCTs) and distal convoluted tubules are found here.",
+   "locator": "OS 2e (b0058a7), m46429, 25.3 Gross Anatomy of the Kidney › Internal Anatomy ; Renal Hilum › Cortex",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46429/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.cortex"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.medulla",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "medulla",
+   "textPl": "Rdzeń nerki to jej wewnętrzna część. Znajdują się w nim piramidy nerkowe.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "inner region of kidney containing the renal pyramids",
+   "locator": "OS 2e (b0058a7), m46429, 25.3 Gross Anatomy of the Kidney › Key Terms (glosariusz)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46429/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.medulla"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.renal_pyramids",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "renal_pyramids",
+   "textPl": "Piramidy nerkowe to stożkowate części rdzenia nerki. Biegną w nich kanaliki zbiorcze i pętle Henlego części nefronów.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "six to eight cone-shaped tissues in the medulla of the kidney containing collecting ducts and the loops of Henle of juxtamedullary nephrons",
+   "locator": "OS 2e (b0058a7), m46429, 25.3 Gross Anatomy of the Kidney › Key Terms (glosariusz)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46429/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.renal_pyramids"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie sprawdzającego (POPRAWKA), zatwierdzone w trzeciej kontroli Dyrygenta (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.renal_papillae",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "renal_papillae",
+   "textPl": "Brodawki nerkowe to wiązki kanalików zbiorczych. Odprowadzają mocz wytworzony przez nefrony do kielichów nerkowych.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The papillae are bundles of collecting ducts that transport urine made by nephrons to the calyces of the kidney for excretion.",
+   "locator": "OS 2e (b0058a7), m46429, 25.3 Gross Anatomy of the Kidney › Internal Anatomy",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46429/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.renal_papillae"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.renal_pelvis",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "renal_pelvis",
+   "textPl": "Mocz spływa do kielichów nerkowych, które łączą się w lejkowatą miedniczkę nerkową. Miedniczka zwęża się i przechodzi w moczowód.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "As urine is formed, it drains into the calyces of the kidney, which merge to form the funnel-shaped renal pelvis in the hilum of each kidney. The renal pelvis narrows to become the ureter of each kidney.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport › Ureters",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.renal_pelvis"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.ureter",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "ureter",
+   "textPl": "Moczowodem mocz płynie do pęcherza moczowego. Nie spływa sam, tylko przesuwają go fale skurczów ściany moczowodu (perystaltyka).",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "As urine passes through the ureter, it does not passively drain into the bladder but rather is propelled by waves of peristalsis.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport › Ureters",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.ureter"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.renal_artery",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "renal_artery",
+   "textPl": "Tętnica nerkowa to odgałęzienie aorty brzusznej. Doprowadza krew do nerki.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "branch of the abdominal aorta; supplies each kidney",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways › Key Terms (glosariusz)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.renal_artery"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.renal_vein",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "renal_vein",
+   "textPl": "Żyła nerkowa odprowadza oczyszczoną krew prosto do żyły głównej dolnej.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "the renal veins return cleansed blood directly to the inferior vena cava",
+   "locator": "OS 2e (b0058a7), m46429, 25.3 Gross Anatomy of the Kidney › Renal Hilum",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46429/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.renal_vein"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.nephron",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "nephron",
+   "textPl": "Nefrony to jednostki czynnościowe nerki. Oczyszczają krew i wyrównują jej skład.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Nephrons are the “functional units” of the kidney; they cleanse the blood and balance the constituents of the circulation.",
+   "locator": "OS 2e (b0058a7), m46429, 25.3 Gross Anatomy of the Kidney › Renal Hilum › Nephrons and Vessels",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46429/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.nephron"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.glomerulus",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "glomerulus",
+   "textPl": "Kłębuszek nerkowy to sieć naczyń włosowatych, w której filtrowana jest krew. O tym, co przejdzie przez filtr, decyduje głównie wielkość cząstek.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The glomerulus is a capillary bed that filters blood principally based on particle size.",
+   "locator": "OS 2e (b0058a7), m46431, 25.4 Microscopic Anatomy of the Kidney › Chapter Review",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46431/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.glomerulus"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.bowman_capsule",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "bowman_capsule",
+   "textPl": "Torebka kłębuszka (torebka Bowmana) otacza kłębuszek. Wyłapuje przesącz i kieruje go do kanalika krętego bliższego.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Bowman’s capsule surrounds the glomerulus to form a lumen, and captures and directs this filtrate to the PCT.",
+   "locator": "OS 2e (b0058a7), m46431, 25.4 Microscopic Anatomy of the Kidney › Nephrons: The Functional Unit › Renal Corpuscle",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46431/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.bowman_capsule"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.tubules",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "tubules",
+   "textPl": "Przez nefrony przepływa nawet 180 litrów przesączu na dobę, więc większość płynu i jego składników musi wrócić do krwi. Ten odzysk zachodzi w kanaliku krętym bliższym, pętli Henlego, kanaliku krętym dalszym i w kanalikach zbiorczych.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "With up to 180 liters per day passing through the nephrons of the kidney, it is quite obvious that most of that fluid and its contents must be reabsorbed. That recovery occurs in the PCT, loop of Henle, DCT, and the collecting ducts",
+   "locator": "OS 2e (b0058a7), m46443, 25.6 Tubular Reabsorption › wstęp sekcji (przed 1. nagłówkiem)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46443/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.tubules"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.role.collecting_duct",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "nerka",
+   "part": "collecting_duct",
+   "textPl": "Kanalik zbiorczy jest przedłużeniem nefronu, ale formalnie nie należy do niego. Zbiera przesącz z kilku nefronów i tu przesącz przechodzi ostatnie zmiany.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The collecting ducts are continuous with the nephron but not technically part of it. In fact, each duct collects filtrate from several nephrons for final modification.",
+   "locator": "OS 2e (b0058a7), m46431, 25.4 Microscopic Anatomy of the Kidney › Nephrons: The Functional Unit › Collecting Ducts",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46431/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.role.collecting_duct"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.funkcja.tworzenie_moczu",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "nerka",
+   "textPl": "Różne części nefronu wytwarzają mocz dzięki trzem procesom: filtracji, resorpcji (wchłanianiu zwrotnemu) i wydzielaniu.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "You will discover that different parts of the nephron utilize specific processes to produce urine: filtration, reabsorption, and secretion.",
+   "locator": "OS 2e (b0058a7), m46433, 25.5 Physiology of Urine Formation › wstęp sekcji (przed 1. nagłówkiem)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46433/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.funkcja.tworzenie_moczu"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.funkcja.filtracja",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "nerka",
+   "textPl": "Gdy krew płynie przez kłębuszek, część osocza przesącza się do torebki kłębuszka. Powstaje przesącz (mocz pierwotny), w którym nie ma komórek ani dużych białek.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "As blood passes through the glomerulus, 10 to 20 percent of the plasma filters between these sieve-like fingers to be captured by Bowman’s capsule […] The result is the creation of a filtrate that does not contain cells or large proteins",
+   "locator": "OS 2e (b0058a7), m46431, 25.4 Microscopic Anatomy of the Kidney › Nephrons: The Functional Unit › Renal Corpuscle",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46431/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.funkcja.filtracja"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.funkcja.resorpcja",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "nerka",
+   "textPl": "Aż 99% przesączu wraca do krwi dzięki resorpcji (wchłanianiu zwrotnemu). Dlatego na dobę powstaje tylko około 1–2 litrów moczu.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Ninety-nine percent of this filtrate is returned to the circulation by reabsorption so that only about 1–2 liters of urine are produced per day",
+   "locator": "OS 2e (b0058a7), m46433, 25.5 Physiology of Urine Formation › Glomerular Filtration Rate (GFR)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46433/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.funkcja.resorpcja"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie sprawdzającego (POPRAWKA), zatwierdzone w trzeciej kontroli Dyrygenta (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.funkcja.regulacja_hormonalna",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "nerka",
+   "textPl": "Kilka hormonów odgrywa ważną rolę w regulacji pracy nerek.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Several hormones have specific, important roles in regulating kidney function.",
+   "locator": "OS 2e (b0058a7), m46424, 25.8 Endocrine Regulation of Kidney Function › wstęp sekcji (przed 1. nagłówkiem)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46424/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.funkcja.regulacja_hormonalna"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie sprawdzającego (POPRAWKA), zatwierdzone w trzeciej kontroli Dyrygenta (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.funkcja.regulacja_hormonalna_2",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "nerka",
+   "textPl": "Mechanizmy hormonalne pomagają odzyskać objętość płynów i jednocześnie utrzymać prawidłowe stężenie substancji w płynach ciała. Działają głównie na nerki.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Hormonal mechanisms are activated to recover volume while maintaining a normal osmotic environment. These mechanisms act principally on the kidney.",
+   "locator": "OS 2e (b0058a7), m46434, 25.9 Regulation of Fluid Volume and Composition › wstęp sekcji (przed 1. nagłówkiem)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46434/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.funkcja.regulacja_hormonalna_2"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "nerka.funkcja.regulacja_wody",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "nerka",
+   "textPl": "Ilość wody, którą nerki odzyskują albo tracą z moczem, jest ściśle regulowana.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "While much of the reabsorption and secretion occur passively based on concentration gradients, the amount of water that is reabsorbed or lost is tightly regulated.",
+   "locator": "OS 2e (b0058a7), m46443, 25.6 Tubular Reabsorption › wstęp sekcji (przed 1. nagłówkiem)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46443/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "nerka.funkcja.regulacja_wody"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  }
+ ]
+}

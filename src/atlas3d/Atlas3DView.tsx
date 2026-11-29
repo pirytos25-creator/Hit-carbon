@@ -114,6 +114,15 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
     ctrl.onLabelsChanged = () => setHiddenN(ctrl.hiddenDetailLabels);
   }, [ctrl]);
   useEffect(() => { rootRef.current?.focus(); }, [ctrl]);
+  // S10 pokazu: przenikanie 2D → 3D (0,6 s) dopiero po narysowaniu pierwszych klatek; kamera przodu = kadr planszy.
+  // Pełne przenikanie wymaga przezroczystego tła kontenera w AtlasApp (integrator); bez tego widok wyłania się z tła.
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (!ctrl) return;
+    let r2 = 0;
+    const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setShown(true)); });
+    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
+  }, [ctrl]);
   // po zamknięciu fokus wraca tam, skąd otwarto widok (przycisk „Obróć w 3D”)
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -137,7 +146,8 @@ export default function Atlas3DView({ system, state, level, onClose, onOpenOrgan
   const seg = (on: boolean, extra = '') => `${btn} ${on ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-800'} ${extra}`;
 
   return (
-    <div ref={rootRef} className="atlas3d-root" role="application" tabIndex={0} onKeyDown={onKey} aria-label={`Widok 3D: ${title}. Strzałki w lewo i w prawo obracają, 1–4 widoki${stateless ? '' : ', S zmienia stan'}, Esc wraca do planszy.`}>
+    <div ref={rootRef} className="atlas3d-root" role="application" tabIndex={0} onKeyDown={onKey}
+      style={{ opacity: shown || !ctrl ? 1 : 0, transition: reduced ? 'none' : 'opacity .6s ease' }} aria-label={`Widok 3D: ${title}. Strzałki w lewo i w prawo obracają, 1–4 widoki${stateless ? '' : ', S zmienia stan'}, Esc wraca do planszy.`}>
       <div ref={hostRef} className="atlas3d-stage"
         onPointerDown={(e) => { if (ctrl && mode.kind === 'main' && !diving) { dragRef.current = { x: e.clientX, id: e.pointerId, x0: e.clientX }; (e.target as Element).setPointerCapture?.(e.pointerId); } }}
         onPointerMove={(e) => { const d = dragRef.current; if (d && ctrl) { if (Math.abs(e.clientX - (d.x0 ?? d.x)) > 3) d.moved = true; ctrl.drag(e.clientX - d.x); d.x = e.clientX; } }}

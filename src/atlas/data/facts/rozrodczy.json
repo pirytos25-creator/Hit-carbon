@@ -291,20 +291,25 @@
    "textPl": "Męski gruczoł płciowy: plemniki i hormony",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_testes"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.testis.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_testes",
+   "quote": "The testes (singular = testis) are the male gonads—that is, the male reproductive organs. They produce both sperm and androgens, such as testosterone, and are active throughout the reproductive lifespan.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.testis.sprint",
@@ -317,20 +322,25 @@
    "textPl": "Męski gruczoł płciowy: plemniki i hormony",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_testes"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.testis.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_testes",
+   "quote": "The testes (singular = testis) are the male gonads—that is, the male reproductive organs. They produce both sperm and androgens, such as testosterone, and are active throughout the reproductive lifespan.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.epididymis.rest",
@@ -343,20 +353,25 @@
    "textPl": "Tu plemniki dojrzewają i są przechowywane",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_testes"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.epididymis.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_testes",
+   "quote": "As they are moved along the length of the epididymis, the sperm further mature and acquire the ability to move under their own power. […] The more mature sperm are then stored in the tail of the epididymis (the final section) until ejaculation occurs.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.epididymis.sprint",
@@ -369,20 +384,25 @@
    "textPl": "Tu plemniki dojrzewają i są przechowywane",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_testes"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.epididymis.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_testes",
+   "quote": "As they are moved along the length of the epididymis, the sperm further mature and acquire the ability to move under their own power. […] The more mature sperm are then stored in the tail of the epididymis (the final section) until ejaculation occurs.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ductus_deferens.rest",
@@ -395,21 +415,25 @@
    "textPl": "Przewód od najądrza do przewodu wytryskowego",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_male_gu",
-    "statpearls_seminal_vesicle"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Male GU (2022), Seminal Vesicle (2023), Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ductus_deferens.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_male_gu, statpearls_seminal_vesicle",
+   "quote": "sperm exit the tail of the epididymis and are pushed by smooth muscle contraction to the ductus deferens […] ejaculatory duct, a short structure formed from the ampulla of the ductus deferens and the duct of the seminal vesicle",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ductus_deferens.sprint",
@@ -422,21 +446,25 @@
    "textPl": "Przewód od najądrza do przewodu wytryskowego",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_male_gu",
-    "statpearls_seminal_vesicle"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Male GU (2022), Seminal Vesicle (2023), Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ductus_deferens.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_male_gu, statpearls_seminal_vesicle",
+   "quote": "sperm exit the tail of the epididymis and are pushed by smooth muscle contraction to the ductus deferens […] ejaculatory duct, a short structure formed from the ampulla of the ductus deferens and the duct of the seminal vesicle",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.seminal_gland.rest",
@@ -446,23 +474,28 @@
    "view": "side",
    "structureId": "glandula_seminalis",
    "state": "rest",
-   "textPl": "Gruczoł pod dnem pęcherza; łączy się z nasieniowodem",
+   "textPl": "Gruczoł; jego przewód łączy się z nasieniowodem",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_seminal_vesicle"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Seminal Vesicle (2023), Introduction; Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.seminal_gland.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_seminal_vesicle",
+   "quote": "ejaculatory duct, a short structure formed from the ampulla of the ductus deferens and the duct of the seminal vesicle […] The paired seminal vesicles are glands that contribute approximately 60 percent of the semen volume.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.seminal_gland.sprint",
@@ -472,23 +505,28 @@
    "view": "side",
    "structureId": "glandula_seminalis",
    "state": "sprint",
-   "textPl": "Gruczoł pod dnem pęcherza; łączy się z nasieniowodem",
+   "textPl": "Gruczoł; jego przewód łączy się z nasieniowodem",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_seminal_vesicle"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Seminal Vesicle (2023), Introduction; Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.seminal_gland.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_seminal_vesicle",
+   "quote": "ejaculatory duct, a short structure formed from the ampulla of the ductus deferens and the duct of the seminal vesicle […] The paired seminal vesicles are glands that contribute approximately 60 percent of the semen volume.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.prostate.rest",
@@ -498,23 +536,28 @@
    "view": "side",
    "structureId": "prostata",
    "state": "rest",
-   "textPl": "Wydzielina, która chroni plemniki",
+   "textPl": "Dodaje do nasienia mleczną, zasadową wydzielinę",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_prostate"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.prostate.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_prostate",
+   "quote": "It excretes an alkaline, milky fluid to the passing seminal fluid—now called semen—that is critical to first coagulate and then decoagulate the semen following ejaculation.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.prostate.sprint",
@@ -524,23 +567,28 @@
    "view": "side",
    "structureId": "prostata",
    "state": "sprint",
-   "textPl": "Wydzielina, która chroni plemniki",
+   "textPl": "Dodaje do nasienia mleczną, zasadową wydzielinę",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_prostate"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.prostate.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_prostate",
+   "quote": "It excretes an alkaline, milky fluid to the passing seminal fluid—now called semen—that is critical to first coagulate and then decoagulate the semen following ejaculation.",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.penis.rest",
@@ -553,20 +601,25 @@
    "textPl": "Oddawanie moczu i rozród; w środku cewka",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_penis"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.penis.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_penis",
+   "quote": "The penis is the male organ of copulation (sexual intercourse). […] The urethra transports urine from the bladder to the outside of the body for disposal. […] The spongy urethra exits at the tip (external urethral orifice) of the penis after passing through the corpus spongiosum. […] It is flaccid for non-sexual actions, such as urination",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System; m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.penis.sprint",
@@ -579,20 +632,25 @@
    "textPl": "Oddawanie moczu i rozród; w środku cewka",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_penis"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.penis.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_penis",
+   "quote": "The penis is the male organ of copulation (sexual intercourse). […] The urethra transports urine from the bladder to the outside of the body for disposal. […] The spongy urethra exits at the tip (external urethral orifice) of the penis after passing through the corpus spongiosum. […] It is flaccid for non-sexual actions, such as urination",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System; m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ejaculatory_duct.rest",
@@ -605,20 +663,25 @@
    "textPl": "Uchodzi do cewki moczowej w prostacie",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_seminal_vesicle"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ejaculatory_duct.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_seminal_vesicle",
+   "quote": "The prostatic urethra passes through the prostate gland. During sexual intercourse, it receives sperm via the ejaculatory ducts and secretions from the seminal vesicles.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ejaculatory_duct.sprint",
@@ -631,20 +694,25 @@
    "textPl": "Uchodzi do cewki moczowej w prostacie",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_seminal_vesicle"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ejaculatory_duct.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_seminal_vesicle",
+   "quote": "The prostatic urethra passes through the prostate gland. During sexual intercourse, it receives sperm via the ejaculatory ducts and secretions from the seminal vesicles.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.role.urethra_m.rest",
@@ -657,20 +725,25 @@
    "textPl": "Jej część gąbczasta biegnie w prąciu",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_penis"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Penis (2023), Introduction"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.urethra_m.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_penis",
+   "quote": "The spongy urethra exits at the tip (external urethral orifice) of the penis after passing through the corpus spongiosum.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.role.urethra_m.sprint",
@@ -683,20 +756,25 @@
    "textPl": "Jej część gąbczasta biegnie w prąciu",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_penis"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Penis (2023), Introduction"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.urethra_m.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_penis",
+   "quote": "The spongy urethra exits at the tip (external urethral orifice) of the penis after passing through the corpus spongiosum.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.role.bladder_m.rest",
@@ -706,23 +784,28 @@
    "view": "side",
    "structureId": "vesica_urinaria",
    "state": "rest",
-   "textPl": "Gromadzi mocz, punkt orientacyjny",
+   "textPl": "Gromadzi mocz z obu moczowodów",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_male_gu"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Male GU (2022), Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.bladder_m.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_male_gu",
+   "quote": "The urinary bladder collects urine from both ureters",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.role.bladder_m.sprint",
@@ -732,23 +815,28 @@
    "view": "side",
    "structureId": "vesica_urinaria",
    "state": "sprint",
-   "textPl": "Gromadzi mocz, punkt orientacyjny",
+   "textPl": "Gromadzi mocz z obu moczowodów",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_male_gu"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Male GU (2022), Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.bladder_m.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_male_gu",
+   "quote": "The urinary bladder collects urine from both ureters",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.role.testicular_vessels.rest",
@@ -758,23 +846,28 @@
    "view": "side",
    "structureId": "a_et_v_testicularis",
    "state": "rest",
-   "textPl": "Tętnica i żyła jądra, biegną z jamy brzusznej",
+   "textPl": "Tętnica i żyła jądra; obie biegną w powrózku nasiennym",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_testes"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Testes (2023), Blood Supply and Lymphatics"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.testicular_vessels.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_testes",
+   "quote": "a testicular artery, which ultimately travels outside the body cavity to the testes, forming one component of the spermatic cord […] each testicular vein flows from the scrotum, forming a portion of the spermatic cord",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml"
   },
   {
    "id": "rozrodczy.role.testicular_vessels.sprint",
@@ -784,23 +877,28 @@
    "view": "side",
    "structureId": "a_et_v_testicularis",
    "state": "sprint",
-   "textPl": "Tętnica i żyła jądra, biegną z jamy brzusznej",
+   "textPl": "Tętnica i żyła jądra; obie biegną w powrózku nasiennym",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_testes"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Testes (2023), Blood Supply and Lymphatics"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.testicular_vessels.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_testes",
+   "quote": "a testicular artery, which ultimately travels outside the body cavity to the testes, forming one component of the spermatic cord […] each testicular vein flows from the scrotum, forming a portion of the spermatic cord",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ovary.rest",
@@ -810,23 +908,28 @@
    "view": "detail",
    "structureId": "ovarium",
    "state": "rest",
-   "textPl": "Dojrzewają w nim komórki jajowe; wydziela hormony",
+   "textPl": "Rozwijają się w nim komórki jajowe; wytwarza hormony (estrogeny i progesteron)",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_ovary"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ovary.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_ovary",
+   "quote": "Oocytes develop within the outer layer of this stroma, each surrounded by supporting cells. […] GnRH activates the anterior pituitary to produce LH and FSH, which stimulate the production of estrogen and progesterone by the ovaries.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ovary.sprint",
@@ -836,23 +939,28 @@
    "view": "detail",
    "structureId": "ovarium",
    "state": "sprint",
-   "textPl": "Dojrzewają w nim komórki jajowe; wydziela hormony",
+   "textPl": "Rozwijają się w nim komórki jajowe; wytwarza hormony (estrogeny i progesteron)",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_ovary"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ovary.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_ovary",
+   "quote": "Oocytes develop within the outer layer of this stroma, each surrounded by supporting cells. […] GnRH activates the anterior pituitary to produce LH and FSH, which stimulate the production of estrogen and progesterone by the ovaries.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.uterine_tube.rest",
@@ -865,20 +973,25 @@
    "textPl": "Droga komórki jajowej i miejsce zapłodnienia",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_fallopian_tube"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.uterine_tube.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_fallopian_tube",
+   "quote": "The uterine tubes (also called fallopian tubes or oviducts) serve as the conduit of the oocyte from the ovary to the uterus […] Fertilization generally occurs in the uterine tube.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.uterine_tube.sprint",
@@ -891,20 +1004,25 @@
    "textPl": "Droga komórki jajowej i miejsce zapłodnienia",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_fallopian_tube"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.uterine_tube.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_fallopian_tube",
+   "quote": "The uterine tubes (also called fallopian tubes or oviducts) serve as the conduit of the oocyte from the ovary to the uterus […] Fertilization generally occurs in the uterine tube.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.uterus.rest",
@@ -917,20 +1035,25 @@
    "textPl": "Ciąża, miesiączka i poród",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.uterus.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "The uterus is the muscular organ that nourishes and supports the growing embryo […] allowing the powerful contractions that occur during labor and the less powerful contractions (or cramps) that help to expel menstrual blood",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.uterus.sprint",
@@ -943,20 +1066,25 @@
    "textPl": "Ciąża, miesiączka i poród",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.uterus.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "The uterus is the muscular organ that nourishes and supports the growing embryo […] allowing the powerful contractions that occur during labor and the less powerful contractions (or cramps) that help to expel menstrual blood",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.vagina.rest",
@@ -966,24 +1094,28 @@
    "view": "detail",
    "structureId": "vagina",
    "state": "rest",
-   "textPl": "Do niej uchodzi szyjka macicy",
+   "textPl": "Wnika do niej szyjka macicy",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus",
-    "statpearls_female_internal"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.vagina.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus, statpearls_female_internal",
+   "quote": "The cervix is the narrow inferior portion of the uterus that projects into the vagina.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.vagina.sprint",
@@ -993,24 +1125,28 @@
    "view": "detail",
    "structureId": "vagina",
    "state": "sprint",
-   "textPl": "Do niej uchodzi szyjka macicy",
+   "textPl": "Wnika do niej szyjka macicy",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus",
-    "statpearls_female_internal"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "primary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.vagina.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 2; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus, statpearls_female_internal",
+   "quote": "The cervix is the narrow inferior portion of the uterus that projects into the vagina.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.cervix.rest",
@@ -1023,20 +1159,25 @@
    "textPl": "Dolna część macicy, wnika do pochwy",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.cervix.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "The cervix is the narrow inferior portion of the uterus that projects into the vagina.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.cervix.sprint",
@@ -1049,20 +1190,25 @@
    "textPl": "Dolna część macicy, wnika do pochwy",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.cervix.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "The cervix is the narrow inferior portion of the uterus that projects into the vagina.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ovarian_ligament.rest",
@@ -1075,20 +1221,25 @@
    "textPl": "Łączy jajnik z macicą",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_ovary"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Ovary (2023), Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ovarian_ligament.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_ovary",
+   "quote": "Finally, the ovary itself is attached to the uterus via the ovarian ligament.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.ovarian_ligament.sprint",
@@ -1101,20 +1252,25 @@
    "textPl": "Łączy jajnik z macicą",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_ovary"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Ovary (2023), Structure and Function"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.ovarian_ligament.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_ovary",
+   "quote": "Finally, the ovary itself is attached to the uterus via the ovarian ligament.",
+   "locator": "OS 2e (b0058a7), m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46392/index.cnxml"
   },
   {
    "id": "rozrodczy.role.uterine_artery.rest",
@@ -1127,20 +1283,25 @@
    "textPl": "Doprowadza krew do macicy",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Uterus (2025), Blood Supply and Lymphatics"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.uterine_artery.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "the uterine artery that supplies blood to the uterus",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml"
   },
   {
    "id": "rozrodczy.role.uterine_artery.sprint",
@@ -1153,20 +1314,25 @@
    "textPl": "Doprowadza krew do macicy",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md: StatPearls Uterus (2025), Blood Supply and Lymphatics"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.uterine_artery.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "the uterine artery that supplies blood to the uterus",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml"
   },
   {
    "id": "rozrodczy.role.bladder_f.rest",
@@ -1179,20 +1345,25 @@
    "textPl": "Leży przed macicą",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.bladder_f.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "The bladder lies anterior to the uterus in females, posterior to the pubic bone and anterior to the rectum.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.role.bladder_f.sprint",
@@ -1205,44 +1376,50 @@
    "textPl": "Leży przed macicą",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
    "evidence": null,
    "conversionNote": null,
    "tier": "secondary",
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_rozrodczy.md",
-    "rows": [],
-    "note": "fakty_rozrodczy.md: checked_agent"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.role.bladder_f.sprint"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_uterus",
+   "quote": "The bladder lies anterior to the uterus in females, posterior to the pubic bone and anterior to the rectum.",
+   "locator": "OS 2e (b0058a7), m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46427/index.cnxml"
   },
   {
    "id": "rozrodczy.summary.rest",
    "kind": "summary",
    "plate": "rozrodczy",
    "state": "rest",
-   "textPl": "Karta pokazuje budowę układu rozrodczego mężczyzny i kobiety z boku, jak przekrój w podręczniku, w tej samej skali. U mężczyzny jądra leżą w mosznie poza miednicą, a plemniki płyną przez najądrze i nasieniowód do cewki moczowej. U kobiety jajniki, jajowody, macica i pochwa leżą w miednicy mniejszej, za pęcherzem moczowym.",
+   "textPl": "Karta pokazuje budowę układu rozrodczego mężczyzny i kobiety z boku, w tej samej skali. U mężczyzny jądra leżą w mosznie, poza jamą ciała, a plemniki płyną przez najądrze i nasieniowód do cewki moczowej. U kobiety jajniki leżą w jamie miednicy, a pęcherz moczowy przed macicą.",
    "status": "checked_agent",
    "referenceIds": [
-    "statpearls_testes",
-    "statpearls_male_gu",
-    "statpearls_seminal_vesicle",
-    "statpearls_female_internal",
-    "statpearls_uterus"
+    "openstax_ap2e_b0058a7"
    ],
-   "provenance": null,
-   "accessMode": null,
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
    "auto": [],
    "checkedBy": {
-    "report": "fakty_draft_1b.md",
-    "rows": [],
-    "note": "fakty_draft_1b.md (spoczynek); fakty_koncowe_C_reszta_i_kontrola.md: Hackney 2012, Velasco-Orjuela 2018, Mountjoy 2023 (+ dopisek o protokole, decyzja Dyrygenta d)"
+    "report": "side-session-notes/dyrygent/E1K3_partia3a_kontrola.md",
+    "rows": [
+     "rozrodczy.summary.rest"
+    ],
+    "note": "E1-K3 partia 3a: cytat dosłowny w b0058a7 (wyszukiwacz, kontrola, runda 1; trzecia kontrola Dyrygenta 2026-11-27)"
    },
-   "provenanceNote": "K1: textbook_consensus było tylko wyliczone regułą (źródło StatPearls/podręcznik), bez cytatu i lokalizatora; do potwierdzenia w E1-K3 (integrator/E1K3_do_potwierdzenia.md)"
+   "provenanceNote": "E1-K3 partia 3a: potwierdzone w OpenStax A&P 2e (b0058a7); wcześniejsze źródła: statpearls_testes, statpearls_male_gu, statpearls_seminal_vesicle, statpearls_female_internal, statpearls_uterus",
+   "quote": "The scrotum is the muscular sac that holds the testes outside of the body cavity. […] During ejaculation, sperm exit the epididymis through the ductus deferens […] The fluid continues through the prostatic urethra […] The ovaries are located within the pelvic cavity […] The bladder lies anterior to the uterus in females",
+   "locator": "OS 2e (b0058a7), m46400, 27.1 Anatomy and Physiology of the Testicular Reproductive System; m46392, 27.2 Anatomy and Physiology of the Ovarian Reproductive System; m46427, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46400/index.cnxml"
   },
   {
    "id": "rozrodczy.summary.sprint",

@@ -1,0 +1,451 @@
+{
+ "schemaVersion": 1,
+ "plate": null,
+ "organ": "watroba",
+ "description": "Gablota wątroby (M8): fakty podręcznikowe do panelu „budowa i funkcja” (E1-K3 partia 3b, zakres P V.2.7). Źródło: OpenStax A&P 2e, wersja repozytorium b0058a7 (CC BY 4.0). Panel pokazuje tylko statusy checked_* z dopiskiem „Wiedza podręcznikowa”.",
+ "facts": [
+  {
+   "id": "watroba.role.liver",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "liver",
+   "textPl": "Wątroba to największy gruczoł w ciele. Oprócz udziału w trawieniu pełni wiele funkcji w przemianie materii i regulacji.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The liver is the largest gland in the body […] In addition to being an accessory digestive organ, it plays a number of roles in metabolism and regulation.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.liver"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.lobes",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "lobes",
+   "textPl": "Wątroba dzieli się na dwa główne płaty: duży płat prawy i dużo mniejszy płat lewy.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The liver is divided into two primary lobes: a large right lobe and a much smaller left lobe.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.lobes"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.gallbladder",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "gallbladder",
+   "textPl": "Pęcherzyk żółciowy magazynuje i zagęszcza żółć, a potem ją uwalnia. Wypycha ją przewodem żółciowym wspólnym do dwunastnicy.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The gallbladder primarily stores, concentrates, and releases bile. […] propels the bile into the duodenum via the common bile duct",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › wstęp sekcji (przed 1. nagłówkiem) ; The Gallbladder",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.gallbladder"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.bile_ducts",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "bile_ducts",
+   "textPl": "Z wątroby wychodzi przewód wątrobowy wspólny. Łączy się z przewodem pęcherzykowym z pęcherzyka żółciowego i tworzy przewód żółciowy wspólny, którym żółć płynie do jelita cienkiego.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "exit the liver as the common hepatic duct. This duct then joins with the cystic duct from the gallbladder, forming the common bile duct through which bile flows into the small intestine.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver › Histology",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.bile_ducts"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.portal_vein",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "portal_vein",
+   "textPl": "Żyła wrotna przynosi do wątroby krew częściowo odtlenowaną, w której są składniki pokarmowe wchłonięte w jelicie cienkim.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The hepatic portal vein delivers partially deoxygenated blood containing nutrients absorbed from the small intestine",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.portal_vein"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.hepatic_artery",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "hepatic_artery",
+   "textPl": "Tętnica wątrobowa doprowadza do wątroby krew utlenowaną z serca.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "the hepatic artery delivers oxygenated blood from the heart to the liver",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.hepatic_artery"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.hepatic_veins",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "hepatic_veins",
+   "textPl": "Krew przetworzona w wątrobie, razem z krwią z tętnicy wątrobowej, opuszcza wątrobę żyłami wątrobowymi: prawą, lewą i pośrodkową. Płynie nimi do żyły głównej dolnej.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "This processed blood, as well as the systemic blood that came from the hepatic artery, exits the liver via the right, left, and middle hepatic veins, and flows into the inferior vena cava.",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways › Hepatic Portal System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.hepatic_veins"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.lobule",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "lobule",
+   "textPl": "Zrazik wątroby ma kształt sześciokąta. Tworzą go komórki wątrobowe ułożone promieniście wokół żyły środkowej.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "hexagonal-shaped structure composed of hepatocytes that radiate outward from a central vein",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › Key Terms (glosariusz)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.lobule"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.hepatocytes",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "hepatocytes",
+   "textPl": "Hepatocyty (komórki wątrobowe) to główny rodzaj komórek wątroby; stanowią ok. 80% jej objętości. Biorą udział w wielu funkcjach wydzielniczych, metabolicznych i dokrewnych.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "A hepatocyte is the liver’s main cell type, accounting for around 80 percent of the liver's volume. These cells play a role in a wide variety of secretory, metabolic, and endocrine functions.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver › Histology",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.hepatocytes"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.central_vein",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "central_vein",
+   "textPl": "Naczynia zatokowe wątroby łączą się i oddają krew do żyły środkowej. Dalej krew płynie żyłą wątrobową do żyły głównej dolnej.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The hepatic sinusoids combine and send blood to a central vein. Blood then flows through a hepatic vein into the inferior vena cava.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver › Histology",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "student",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.central_vein"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.role.portal_triad",
+   "kind": "organ_role",
+   "plate": null,
+   "organ": "watroba",
+   "part": "portal_triad",
+   "textPl": "Na obrzeżach zrazików wątroby leżą triady wątrobowe. Każdą tworzą trzy struktury: przewód żółciowy, gałąź tętnicy wątrobowej i gałąź żyły wrotnej.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The portal triad is a distinctive arrangement around the perimeter of hepatic lobules, consisting of three basic structures: a bile duct, a hepatic artery branch, and a hepatic portal vein branch.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver › Histology",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "student",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.role.portal_triad"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.funkcja.zolc",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "watroba",
+   "textPl": "W trawieniu wątroba wytwarza żółć i wysyła ją do dwunastnicy.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The digestive role of the liver is to produce bile and export it to the duodenum.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › wstęp sekcji (przed 1. nagłówkiem)",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.funkcja.zolc"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.funkcja.trawienie_tluszczow",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "watroba",
+   "textPl": "Sole żółciowe i fosfolipidy z żółci rozbijają duże krople tłuszczu na drobne kropelki (emulgują tłuszcze). To konieczny etap trawienia i wchłaniania tłuszczów.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Bile contains bile salts and phospholipids, which emulsify large lipid globules into tiny lipid droplets, a necessary step in lipid digestion and absorption.",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › Chapter Review",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.funkcja.trawienie_tluszczow"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.funkcja.glikogen",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "watroba",
+   "textPl": "Komórki wątroby przekazują glukozę dalej do krwi albo magazynują jej nadmiar w postaci glikogenu.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "In the liver, hepatocytes either pass the glucose on through the circulatory system or store excess glucose as glycogen.",
+   "locator": "OS 2e (b0058a7), m46451, 24.2 Carbohydrate Metabolism › Glycolysis",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46451/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.funkcja.glikogen"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.funkcja.przetwarzanie",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "watroba",
+   "textPl": "Wątroba jest jak złożony zakład przetwórczy. Przygotowuje składniki pokarmowe wchłonięte w przewodzie pokarmowym, wytwarza białka osocza, czynniki krzepnięcia i żółć oraz usuwa zużyte części komórek i odpady.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The liver is a complex biochemical processing plant. It packages nutrients absorbed by the digestive system; produces plasma proteins, clotting factors, and bile; and disposes of worn-out cell components and waste products.",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways › Hepatic Portal System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.funkcja.przetwarzanie"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.funkcja.przetwarzanie_droga",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "watroba",
+   "textPl": "Wchłonięte składniki pokarmowe i niektóre odpady nie trafiają od razu do krążenia. Najpierw płyną do wątroby, gdzie są przetwarzane.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "Instead of entering the circulation directly, absorbed nutrients and certain wastes (for example, materials produced by the spleen) travel to the liver for processing.",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways › Hepatic Portal System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.funkcja.przetwarzanie_droga"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.funkcja.przetwarzanie_zapasy",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "watroba",
+   "textPl": "Wątroba przetwarza krew z żyły wrotnej i usuwa z niej niektóre odpady oraz nadmiar składników pokarmowych. Ten nadmiar jest magazynowany na później.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "The liver processes the blood from the portal system to remove certain wastes and excess nutrients, which are stored for later use.",
+   "locator": "OS 2e (b0058a7), m46646, 20.5 Circulatory Pathways › Hepatic Portal System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46646/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.funkcja.przetwarzanie_zapasy"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  },
+  {
+   "id": "watroba.funkcja.oddawanie_skladnikow",
+   "kind": "organ_function",
+   "plate": null,
+   "organ": "watroba",
+   "textPl": "Po przetworzeniu składników pokarmowych i toksyn z krwi wątroba oddaje do krwi składniki potrzebne innym komórkom.",
+   "status": "checked_agent",
+   "provenance": "textbook_consensus",
+   "accessMode": "full_text",
+   "quote": "After processing the bloodborne nutrients and toxins, the liver releases nutrients needed by other cells back into the blood",
+   "locator": "OS 2e (b0058a7), m46496, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder › The Liver",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/b0058a743bdd2cc08196abaaa7d5469970c0d80c/modules/m46496/index.cnxml",
+   "referenceIds": [
+    "openstax_ap2e_b0058a7"
+   ],
+   "tier": "primary",
+   "checkedBy": {
+    "report": "side-session-notes/dyrygent/E1K3_partia3b_kontrola.md",
+    "rows": [
+     "watroba.funkcja.oddawanie_skladnikow"
+    ],
+    "note": "E1-K3 partia 3b: cytat dosłowny w b0058a7 (dwie niezależne metody + kontrola); brzmienie wyszukującego, OK w kontroli (2026-11-27)"
+   }
+  }
+ ]
+}
