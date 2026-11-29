@@ -30,9 +30,9 @@ const OTHER_COLOR: Partial<Record<BrainPart, string>> = {
 
 interface PathsFile { size: [number, number, number]; motorPath: [number, number, number][]; centers: Record<string, [number, number, number]> }
 
-type Flag = 'lobes' | 'lobeSeq' | 'orbit' | 'motorSweep' | 'motorLit' | 'dim' | 'pathway' | 'wave' | 'loop' | 'cut' | 'catechol';
+type Flag = 'lobes' | 'lobeSeq' | 'orbit' | 'motorSweep' | 'motorLit' | 'dim' | 'pathway' | 'wave' | 'loop' | 'cut' | 'catechol' | 'ach';
 const F = (o: Partial<Record<Flag, boolean>>): Record<Flag, boolean> =>
-  ({ lobes: false, lobeSeq: false, orbit: false, motorSweep: false, motorLit: false, dim: false, pathway: false, wave: false, loop: false, cut: false, catechol: false, ...o });
+  ({ lobes: false, lobeSeq: false, orbit: false, motorSweep: false, motorLit: false, dim: false, pathway: false, wave: false, loop: false, cut: false, catechol: false, ach: false, ...o });
 
 const STEPS: OrganStep[] = [
   { id: 'kresomozgowie', facts: ['mozg_gablota.role.hemispheres', 'mozg_gablota.role.cerebrum'], shot: 'gora', flags: F({ orbit: true }) },
@@ -46,6 +46,9 @@ const STEPS: OrganStep[] = [
     flags: F({ lobes: true, cut: true, motorLit: true, pathway: true, wave: true, loop: true }) },
   { id: 'do_nogi', facts: ['mozg_gablota.role.spinal_cord'], shot: 'przekroj', sprint: true,
     flags: F({ lobes: true, cut: true, pathway: true, wave: true }) },
+  // acetylocholina (NEURO 3): fakty o złączu nerwowo-mięśniowym tylko tam, gdzie w 3D widać wyłącznie acetylocholinę
+  { id: 'acetylocholina', facts: ['mozg_gablota.role.acetylcholine', 'mozg_gablota.role.acetylcholinesterase'],
+    shot: 'synapsa', flags: F({ lobes: true, ach: true }) },
   // neuroprzekaźniki (etap 2): synapsa i cząsteczki noradrenaliny i adrenaliny; liczby to stężenia WE KRWI (osocze)
   // z planszy nerwowej (etykieta metryki mówi „w osoczu”), z dopiskiem badania; tytuł kroku z danych lekcji (integrator)
   { id: 'neuroprzekazniki', facts: [], metrics: ['nerwowy.metric.noradrenalina_w_osoczu', 'nerwowy.metric.adrenalina_w_osoczu'],
@@ -170,7 +173,9 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       uGlowIds.value = [0, 0, 0, 0];
       applyCut();
       applyColors();
-      synapse?.setMolecules(flags.catechol ? [1, 2] : null); // NEUROTRANSMITTERS: 1 noradrenalina, 2 adrenalina
+      // NEUROTRANSMITTERS: 0 acetylocholina, 1 noradrenalina, 2 adrenalina; przy ograniczonym ruchu cykl stoi na pierwszej z listy,
+      // więc krok pokazuje na stałe swoją cząsteczkę (ACh w kroku „acetylocholina”, noradrenalina w kroku 8)
+      synapse?.setMolecules(flags.ach ? [0] : flags.catechol ? [1, 2] : null);
     },
     setToggle(id, on) {
       if (id === 'cut') { toggleCut = on; applyCut(); }
@@ -229,8 +234,9 @@ export const organ: OrganConfig = {
   ],
   chips: (f) => ['schemat · bez skali', ...(!f || f.wave ? ['ruch poglądowy · zwolnione'] : [])],
   steps: STEPS,
-  exploreFlags: F({ lobes: true }),
-  quizFlags: F({ lobes: true }),
+  // fakt o acetylocholinie wisi na części „cząsteczka”: w Zwiedzaj i quizie przy synapsie tylko acetylocholina
+  exploreFlags: F({ lobes: true, ach: true }),
+  quizFlags: F({ lobes: true, ach: true }),
   creditsPl: 'Model mózgu: Z-Anatomy (CC BY-SA 4.0), na bazie BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0. Droga ruchowa: schemat własny. Synapsa: model z filmu (CC0 1.0, na danych PDB), pęcherzyki i cząsteczka: schemat własny.',
   load,
 };

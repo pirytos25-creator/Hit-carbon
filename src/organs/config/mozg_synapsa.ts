@@ -113,7 +113,7 @@ export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mols: Molec
       if (run) t += dt;
       // która cząsteczka: kolejno co MOL_SEC (wszystkie albo podzbiór kroku lekcji); wejście nowej skalą w 0,35 s
       const list = only ?? mols.map((_, i) => i);
-      const cur = list[Math.floor(t / MOL_SEC) % list.length];
+      const cur = stage.reducedMotion ? list[0] : list[Math.floor(t / MOL_SEC) % list.length]; // ograniczony ruch: bez cyklu
       const inT = list.length < 2 ? 1 : Math.min(1, (t % MOL_SEC) / 0.35);
       balls.forEach((b, i) => {
         b.group.visible = near && i === cur;
