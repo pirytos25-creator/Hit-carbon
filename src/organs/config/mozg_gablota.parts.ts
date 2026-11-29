@@ -5,6 +5,7 @@
 export const BRAIN_PARTS = [
   'frontal_lobe', 'precentral_gyrus', 'parietal_lobe', 'postcentral_gyrus', 'temporal_lobe', 'occipital_lobe',
   'cerebellum', 'thalamus', 'hypothalamus', 'midbrain', 'pons', 'medulla', 'corpus_callosum', 'spinal_cord', 'motor_pathway',
+  'synapse', 'acetylcholine',
 ] as const;
 export type BrainPart = (typeof BRAIN_PARTS)[number];
 
@@ -24,9 +25,11 @@ export const BRAIN_NAME_PL: Record<BrainPart, string> = {
   corpus_callosum: 'Ciało modzelowate',
   spinal_cord: 'Rdzeń kręgowy',
   motor_pathway: 'Droga ruchowa (korowo-rdzeniowa)',
+  synapse: 'Synapsa (schemat)',
+  acetylcholine: 'Acetylocholina (cząsteczka)',
 };
 
-export const BRAIN_SCHEMATIC: ReadonlySet<string> = new Set(['motor_pathway']);
+export const BRAIN_SCHEMATIC: ReadonlySet<string> = new Set(['motor_pathway', 'synapse', 'acetylcholine']);
 
 const LOBES: readonly BrainPart[] = ['frontal_lobe', 'precentral_gyrus', 'parietal_lobe', 'postcentral_gyrus', 'temporal_lobe', 'occipital_lobe'];
 const GROUPS: Record<string, readonly BrainPart[]> = {

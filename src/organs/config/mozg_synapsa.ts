@@ -1,0 +1,133 @@
+/**
+ * Gablota mózgu: SYNAPSA jako schemat-bryła obok mózgu (poza jego kadrem, ujęcie „Synapsa”), z przejściem
+ * neuroprzekaźnika przez szczelinę i obracającą się cząsteczką (kulki i wiązania, CPK) nad synapsą.
+ * Geometria kolbki i kolca: public/models/synapse_hero.glb z aktu 9 filmu (CC0 1.0, geometria własna na danych PDB;
+ * docs/ASSET_REGISTRY.json); plik aktu 9 bez zmian. Pęcherzyki, cząsteczki w szczelinie i receptory: schemat w kodzie.
+ * Cykl (ruch poglądowy, zwolniony; liczby czasu nie są danymi): pęcherzyk dochodzi do błony → opróżnia się →
+ * cząsteczki przechodzą przez szczelinę → receptory po drugiej stronie rozbłyskują → cząsteczki znikają.
+ */
+import * as THREE from 'three';
+import type { OrganStage } from '../core/OrganStage';
+import { createBallStick } from '../../molecules/ballStick';
+import type { Molecule } from '../../molecules/zmatrix';
+
+/** Położenie synapsy w ramie gabloty: po stronie -X (przekrój zdejmuje +X, a kula wyboru musi zostać). */
+export const SYN_ORIGIN = new THREE.Vector3(-0.55, 0, 0);
+const S = 0.07;              // skala modelu synapsy (jednostki modelu → m gabloty)
+const MOL_SCALE = 0.0042;    // Å → m gabloty (cząsteczka ok. 4–5 cm, wyraźnie „bez skali”)
+const CYCLE = 2.6;           // s
+const N_NT = 22;             // cząsteczek na jedno opróżnienie pęcherzyka (poglądowo)
+
+export function buildSynapse(stage: OrganStage, syn: THREE.Object3D, mol: Molecule, colors: { pre: string; post: string; nt: string; ntGlow: string }) {
+  syn.updateMatrixWorld(true);
+  const place = new THREE.Matrix4().makeTranslation(SYN_ORIGIN.x, SYN_ORIGIN.y, SYN_ORIGIN.z).multiply(new THREE.Matrix4().makeScale(S, S, S));
+  const lam = (c: string) => new THREE.MeshLambertMaterial({ color: c, flatShading: false });
+  // przekrój synapsy (jak w podręczniku): przednia połowa kolbki i kolca zdjęta płaszczyzną z = środek, wnętrze widać
+  const half = [new THREE.Plane(new THREE.Vector3(0, 0, -1), SYN_ORIGIN.z)];
+  const take = (name: string) => {
+    const m = syn.getObjectByName(name) as THREE.Mesh | null;
+    if (!m?.isMesh) return null;
+    const g = m.geometry.clone();
+    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+    return g.applyMatrix4(m.matrixWorld).applyMatrix4(place);
+  };
+  const mats: THREE.Material[] = [];
+  const add = (name: string, color: string) => {
+    const g = take(name); if (!g) return null;
+    const mat = lam(color); mat.clippingPlanes = half; mat.side = THREE.DoubleSide; mats.push(mat);
+    return stage.addSchematic(g, 'synapse', mat);
+  };
+  add('Presynaptic_Bouton', colors.pre);
+  add('Postsynaptic_Dendritic_Spine', colors.post);
+
+  // szczelina: płaszczyzna x = ±0,1275 jednostek modelu (kolbka kończy się na -0,1275, kolec zaczyna na +0,1275)
+  const xPre = -0.13, xPost = 0.13;
+  const at = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyMatrix4(place);
+
+  // receptory po stronie postsynaptycznej: 9 krótkich walców na błonie kolca (schemat)
+  const recGeo = new THREE.CylinderGeometry(0.018 * S, 0.018 * S, 0.05 * S, 8).rotateZ(Math.PI / 2);
+  const recMat = new THREE.MeshLambertMaterial({ color: colors.post, emissive: new THREE.Color(colors.ntGlow), emissiveIntensity: 0 });
+  mats.push(recMat);
+  const RECS: THREE.Vector3[] = [];
+  for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, r = i === 0 ? 0 : 0.19; RECS.push(new THREE.Vector3(xPost + 0.02, Math.cos(a) * r, Math.sin(a) * r)); }
+  const rec = new THREE.InstancedMesh(recGeo, recMat, RECS.length);
+  const m4 = new THREE.Matrix4();
+  RECS.forEach((p, i) => rec.setMatrixAt(i, m4.makeTranslation(at(p.x, p.y, p.z))));
+  rec.renderOrder = 7; rec.frustumCulled = false; stage.scene.add(rec);
+
+  // pęcherzyki w kolbce (6) i cząsteczki w szczelinie
+  const VES = [[-0.31, 0.12, 0.08], [-0.29, -0.11, 0.1], [-0.27, 0.04, -0.12], [-0.33, -0.04, -0.06], [-0.26, 0.15, -0.04], [-0.27, -0.15, -0.04]]
+    .map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  const vesGeo = new THREE.IcosahedronGeometry(0.044 * S, 2), vesMat = lam(colors.pre === colors.post ? '#ffffff' : new THREE.Color(colors.pre).lerp(new THREE.Color('#ffffff'), 0.45).getStyle());
+  mats.push(vesMat);
+  const ves = new THREE.InstancedMesh(vesGeo, vesMat, VES.length);
+  ves.renderOrder = 8; ves.frustumCulled = false; stage.scene.add(ves);
+  const ntGeo = new THREE.IcosahedronGeometry(0.015 * S, 1), ntMat = new THREE.MeshBasicMaterial({ color: colors.nt });
+  mats.push(ntMat);
+  const nt = new THREE.InstancedMesh(ntGeo, ntMat, N_NT);
+  nt.renderOrder = 9; nt.frustumCulled = false; stage.scene.add(nt); // instancje daleko od początku geometrii
+  // tory cząsteczek: od miejsca otwarcia pęcherzyka do kolejnych receptorów, lekko rozproszone
+  const seeds = Array.from({ length: N_NT }, (_, i) => ({
+    y0: (((i * 37) % 11) / 10 - 0.5) * 0.12, z0: (((i * 53) % 13) / 12 - 0.5) * 0.12,
+    rec: RECS[i % RECS.length], wob: ((i * 29) % 17) / 17, lag: ((i * 7) % 10) / 10 * 0.12,
+  }));
+
+  // cząsteczka nad szczeliną (obrót), kula wyboru (niewidoczna) w tym samym miejscu
+  const molPos = at(0, 0.62, 0);
+  const ball = createBallStick(mol, MOL_SCALE, { detail: 1, segments: 8 });
+  ball.group.position.copy(molPos);
+  ball.group.renderOrder = 8;
+  stage.scene.add(ball.group);
+  const pickMat = new THREE.MeshBasicMaterial({ visible: false }); mats.push(pickMat);
+  stage.addSchematic(new THREE.SphereGeometry(0.027, 12, 8).translate(molPos.x, molPos.y, molPos.z), mol.id, pickMat);
+
+  let t = 0;
+  const q = new THREE.Quaternion(), sc = new THREE.Vector3(), tmp = new THREE.Vector3(), camPos = new THREE.Vector3();
+  const ease = (x: number) => x * x * (3 - 2 * x);
+  const center = at(0, 0.24, 0);
+
+  return {
+    /** ujęcie „Synapsa”: szczelina w środku kadru, cząsteczka nad nią */
+    shot: { az: 0, el: 6, dist: 0.38, target: [center.x, center.y, center.z] as [number, number, number] },
+    step(dt: number, run: boolean, camera: THREE.Camera) {
+      // poziom szczegółu: daleko (inne ujęcia gabloty) nic nie liczymy i nie rysujemy
+      camera.getWorldPosition(camPos);
+      const near = camPos.distanceTo(center) < 0.9;
+      ves.visible = nt.visible = rec.visible = ball.group.visible = near;
+      if (!near) return;
+      if (run) t += dt;
+      const c = run ? (t % CYCLE) / CYCLE : 0.44; // stopklatka: cząsteczki w połowie szczeliny
+      ball.group.rotation.y = run ? t * 0.45 : 0.6;
+      // pęcherzyk 0 dochodzi do błony (0–0,25), opróżnia się (0,25–0,32), odtwarza na miejscu (0,8–1)
+      VES.forEach((p, i) => {
+        let pos = p, k = 1;
+        if (i === 0) {
+          const dock = tmp.set(xPre - 0.045, 0, 0);
+          if (c < 0.25) pos = p.clone().lerp(dock, ease(c / 0.25));
+          else if (c < 0.32) { pos = dock.clone(); k = 1 - (c - 0.25) / 0.07; }
+          else if (c < 0.8) k = 0;
+          else k = ease((c - 0.8) / 0.2);
+        }
+        const w = at(pos.x, pos.y, pos.z);
+        ves.setMatrixAt(i, m4.compose(w, q, sc.setScalar(Math.max(0.001, k))));
+      });
+      ves.instanceMatrix.needsUpdate = true;
+      // cząsteczki: wypływ (0,26), przejście przez szczelinę (do ok. 0,62), przy receptorach i zanik (do 0,8)
+      let hit = 0;
+      seeds.forEach((s, i) => {
+        const u = (c - 0.26 - s.lag) / 0.36;
+        if (u < 0 || c > 0.8) { nt.setMatrixAt(i, m4.makeScale(0, 0, 0)); return; }
+        const v = Math.min(1, u);
+        const x = THREE.MathUtils.lerp(xPre, s.rec.x - 0.02, ease(v));
+        const y = THREE.MathUtils.lerp(s.y0, s.rec.y, ease(v)) + Math.sin((v + s.wob) * 9) * 0.012 * (1 - v);
+        const z = THREE.MathUtils.lerp(s.z0, s.rec.z, ease(v)) + Math.cos((v + s.wob) * 7) * 0.012 * (1 - v);
+        const fade = c > 0.68 ? 1 - (c - 0.68) / 0.12 : 1;
+        if (v >= 1) hit++;
+        nt.setMatrixAt(i, m4.compose(at(x, y, z), q, sc.setScalar(Math.max(0.001, fade))));
+      });
+      nt.instanceMatrix.needsUpdate = true;
+      recMat.emissiveIntensity = Math.min(1, hit / 8) * (c < 0.8 ? 1 : 0) * 0.9;
+    },
+    dispose() { ball.dispose(); mats.forEach((m) => m.dispose()); vesGeo.dispose(); ntGeo.dispose(); recGeo.dispose(); },
+  };
+}
