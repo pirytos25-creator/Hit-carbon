@@ -71,7 +71,7 @@ export interface Signature3DContext {
    * F0 (zasada 3.2 planu): licznik wyróżnika dla chipu HUD filmu w czasie wstawki (etykieta i wartość z metryki
    * checked_agent, z dopiskiem „W badaniu: …”). Odbiorca bez HUD (atlas, gablota) nie podaje tej funkcji.
    */
-  filmHud?: (hud: { label: string; value: string; note?: string } | null) => void; // = useBiogenesisStore.setSignatureHud (KONTRAKT_WYROZNIKA §4b; ostatecznie, 10edadb)
+  filmHud?: (hud: { labelPl: string; value: string; protocolNote?: string } | null) => void; // = useBiogenesisStore.setSignatureHud (SimulationCore.SignatureHud, integrator 935aed0)
 }
 
 /** Klatka wyróżnika (co klatkę od odbiorcy). */
