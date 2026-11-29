@@ -6,7 +6,7 @@
  * wyjście w odwrotnej kolejności. Akt trwa dalej (90 s): zegar, narracja i muzyka bez zmian.
  * Napis wstawki = licznik HUD z faktu (metryka-bohater planszy, sprawdzona); bez pasków, podpisów i nowych zdań.
  */
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { liveSimulationRef, useBiogenesisStore } from '../core/SimulationCore';
 import { activeSignatureInset, type SignatureInset } from '../director/ShotChoreography';
 import type { ActId } from '../types/biogenesis';
@@ -14,6 +14,18 @@ import type { AtlasSystemId } from '../atlas/types';
 import { loadHeroHud } from '../biomotion/r3f/heroHud';
 
 const Atlas3DView = lazy(() => import('../atlas3d/Atlas3DView'));
+
+/**
+ * Wstawka gabloty narządu (scene.type 'organ'): komponent src/organs/OrganFilmInset.tsx (pomocnik 3D, M8b/F4).
+ * Kontrakt: gablota bez panelu i bez wskazywania, moment ze state01, ujęcie `shot`, flagi ruchu `flags`, pauza jak w filmie.
+ * Ładowany opcjonalnie (import.meta.glob): bez pliku wstawka 'organ' pokazuje samo tło (build nie zależy od pliku).
+ */
+export interface OrganFilmInsetProps { organ: string; system: string; state01: number; shot?: string; flags?: Record<string, boolean> }
+type OrganInsetModule = { default?: ComponentType<OrganFilmInsetProps>; OrganFilmInset?: ComponentType<OrganFilmInsetProps> };
+const organInsetLoader = Object.values(import.meta.glob<OrganInsetModule>('../organs/OrganFilmInset.tsx'))[0];
+const OrganFilmInset = organInsetLoader
+  ? lazy(() => organInsetLoader().then((m) => ({ default: (m.default ?? m.OrganFilmInset) as ComponentType<OrganFilmInsetProps> })))
+  : null;
 
 /** wyprzedzenie montażu (część lokalnego u ujęcia), żeby zasoby zdążyły się wczytać pod zasłoną */
 const PREWARM = 0.04;
@@ -62,13 +74,19 @@ export function SignatureInsetLayer() {
   }, [inset, shown]);
   useEffect(() => () => clearOwn(), []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!inset || inset.scene.type !== 'atlas3d') return null;
+  if (!inset) return null;
+  const sc = inset.scene;
   return (
     <div className="film-inset" aria-hidden={!shown}
       style={{ position: 'absolute', inset: 0, zIndex: 5, background: 'var(--atlas-bg, #070b14)', opacity: shown ? 1 : 0, transition: 'opacity .5s ease', pointerEvents: 'none' }}>
       <style>{'.film-inset .atlas3d-bar, .film-inset .atlas3d-labels, .film-inset .atlas3d-lines, .film-inset .atlas3d-lic, .film-inset .atlas3d-hint { display: none !important; }'}</style>
       <Suspense fallback={null}>
-        <Atlas3DView system={inset.system as AtlasSystemId} state={inset.state01 >= 0.5 ? 'sprint' : 'rest'} level="basic" onClose={() => {}} filmFocus={inset.scene.focus} />
+        {sc.type === 'atlas3d' && (
+          <Atlas3DView key={inset.system} system={inset.system as AtlasSystemId} state={inset.state01 >= 0.5 ? 'sprint' : 'rest'} level="basic" onClose={() => {}} filmFocus={sc.focus} />
+        )}
+        {sc.type === 'organ' && OrganFilmInset && (
+          <OrganFilmInset key={sc.organ} organ={sc.organ} system={inset.system} state01={inset.state01} shot={sc.shot} flags={sc.flags} />
+        )}
       </Suspense>
     </div>
   );
