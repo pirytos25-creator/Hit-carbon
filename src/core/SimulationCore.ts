@@ -28,11 +28,13 @@ import { assetManager } from './AssetManager';
 
 /** M7 F0: licznik wyróżnika w HUD filmu (nazwa wyróżnika, wartość z faktu, protokół badania). */
 export interface SignatureHud {
-  label: string;
+  labelPl: string;
   value: string;
   /** „W badaniu: …” (protocolMismatch metryki) */
-  note?: string;
+  protocolNote?: string;
 }
+// Kształt zgodny z Signature3DContext.filmHud (src/biomotion/signatures/contract.ts, Wizualizator 1016d1b):
+// odbiorca filmu przekazuje ctx.filmHud = useBiogenesisStore.getState().setSignatureHud.
 import { detectInitialQualityTier } from './QualityManager';
 import { performanceMonitor } from './PerformanceMonitor';
 
