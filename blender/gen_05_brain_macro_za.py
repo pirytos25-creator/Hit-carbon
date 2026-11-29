@@ -66,10 +66,12 @@ CORTEX_COLS = {"Neo-cortex", "Telencephalon", "Limbic lobe", "Cerebrum", "Left c
                "Right cerebal hemisphere", "Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe",
                "Interlobular sulci", "Fornicate gyrus", "Occipitotemporal gyri", "Insula"}
 
+# Budżety ścianek (2026-11-30, prośba użytkownika „wygładź”): przy 10 000 na półkulę zakręty kory były płaskimi
+# płytkami; ok. 3× gęściej daje gładką korę przy ok. 125 tys. trójkątów całości (film pokazuje sam mózg, Low ≥ 50 FPS).
 POLY_BUDGETS = {
-    "Cortex_Hemisphere_L": 10000, "Cortex_Hemisphere_R": 10000, "Prefrontal_Cortex": 5000, "Motor_Cortex": 2600,
-    "Cerebellum": 7000, "Brainstem": 4000, "White_Matter_Tracts": 3000, "Hippocampus": 1800, "Thalamus": 1200,
-    "Amygdala": 600, "Hypothalamus": 900,
+    "Cortex_Hemisphere_L": 32000, "Cortex_Hemisphere_R": 32000, "Prefrontal_Cortex": 14000, "Motor_Cortex": 7000,
+    "Cerebellum": 16000, "Brainstem": 7000, "White_Matter_Tracts": 5000, "Hippocampus": 3500, "Thalamus": 2500,
+    "Amygdala": 1200, "Hypothalamus": 1500,
 }
 
 ATTRIBUTION = ("Kora mózgu: Brain for Blender, A. M. Winkler, brainder.org, CC BY-SA 3.0; w utworze zależnym CC BY-SA 4.0. "
