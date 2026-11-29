@@ -75,7 +75,7 @@ export function createAct4Signatures(items: { mesh: THREE.Mesh; type: FiberType;
   const st = items.map((it, n) => {
     const mat = it.mesh.material as THREE.MeshStandardMaterial;
     const hex = compensateHexForAgX(FIBER_HEX[it.type]);
-    return { ...it, mat, phase: (n * 0.618) % 1, emissive0: mat.emissive.clone(), ei0: mat.emissiveIntensity, color0: mat.color.clone(), tint: new THREE.Color(hex), glow: new THREE.Color(hex).lerp(new THREE.Color('#ffffff'), 0.3) };
+    return { ...it, mat, phase: (n * 0.618) % 1, emissive0: mat.emissive.clone(), ei0: mat.emissiveIntensity, color0: mat.color.clone(), tint: new THREE.Color(hex), glow: new THREE.Color(hex).lerp(new THREE.Color('#ffffff'), 0.3), dim: new THREE.Color(hex).lerp(new THREE.Color('#2b2d33'), 0.75) };
   });
   if (import.meta.env.DEV) (window as unknown as { __act4Sig?: unknown }).__act4Sig = st; // pomiar i zrzuty
   let t = 0, wasOn = false;
@@ -94,9 +94,10 @@ export function createAct4Signatures(items: { mesh: THREE.Mesh; type: FiberType;
       for (const s of st) {
         const active = s.type !== 'IIx' || s.idx % 2 === 0;
         const f = Math.max(0, Math.sin((t * 3.2 + s.phase) * Math.PI * 2)) ** 6;
-        s.mat.color.copy(s.tint).multiplyScalar(active ? 1 : 0.35);
+        // kontrast (przegląd filmu): rekrutowany = pełna barwa i mocny błysk; przygaszony = szarawy, bez emisji
+        s.mat.color.copy(active ? s.tint : s.dim);
         s.mat.emissive.copy(s.glow);
-        s.mat.emissiveIntensity = active ? (0.1 + 2.6 * f) * fade : 0;
+        s.mat.emissiveIntensity = active ? (0.12 + 3.4 * f) * fade : 0;
       }
     },
     dispose() { hud.dispose(); },
