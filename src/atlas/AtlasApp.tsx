@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import SourcesLink from '../credits/SourcesLink';
+import { isWarm3d, preload3d, type Preload3DProgress } from './preload3d';
 import { licenseUrl } from '../credits/sources';
 import { AtlasPlate, fullWords, useFlows3d } from './AtlasPlate';
 import { AtlasGlyph } from './glyphs';
@@ -418,6 +419,18 @@ export function AtlasApp() {
   // Widok 3D: przycisk tylko gdy plansza ma public/atlas3d/<uklad>/manifest.json i urządzenie to desktop.
   const [has3d, setHas3d] = useState(false);
   const [show3d, setShow3d] = useState(false);
+  // M9 S12: pliki 3D pobierane z paskiem postępu przed montażem widoku 3D (potem z pamięci podręcznej)
+  const [preload, setPreload] = useState<Preload3DProgress | 'done' | null>(null);
+  useEffect(() => {
+    if (!show3d) return setPreload(null);
+    if (isWarm3d(systemId)) return setPreload('done');
+    let alive = true;
+    setPreload({ loaded: 0, total: 0 });
+    preload3d(BASE, systemId, (pr) => alive && setPreload(pr)).then(() => alive && setPreload('done'));
+    return () => {
+      alive = false;
+    };
+  }, [show3d, systemId]);
   const desktop = !narrow && window.matchMedia('(pointer: fine)').matches;
   // „Całe ciało / Zbliżenie” (łatka sesji mięśniowej): na szerokim ekranie jedna skala naraz, żeby nic nie było za małe.
   const [panel, setPanel] = useState(0);
@@ -810,6 +823,16 @@ export function AtlasApp() {
                   </button>
                 </div>
               );
+              const mb = (b: number) => (b / 1048576).toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+              if (Atlas3DView && preload && preload !== 'done')
+                return (
+                  <div className="h-full bg-[var(--atlas-bg)] flex flex-col items-center justify-center gap-3 text-slate-300" role="status">
+                    <p>Wczytywanie modeli 3D{preload.total > 0 ? `: ${mb(preload.loaded)} / ${mb(preload.total)} MB` : '…'}</p>
+                    <div className="h-2 w-64 max-w-[70%] rounded-full bg-slate-800 overflow-hidden" role="progressbar" aria-label="Wczytywanie modeli 3D" aria-valuemin={0} aria-valuemax={100} aria-valuenow={preload.total ? Math.round((100 * preload.loaded) / preload.total) : 0}>
+                      <div className="h-full rounded-full transition-[width] duration-200" style={{ width: `${preload.total ? (100 * preload.loaded) / preload.total : 0}%`, background: colorLight }} />
+                    </div>
+                  </div>
+                );
               return Atlas3DView ? (
                 <View3DBoundary fallback={unavailable}>
                   <Suspense fallback={<p className="h-full flex items-center justify-center bg-[var(--atlas-bg)] text-slate-400">Wczytywanie widoku 3D…</p>}>
