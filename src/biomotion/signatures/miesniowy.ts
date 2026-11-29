@@ -130,17 +130,18 @@ export const createSignature3D: CreateSignature3D = (ctx) => {
         float gate = max(restI, sprintOn * uState);
         if (uChange > .5) gate = (ctype > .5 && sprintOn > .5) ? 1. : 0.; // tylko włókna włączone w sprincie
         float f = uStill > .5 ? .55 : flash(uTime, uPeriod, r3);
-        float k = gate * (.12 + .88 * f);
+        float k = gate * f; // poza błyskiem nic nie rysujemy: widać mięsień odbiorcy
         // brzeg komórki: ostry (Low) albo miękki (High); IIx większe (zasada rozmiaru, poglądowo)
         vec3 w = abs(fract(q) - .5) * 2.;
         float edge = max(w.x, max(w.y * .6, w.z));
         float inset = ctype > 1.5 ? .92 : (ctype > .5 ? .84 : .74);
         float m = uHigh > .5 ? 1. - smoothstep(inset - .18, inset, edge) : step(edge, inset);
         k *= m;
-        if (k < .06) discard; // poza błyskiem zostaje materiał mięśnia odbiorcy`)
+        if (k < .12) discard; // poza błyskiem zostaje materiał mięśnia odbiorcy`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 typeCol = ctype < .5 ? uSys : (ctype < 1.5 ? uLight : mix(uLight, vec3(1.), .35));
-        diffuseColor.rgb = typeCol * (.45 + .9 * k) * vShade + uLight * (.2 * k * uHigh);`);
+        // jasny błysk ponad kolorem mięśnia: barwa typu rozjaśniona do bieli w szczycie
+        diffuseColor.rgb = mix(typeCol, vec3(1., .93, .88), .15 + .35 * k) * (.75 + .5 * k) * vShade + uLight * (.2 * k * uHigh);`);
   };
   material.customProgramCacheKey = () => 'signature-praca';
   const mesh = new THREE.Mesh(geometry, material);
