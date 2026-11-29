@@ -16,7 +16,7 @@ import { LIVER_NAME_PL, LIVER_PARTS, LIVER_SCHEMATIC, liverSceneKey } from './wa
 // barwy z tokenów palety (src/atlas/data/palette.json)
 const TOK = { artery: '#D93240', vein: '#3E6FD8', veinLight: '#86A6EE', digest: '#B4B474', digestLight: '#D6D6B3', bone: '#D8D1C4' };
 const mix = (a: string, b: string, t: number) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-const LIVER = mix(TOK.artery, '#3a2420', 0.62);          // miąższ: brunatny (artery + ciemny brąz), mat
+const LIVER = mix(TOK.artery, '#2a1814', 0.7);           // miąższ: ciemnobrunatny (artery + ciemny brąz), mat
 const LIVER_L = mix(LIVER, TOK.digest, 0.18);            // płat lewy odróżniony odcieniem (nazwa w podpisie, nie tylko kolor)
 const BILE = TOK.digestLight, GLUCOSE = mix(TOK.digest, '#ffffff', 0.45);
 const PORTAL = mix(TOK.vein, TOK.digest, 0.25);          // żyła wrotna: krew żylna z jelit
@@ -122,7 +122,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
   const gPos: THREE.Vector3[] = [];
   for (let i = 0; i < GR; i++) {
     const k = i % PLATES, a = ((k + 0.5) / PLATES) * Math.PI * 2, r = 0.014 + ((i * 7) % 11) / 11 * R_HEX * 0.62, y = (((i * 5) % 7) / 6 - 0.5) * H_LOB * 0.7;
-    gPos.push(new THREE.Vector3(Math.cos(a) * r, y, -Math.sin(a) * r).add(LOB).add(new THREE.Vector3(0, 0, 0)));
+    const side = i % 2 ? 1 : -1, off = 0.0033 * side; // na powierzchni beleczki (nie w jej środku)
+    gPos.push(new THREE.Vector3(Math.cos(a) * r + Math.sin(a) * off, y, -Math.sin(a) * r + Math.cos(a) * off).add(LOB));
   }
   granules.renderOrder = 9; stage.scene.add(granules);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
@@ -158,7 +159,8 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
       add(flowPath([outer, mid, inner], () => 0.0018), 5, rbc, mArt, () => flags.lobBlood, 0.18, 0.0006);
       // żółć: w beleczce obok szczeliny (kanalik żółciowy), od środka na obrzeże
       const ab = a + (Math.PI / PLATES), db = new THREE.Vector3(Math.cos(ab), 0, -Math.sin(ab));
-      const bi = db.clone().multiplyScalar(0.012).add(LOB).setY(y * 0.6 + 0.0035), bo = db.clone().multiplyScalar(R_HEX * 0.95).add(LOB).setY(y * 0.6 + 0.0035);
+      const side = new THREE.Vector3(Math.sin(ab), 0, Math.cos(ab)).multiplyScalar(0.0031); // kanalik żółciowy przy powierzchni beleczki
+      const bi = db.clone().multiplyScalar(0.012).add(LOB).add(side).setY(y * 0.6 + 0.0035), bo = db.clone().multiplyScalar(R_HEX * 0.95).add(LOB).add(side).setY(y * 0.6 + 0.0035);
       add(flowPath([bi, bi.clone().lerp(bo, 0.5), bo], () => 0.001), 3, tiny, mBile, () => flags.bile, 0.16, 0.0003);
     }
   }
@@ -171,7 +173,7 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     shots: {
       przod: { az: 0, el: 6, dist: D, target: [0, 0, 0] },
       dol: { az: 15, el: -30, dist: D * 0.85, target: [gb[0] * 0.5, gb[1] * 0.5, gb[2] * 0.5] },
-      wrotna: { az: 20, el: -12, dist: D * 0.6, target: [pv[0], pv[1], pv[2]] },
+      wrotna: { az: 25, el: -15, dist: D * 0.8, target: [pv[0], pv[1], pv[2]] },
       zrazik: { az: 10, el: 32, dist: 0.5, target: [LOB.x, LOB.y, LOB.z] },
     },
     applyFlags(f) {
