@@ -15,6 +15,31 @@ export const ODDECHOWY: AtlasPlateLayout = {
     { metric: "oddechowy.metric.pobor_tlenu_vo", anchors: ["lung","alveolus","capillary"] },
   ],
   heroMetricId: "oddechowy.metric.wentylacja_minutowa",
+  // M7: wyróżnik OBJĘTOŚĆ (docs/atlas_rezyser/M7_SPECYFIKACJE_WYROZNIKOW.md W5 i §13). Tory: flows3d.json
+  // (plate_oddechowy.py, osie przewodów HuBMAP); reguła: src/biomotion/signatures/oddechowy_rules.ts;
+  // 2D: src/atlas/signatures/oddechowy.tsx; 3D: src/biomotion/signatures/oddechowy.ts.
+  signature: {
+    id: "OBJETOSC",
+    namePl: "Objętość oddechu",
+    variable: {
+      kind: "metric",
+      labelPl: "jak często i jak głęboko oddychamy",
+      factIds: [
+        "oddechowy.metric.czestosc_oddechow",
+        "oddechowy.metric.objetosc_oddechowa",
+        "oddechowy.metric.wentylacja_minutowa",
+      ],
+    },
+    flows: ["air_trachea_r", "air_trachea_l"],
+    anchors: ["trachea", "main_bronchus", "lung", "diaphragm"],
+    legend: [
+      { symbol: "particle", labelPl: "cząstka powietrza (powiększona)" },
+      { symbol: "flow", labelPl: "kierunek wdechu i wydechu" },
+      { symbol: "counter", labelPl: "litry powietrza na minutę" },
+    ],
+    chips: ["powiększone"],
+    acts: [3],
+  },
   scaleFreeViews: ["detail"],
   views: [
     "front",

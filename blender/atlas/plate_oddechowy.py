@@ -11,7 +11,9 @@ Widoki:
 Zmienne środowiskowe:
   ATLAS_QUICK=1         szybki podgląd (tylko stan sprint)
   ATLAS_ANCHORS_ONLY=1  tylko kotwice i strzałki, bez renderu
-  ATLAS_PART=front|detail|all   który widok liczyć (domyślnie all); anchors.json jest scalany
+  ATLAS_PART=front|detail|all|sprite   który widok liczyć (domyślnie all); anchors.json jest scalany.
+                        "front" zapisuje też flows3d.json (tory wyróżnika OBJĘTOŚĆ: air_trachea_r, air_trachea_l),
+                        "sprite" renderuje tylko sprite cząstki powietrza do public/atlas/oddechowy/signature/
   ATLAS_FIT=<folder>    render kontrolny dopasowania HuBMAP do Z-Anatomy (szkielet + oba modele płuc) do <folder>
   ATLAS_DRY=1           tylko wypisuje dopasowania, bez renderu
 
@@ -255,6 +257,7 @@ def merge_anchors(out_dir, base, metas, flows):
             base["views"][v] = vm
     order = [v for v in ("front", "detail") if v in base["views"]]
     base["views"] = {v: base["views"][v] for v in order}
+    base = {"schemaVersion": al.SCHEMA_VERSION, **{k: v for k, v in base.items() if k != "schemaVersion"}}
     with open(path, "w", encoding="utf-8") as f:
         json.dump(base, f, indent=2, ensure_ascii=False)
     fpath = os.path.join(out_dir, "flows.json")
@@ -290,6 +293,139 @@ if FIT_DIR:
     fit.center, fit.ortho_scale = FRAME_C, FRAME_H
     os.environ.pop("ATLAS_QUICK", None)
     fit.render(views=("front", "side"), states=("sprint",))
+    raise SystemExit(0)
+
+
+# ---------------------------------------------------------------- tory wyróżnika OBJĘTOŚĆ (flows3d, metry)
+def world_verts(o):
+    mw = o.matrix_world
+    return [mw @ v.co for v in o.data.vertices]
+
+
+def centerline(objs, a, b, n=8):
+    """Oś przewodu (rura HuBMAP jest pusta w środku): średnie wierzchołków w n przekrojach prostopadłych do a->b."""
+    d = b - a
+    L = d.length
+    d = d.normalized()
+    bins = [[] for _ in range(n)]
+    for o in objs:
+        for v in world_verts(o):
+            t = (v - a).dot(d) / L
+            if 0.0 <= t < 1.0:
+                bins[int(t * n)].append(v)
+    return [sum(bn, Vector()) / len(bn) for bn in bins if len(bn) >= 6]
+
+
+def far_end(objs, ref, radius=0.008):
+    """Koniec przewodu najdalej od punktu ref: średnia wierzchołków w promieniu `radius` od najdalszego."""
+    vs = [v for o in objs for v in world_verts(o)]
+    far = max(vs, key=lambda v: (v - ref).length)
+    near = [v for v in vs if (v - far).length < radius]
+    return sum(near, Vector()) / len(near)
+
+
+def airway_tracks():
+    """air_trachea_r / air_trachea_l: krtań -> tchawica -> rozwidlenie -> oskrzele główne -> oskrzele płatowe dolne
+    -> środek płata dolnego. Punkty z siatek HuBMAP po wspólnym dopasowaniu (al.align_hubmap)."""
+    O = bpy.data.objects
+
+    def ctr(names):
+        return bbox_center([O[n] for n in names])[0]
+
+    lar_c, lar_mn, lar_mx = bbox_center([O["VH_M_thyroid_cartilage"], O["VH_M_cricoid_cartilage"]])
+    tr_c, tr_mn, tr_mx = bbox_center([O["VH_M_trachea"]])
+    carina = ctr(["VH_M_carina"])
+    tr_top = Vector((tr_c.x, tr_c.y, tr_mx.z - 0.004))
+    tr_axis = centerline([O["VH_M_trachea"]], tr_top, carina + Vector((0, 0, 0.004)), n=7)
+    start = Vector((tr_axis[0].x, lar_c.y, lar_mx.z))  # wejście: góra krtani (chrząstka tarczowata)
+    out = []
+    for side, main, lobar, seg_re, label in (
+        ("r", "VH_M_right_main_bronchus", ["VH_M_right_intermediate_bronchus", "VH_M_right_lower_lobar_bronchus"],
+         r"^VH_M_right_.*(basal|superior)_bronchopulmonary_segment$",
+         "Powietrze: krtań → tchawica → oskrzele główne prawe → płuco prawe"),
+        ("l", "VH_M_left_main_bronchus", ["VH_M_left_inferior_lobar_bronchus"],
+         r"^VH_M_left_.*(basal|superior)_bronchopulmonary_segment$",
+         "Powietrze: krtań → tchawica → oskrzele główne lewe → płuco lewe"),
+    ):
+        end = far_end([O[main]], carina)
+        b_axis = centerline([O[main]], carina, end, n=5)
+        lob = [ctr([n]) for n in lobar]
+        segs = [o for n, o in O.items() if re.match(seg_re, n) and o.type == 'MESH']
+        lobe = bbox_center(segs)[0] if segs else lob[-1]
+        pts = [start] + tr_axis + [carina] + b_axis + [end] + lob + [lobe]
+        clean = [pts[0]]
+        for q in pts[1:]:
+            if (q - clean[-1]).length > 0.004:
+                clean.append(q)
+        out.append({"id": f"air_trachea_{side}", "kind": "air", "labelPl": label, "views": ["front"], "points": clean})
+        length = sum((clean[i + 1] - clean[i]).length for i in range(len(clean) - 1))
+        print("ATLAS_TRACK", side, len(clean), "len_m", round(length, 3), "segs", len(segs),
+              "pts", [tuple(round(v, 3) for v in q) for q in clean])
+    return out
+
+
+def render_sprite(out_dir, size=96):
+    """Sprite cząstki powietrza (kula w kolorze jasnym układu, objętość z cieniowania) dla wyróżnika 2D."""
+    import subprocess
+    sc = bpy.data.scenes.new("ATL_sprite_air")
+    for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            sc.render.engine = eng
+            break
+        except TypeError:
+            continue
+    sc.render.resolution_x = sc.render.resolution_y = size
+    sc.render.resolution_percentage = 100
+    sc.render.film_transparent = True
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.image_settings.color_mode = 'RGBA'
+    try:
+        sc.view_settings.view_transform = 'Standard'
+    except TypeError:
+        pass
+    me = bpy.data.meshes.new("ATL_air_ball")
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=32, radius=1.0)
+    bm.to_mesh(me)
+    bm.free()
+    me.shade_smooth()
+    ball = bpy.data.objects.new("ATL_air_ball", me)
+    mat = al.make_material("ATL_air_sprite", al.hex_to_linear("#94DEF0"), roughness=0.45, emission=0.25)  # --sys-resp-light
+    me.materials.append(mat)
+    sc.collection.objects.link(ball)
+    cam_d = bpy.data.cameras.new("ATL_sprite_cam")
+    cam_d.type = 'ORTHO'
+    cam_d.ortho_scale = 2.2
+    cam = bpy.data.objects.new("ATL_sprite_cam", cam_d)
+    cam.location = (0, -5, 0)
+    cam.rotation_euler = (math.pi / 2, 0, 0)
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    for name, loc, power in (("key", (-3, -4, 3), 900), ("fill", (3, -3, -1), 250)):
+        ld = bpy.data.lights.new(f"ATL_sprite_{name}", 'AREA')
+        ld.energy = power
+        ld.size = 3
+        lo = bpy.data.objects.new(f"ATL_sprite_{name}", ld)
+        lo.location = loc
+        lo.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        sc.collection.objects.link(lo)
+    w = bpy.data.worlds.new("ATL_sprite_world")
+    w.use_nodes = True
+    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+    bg.inputs[0].default_value = al.hex_to_linear("#2A3348")
+    bg.inputs[1].default_value = 0.6
+    sc.world = w
+    os.makedirs(out_dir, exist_ok=True)
+    png = os.path.join(out_dir, "air.png")
+    sc.render.filepath = png
+    bpy.ops.render.render(write_still=True, scene=sc.name)
+    subprocess.run(["magick", png, "-quality", "92", png[:-4] + ".webp"], check=True)
+    os.remove(png)
+    print("ATLAS_SPRITE", png[:-4] + ".webp")
+
+
+if PART == "sprite":
+    render_sprite(os.path.join(al.OUT_ROOT, "oddechowy", "signature"))
     raise SystemExit(0)
 
 OUT = os.path.join(al.OUT_ROOT, "oddechowy")
@@ -359,6 +495,8 @@ if PART in ("all", "front"):
         {"label": "Płat górny lewy", "kind": "air", "points": plate.pixels("front", path_lu)},
     ]
     metas.append(plate.render(views=("front",), states=("rest", "sprint"), anchors=A))
+    # Tory wyróżnika OBJĘTOŚĆ (M7): dane dla cząstek 2D i 3D, nie rysowane strzałki. Krok 1 cm (przewody są krótkie).
+    plate.write_flows3d(airway_tracks(), step=0.01)
 
 
 # ---------------------------------------------------------------- widok DETAIL: pęcherzyki płucne (schemat)
