@@ -132,6 +132,13 @@ async function load(stage: OrganStage, base: string): Promise<OrganContent> {
     const color = (NEPH as Record<string, string>)[key];
     if (!color) continue;
     const mat = new THREE.MeshLambertMaterial({ color, flatShading: true, side: key === 'bowman_capsule' ? THREE.DoubleSide : THREE.FrontSide });
+    if (key !== 'bowman_capsule') {
+      // ściany rurek „prześwitują” ditheringiem (co drugi piksel), żeby było widać cząstki płynące w środku; bez warstw przezroczystych
+      mat.onBeforeCompile = (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'void main() {\n  if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.) > .5) discard;');
+      };
+      mat.customProgramCacheKey = () => 'nerka-nefron-dither';
+    }
     for (const m of meshes) {
       const g = m.geometry.clone(); g.applyMatrix4(m.matrixWorld); g.translate(NEPH_OFF.x, NEPH_OFF.y, NEPH_OFF.z);
       stage.addSchematic(g, key, mat);
